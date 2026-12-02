@@ -1,0 +1,5 @@
+packages:
+  - frontend/*
+  - frontend/shared/*
+allowBuilds:
+  nx: true

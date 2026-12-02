@@ -1,0 +1,20 @@
+{
+  "name": "mocha-habits-zephyr-demo",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "nx run-many -t dev --parallel=3 --tui=false",
+    "build": "nx run-many -t build",
+    "preview": "nx run-many -t preview --parallel=3 --tui=false",
+    "typecheck": "nx run-many -t typecheck",
+    "lint": "nx run-many -t lint"
+  },
+  "devDependencies": {
+    "nx": "24.1.0",
+    "oxlint": "^1.96.0",
+    "typescript": "~7.0.2"
+  }
+}
