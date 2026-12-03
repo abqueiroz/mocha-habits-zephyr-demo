@@ -199,11 +199,21 @@ function sendCheckIn(goalId: string, done: boolean) {
   observer.mutate({ goal: { id: goalId } }).catch(() => undefined)
 }
 
+/**
+ * Leaving the app (closing it, switching away on a phone) sends what is still
+ * settling instead of dropping it. Listening only while something settles:
+ * importing this module registers nothing.
+ */
+function flushOnHide() {
+  if (document.visibilityState === 'hidden') [...settling.keys()].forEach(flushCheckIn)
+}
+
 function flushCheckIn(goalId: string) {
   const entry = settling.get(goalId)
   if (!entry) return
   clearTimeout(entry.timer)
   settling.delete(goalId)
+  if (settling.size === 0) document.removeEventListener('visibilitychange', flushOnHide)
   if (entry.done !== entry.serverDone) sendCheckIn(goalId, entry.done)
 }
 
@@ -218,18 +228,14 @@ export function toggleTodayCheckIn(goal: Goal) {
 
   clearTimeout(entry?.timer)
   void applyOptimisticToggle(goal.id)
+  // Adding the same listener twice is a no-op, so no bookkeeping is needed.
+  document.addEventListener('visibilitychange', flushOnHide)
   settling.set(goal.id, {
     serverDone,
     done,
     timer: setTimeout(() => flushCheckIn(goal.id), SETTLE_MS),
   })
 }
-
-// Leaving the app (closing it, switching away on a phone) sends what is
-// still settling instead of dropping it.
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') [...settling.keys()].forEach(flushCheckIn)
-})
 
 /** Ids of the goals whose check-in is still on its way to the server. */
 export function usePendingCheckIns() {

@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { withZephyr } from 'vite-plugin-zephyr'
 import { apiProxy, apiUrlDefine, isZephyrDeploy, shared, shareStrategy } from '../mf.shared'
+import { exposes } from './exposes'
 
 export default defineConfig(({ mode }) => ({
   plugins: [
@@ -12,10 +13,7 @@ export default defineConfig(({ mode }) => ({
     federation({
       name: 'goals',
       filename: 'remoteEntry.js',
-      exposes: {
-        './HomePage': './src/exposes/home-page.tsx',
-        './GoalsPage': './src/exposes/goals-page.tsx',
-      },
+      exposes,
       shared: shared('remote'),
       shareStrategy,
       dts: false,

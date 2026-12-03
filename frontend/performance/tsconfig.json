@@ -10,6 +10,7 @@
   "include": [
     "src",
     "vite.config.ts",
+    "exposes.ts",
     "../mf.shared.ts"
   ]
 }

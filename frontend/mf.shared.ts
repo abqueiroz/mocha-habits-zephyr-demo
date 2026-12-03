@@ -22,7 +22,7 @@
  * Workspace packages have no published version to negotiate, hence
  * `requiredVersion: false`: they always move together in this repo.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** The installed design system's version (each app's own node_modules; one lockfile, one version). */
@@ -113,6 +113,12 @@ export const ZEPHYR_MODE = 'zephyr'
 export function isZephyrDeploy(mode: string): boolean {
   if (mode !== ZEPHYR_MODE) return false
   process.env.ZE_FAIL_BUILD ??= 'true'
+  // The app's deploy settings (.env.zephyr, Vite's file for this mode, e.g. the
+  // shell's ZEPHYR_REMOTES_TAG) into process.env, where zephyr.config.ts reads
+  // them when the plugin loads it. Node's loader leaves a variable already in
+  // the environment as it is, so the environment can override the file.
+  const envFile = join(process.cwd(), `.env.${ZEPHYR_MODE}`)
+  if (existsSync(envFile)) process.loadEnvFile(envFile)
   return true
 }
 

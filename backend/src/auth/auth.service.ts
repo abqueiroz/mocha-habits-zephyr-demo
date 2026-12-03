@@ -46,7 +46,15 @@ import {
 import { hashPassword, verifyPassword } from './password.js';
 import { SessionCache } from './session-cache.js';
 
-export const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/**
+ * A session ends after 7 days without use. The app keeps the token in
+ * localStorage (cross-site, no cookie), so a copy left on a device or taken by
+ * a script stops working a week after it was last used, not 30 days.
+ */
+export const SESSION_TTL_MS = 7 * DAY_MS;
+/** Each use pushes the expiry forward, at most once a day per session. */
+export const SESSION_RENEW_AFTER_MS = DAY_MS;
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 
@@ -310,8 +318,19 @@ export class AuthService {
       .where(and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, new Date())));
     if (!found) return undefined;
 
-    this.sessionCache.set(tokenHash, found.user, found.expiresAt, snapshot);
+    const expiresAt = await this.renewSession(tokenHash, found.expiresAt);
+    this.sessionCache.set(tokenHash, found.user, expiresAt, snapshot);
     return found.user;
+  }
+
+  /** Sliding expiry: a session in use stays alive; one left alone ends. */
+  private async renewSession(tokenHash: string, expiresAt: Date) {
+    const now = Date.now();
+    if (expiresAt.getTime() - now > SESSION_TTL_MS - SESSION_RENEW_AFTER_MS) return expiresAt;
+
+    const renewed = new Date(now + SESSION_TTL_MS);
+    await this.db.update(sessions).set({ expiresAt: renewed }).where(eq(sessions.tokenHash, tokenHash));
+    return renewed;
   }
 
   /**

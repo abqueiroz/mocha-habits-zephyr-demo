@@ -3,7 +3,12 @@
  * out, reset a forgotten password. The e-mails are read from MailService.
  */
 import type { INestApplication } from '@nestjs/common';
+import { eq } from 'drizzle-orm';
+import { createHash } from 'node:crypto';
 import { vi, type MockInstance } from 'vitest';
+import { DATABASE } from '../src/database/database.constants.js';
+import type { Database } from '../src/database/database.types.js';
+import { sessions } from '../src/database/schema.js';
 import { MailService, type Mail } from '../src/mail/mail.service.js';
 import { createApp, resetDemoData, type TestApp } from './app.js';
 
@@ -69,6 +74,44 @@ describe('signing in', () => {
     const token = await signIn();
 
     await anonymous().post('/api/auth/logout').set(asUser(token)).expect(204);
+
+    await anonymous().get('/api/auth/me').set(asUser(token)).expect(401);
+  });
+});
+
+describe('session expiry', () => {
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const hashOf = (token: string) => createHash('sha256').update(token).digest('hex');
+  const db = () => app.get<Database>(DATABASE);
+  const setExpiry = (token: string, expiresAt: Date) =>
+    db().update(sessions).set({ expiresAt }).where(eq(sessions.tokenHash, hashOf(token)));
+  const expiryOf = async (token: string) => {
+    const [row] = await db()
+      .select({ expiresAt: sessions.expiresAt })
+      .from(sessions)
+      .where(eq(sessions.tokenHash, hashOf(token)));
+    return row!.expiresAt.getTime();
+  };
+
+  it('lasts 7 days from sign-in', async () => {
+    const token = await signIn();
+    const left = (await expiryOf(token)) - Date.now();
+    expect(left).toBeGreaterThan(7 * DAY_MS - 60_000);
+    expect(left).toBeLessThanOrEqual(7 * DAY_MS);
+  });
+
+  it('moves forward when a session close to its end is used', async () => {
+    const token = await signIn();
+    await setExpiry(token, new Date(Date.now() + 60 * 60 * 1000));
+
+    await anonymous().get('/api/auth/me').set(asUser(token)).expect(200);
+
+    expect((await expiryOf(token)) - Date.now()).toBeGreaterThan(7 * DAY_MS - 60_000);
+  });
+
+  it('ends a session left unused past its expiry', async () => {
+    const token = await signIn();
+    await setExpiry(token, new Date(Date.now() - 1000));
 
     await anonymous().get('/api/auth/me').set(asUser(token)).expect(401);
   });

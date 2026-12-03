@@ -69,6 +69,8 @@ web_modules/
 .env
 .env.*
 !.env.example
+# Deploy settings for the shell's Zephyr build, no secrets (see the file).
+!frontend/shell/.env.zephyr
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

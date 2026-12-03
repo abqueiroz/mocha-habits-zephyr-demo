@@ -1,5 +1,5 @@
-// What the remotes expose, as the shell sees it. Keep in step with each
-// remote's `exposes` in its vite.config.ts.
+// What the remotes expose, as the shell sees it. Each remote's exposes.ts is
+// the source; src/federation/remotes.test.ts fails when this file drifts.
 declare module 'goals/HomePage' {
   const HomePage: import('react').ComponentType
   export default HomePage

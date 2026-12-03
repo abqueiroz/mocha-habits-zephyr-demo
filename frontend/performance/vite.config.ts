@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { withZephyr } from 'vite-plugin-zephyr'
 import { apiProxy, apiUrlDefine, isZephyrDeploy, shared, shareStrategy } from '../mf.shared'
+import { exposes } from './exposes'
 
 export default defineConfig(({ mode }) => ({
   plugins: [
@@ -12,9 +13,7 @@ export default defineConfig(({ mode }) => ({
     federation({
       name: 'performance',
       filename: 'remoteEntry.js',
-      exposes: {
-        './PerformancePage': './src/exposes/performance-page.tsx',
-      },
+      exposes,
       shared: shared('remote'),
       shareStrategy,
       dts: false,
