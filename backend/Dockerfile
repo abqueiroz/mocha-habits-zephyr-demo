@@ -9,11 +9,19 @@ COPY backend/package.json backend/
 COPY frontend/shared/api-types/package.json frontend/shared/api-types/
 # The API does not use the design system, but the workspace lockfile lists it
 # (a private GitHub Packages tarball) and pnpm reads its metadata even for a
-# filtered install. The token arrives as a BuildKit secret: present for this
-# one RUN, never written into a layer. The user-level .npmrc holds the
-# `${NODE_AUTH_TOKEN}` placeholder, not the token (pnpm expands it only there).
-RUN --mount=type=secret,id=node_auth_token,env=NODE_AUTH_TOKEN \
-  printf '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}\n' > /root/.npmrc \
+# filtered install. The token arrives as a BuildKit secret mounted as a file:
+# present for this one RUN, never written into a layer. The file path is the
+# one Render uses for Secret Files (/etc/secrets/<name>); docker compose
+# passes the same secret id. Whitespace is stripped, since a pasted token
+# often ends in a newline, which breaks the auth header. The user-level
+# .npmrc holds the `${NODE_AUTH_TOKEN}` placeholder, not the token (pnpm
+# expands it only there).
+RUN --mount=type=secret,id=node_auth_token,dst=/etc/secrets/node_auth_token \
+  if [ ! -s /etc/secrets/node_auth_token ]; then \
+    echo 'Missing build secret "node_auth_token" (a GitHub token with read:packages).' >&2; exit 1; \
+  fi \
+  && export NODE_AUTH_TOKEN="$(tr -d '[:space:]' < /etc/secrets/node_auth_token)" \
+  && printf '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}\n' > /root/.npmrc \
   && pnpm install --frozen-lockfile --filter @mocha-demo/backend... \
   && rm /root/.npmrc
 COPY frontend/shared/api-types frontend/shared/api-types
