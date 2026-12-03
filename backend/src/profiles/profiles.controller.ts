@@ -8,39 +8,38 @@ import {
   type UseShieldInput,
 } from '@mocha-demo/api-types';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
-import { UsersService } from '../users/users.service.js';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
+import type { AuthUser } from '../auth/auth.types.js';
 import { ProfilesService } from './profiles.service.js';
 
 @Controller('profiles')
 export class ProfilesController {
-  constructor(
-    private readonly profiles: ProfilesService,
-    private readonly users: UsersService,
-  ) {}
+  constructor(private readonly profiles: ProfilesService) {}
 
   @HttpCode(200)
   @Post('daily-login')
-  async claimDailyLogin() {
-    return this.profiles.claimDailyLogin(await this.users.current());
+  async claimDailyLogin(@CurrentUser() user: AuthUser) {
+    return this.profiles.claimDailyLogin(user);
   }
 
   @HttpCode(200)
   @Post('streak-shields/buy')
-  async buyStreakShield() {
-    return this.profiles.buyStreakShield(await this.users.current());
+  async buyStreakShield(@CurrentUser() user: AuthUser) {
+    return this.profiles.buyStreakShield(user);
   }
 
   @HttpCode(200)
   @Post('streak-shields/use')
-  async useStreakShield(@Body(new ZodValidationPipe(useShieldInputSchema)) body: UseShieldInput) {
-    return this.profiles.useStreakShield(await this.users.current(), body.date);
+  async useStreakShield(@CurrentUser() user: AuthUser, @Body(new ZodValidationPipe(useShieldInputSchema)) body: UseShieldInput) {
+    return this.profiles.useStreakShield(user, body.date);
   }
 
   @Get(':publicId')
   async get(
+    @CurrentUser() user: AuthUser,
     @Param('publicId') publicId: string,
     @Query(new ZodValidationPipe(profileQuerySchema)) query: ProfileQuery,
   ) {
-    return this.profiles.get(await this.users.current(), publicId, query.year, query.view);
+    return this.profiles.get(user, publicId, query.year, query.view);
   }
 }

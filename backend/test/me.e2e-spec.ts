@@ -1,12 +1,14 @@
 import type { INestApplication } from '@nestjs/common';
-import { createApp, resetDemoData, type Api } from './app.js';
+import { createApp, resetDemoData, type Api, type TestApp } from './app.js';
 
 let app: INestApplication;
 let api: () => Api;
 
 beforeAll(async () => {
-  ({ app, api } = await createApp());
+  let signIn: TestApp['signIn'];
+  ({ app, api, signIn } = await createApp());
   await resetDemoData();
+  await signIn();
 });
 afterAll(() => app.close());
 
@@ -22,7 +24,7 @@ describe('health', () => {
 
 describe('GET /api/me', () => {
   it('returns the demo user, without internal fields', async () => {
-    const { body } = await api().get('/api/me').expect(200);
+    const { body } = await api().get('/api/auth/me').expect(200);
 
     expect(body).toEqual({
       publicId: expect.stringMatching(/^[0-9A-Z]{10}$/),
@@ -36,17 +38,17 @@ describe('GET /api/me', () => {
 describe('PATCH /api/me', () => {
   it('changes the name and the timezone', async () => {
     const { body } = await api()
-      .patch('/api/me')
+      .patch('/api/auth/me')
       .send({ name: '  Arthur  ', timezone: 'Europe/Lisbon' })
       .expect(200);
 
     expect(body).toMatchObject({ name: 'Arthur', timezone: 'Europe/Lisbon' });
-    await api().get('/api/me').expect(200).expect(({ body: me }) => expect(me.name).toBe('Arthur'));
-    await api().patch('/api/me').send({ timezone: 'America/Sao_Paulo' }).expect(200);
+    await api().get('/api/auth/me').expect(200).expect(({ body: me }) => expect(me.name).toBe('Arthur'));
+    await api().patch('/api/auth/me').send({ timezone: 'America/Sao_Paulo' }).expect(200);
   });
 
   it('answers 400 with field errors as message keys', async () => {
-    const { body } = await api().patch('/api/me').send({ name: '', timezone: 'Mars/Base' }).expect(400);
+    const { body } = await api().patch('/api/auth/me').send({ name: '', timezone: 'Mars/Base' }).expect(400);
 
     expect(body.message).toBe('validation.failed');
     expect(body.errors.fieldErrors).toEqual({
@@ -56,8 +58,8 @@ describe('PATCH /api/me', () => {
   });
 
   it('leaves the user unchanged when nothing changes', async () => {
-    const before = (await api().get('/api/me')).body;
-    const { body } = await api().patch('/api/me').send({}).expect(200);
+    const before = (await api().get('/api/auth/me')).body;
+    const { body } = await api().patch('/api/auth/me').send({}).expect(200);
 
     expect(body).toEqual(before);
   });

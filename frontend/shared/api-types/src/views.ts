@@ -16,6 +16,17 @@ export interface SessionUser {
   avatarUrl?: string | null
 }
 
+/**
+ * What signing in (login, verify-email) answers: the person, and the session
+ * token the app sends back as `Authorization: Bearer <token>`. Mocha keeps it
+ * in an httpOnly cookie; here the app and the API live on different sites,
+ * where a cookie wouldn't travel.
+ */
+export interface AuthSession {
+  user: SessionUser
+  token: string
+}
+
 export interface GoalObjective {
   total: number
   unit: string

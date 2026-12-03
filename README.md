@@ -31,6 +31,27 @@ Cada remote também roda sozinho na sua porta, sem o shell. O shell lê o endere
 remote de `GOALS_REMOTE_URL` e `PERFORMANCE_REMOTE_URL`, com `localhost` como padrão.
 Se um remote estiver fora do ar, só a página dele mostra o erro: o resto do app continua.
 
+## Login
+
+Igual ao do Mocha Habits:
+
+- **Telas:** entrar e criar conta (abas na mesma página), confirmação do e-mail com um código
+  de 6 dígitos, "esqueci a senha" e redefinição por link. A navegação lateral tem "Sair".
+- **Backend:** o módulo `auth` do Mocha. Senha com scrypt, sessões no banco, códigos e links
+  guardados com hash, limite de 10 tentativas por minuto nas rotas de login e um guard global
+  (só `/auth/*` e `/health` são públicas). Cada pessoa vê só os próprios dados.
+- **Conta de demonstração:** `guest@mocha.demo` / `mocha-demo` (`DEMO_PASSWORD`), com os
+  dados do seed. A tela de login mostra essa conta.
+
+A diferença do Mocha está no transporte da sessão. O Mocha usa um cookie httpOnly
+`SameSite=Lax`, que funciona porque o front e a API estão no mesmo domínio. Aqui eles estão em
+domínios diferentes (Zephyr e Render), onde esse cookie não é enviado. Então o login responde
+`{ user, token }`, e o app guarda o token e o envia como `Authorization: Bearer`.
+
+Os e-mails saem pelo Brevo (`MAIL_TRANSPORT=brevo`) ou aparecem no log da API (`log`, padrão
+local, como no Mocha). Com `log`, o código de confirmação e o link de redefinição aparecem no
+`docker compose logs api`.
+
 ## Deploy no Zephyr
 
 ```sh
@@ -87,6 +108,20 @@ os frontends estão no Zephyr.
 5. Confira com `curl https://mocha-demo-api.onrender.com/api/health`, que também consulta o
    banco. Se o Render der outro endereço ao serviço, publique os frontends com
    `VITE_API_URL=https://<endereço>/api pnpm deploy:zephyr`.
+
+**Login e e-mails** (variáveis no serviço, em Environment). Configure **antes** do push que
+traz o login: com `MAIL_TRANSPORT=brevo`, a API não sobe sem `BREVO_API_KEY` e `MAIL_FROM`.
+
+| Variável | Valor |
+|---|---|
+| `BREVO_API_KEY` | Chave de API do Brevo (SMTP & API → API Keys) |
+| `MAIL_FROM` | Remetente verificado no Brevo (Senders) |
+| `APP_URL` | Endereço do shell no Zephyr, onde os links de redefinição abrem |
+| `TRUST_PROXY` | `1` (já no `render.yaml`) |
+
+No primeiro boot, a migration `0002_auth` cria as tabelas de sessão e de códigos. As contas
+que já existiam ficam verificadas e sem senha utilizável, e o seed dá à conta de demonstração a
+senha `DEMO_PASSWORD`.
 
 No plano free, o serviço dorme depois de uns 15 minutos sem requisições. A primeira chamada
 depois disso espera o boot, entre 10 e 50 segundos.

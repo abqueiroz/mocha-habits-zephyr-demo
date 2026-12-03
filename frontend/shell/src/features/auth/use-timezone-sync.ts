@@ -27,7 +27,7 @@ export function useTimezoneSync() {
       if (!current || current === timezone || pending === current) return
       pending = current
       try {
-        const user = await api<SessionUser>('/me', {
+        const user = await api<SessionUser>('/auth/me', {
           method: 'PATCH',
           body: { timezone: current },
         })

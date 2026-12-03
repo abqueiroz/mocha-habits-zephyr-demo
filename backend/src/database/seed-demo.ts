@@ -12,7 +12,8 @@
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import { DEMO_USER_EMAIL } from '../config/env.js';
+import { DEFAULT_DEMO_PASSWORD, DEMO_USER_EMAIL } from '../config/env.js';
+import { hashPassword } from '../auth/password.js';
 import { addDays, dateIn, dayOfWeek } from '../common/dates.js';
 import { generatePublicId } from '../common/public-id.js';
 import { computeObjective } from '../goals/objective.js';
@@ -66,6 +67,8 @@ function random(seed: number) {
 export type SeedOptions = {
   databaseUrl: string;
   userId: string;
+  /** The demo account's password (DEMO_PASSWORD). */
+  password?: string;
   /** Start over: delete the user's goals and reset the user first. */
   reset?: boolean;
   log: (message: string) => void;
@@ -75,11 +78,18 @@ export type SeedOptions = {
  * Fills the demo user, with a connection of its own, closed at the end. Run by
  * `seed.ts` (docker compose, by hand) and by `main.ts` when RUN_SEED is set.
  */
-export async function seedDemoData({ databaseUrl, userId, reset = false, log }: SeedOptions) {
+export async function seedDemoData({
+  databaseUrl,
+  userId,
+  password = DEFAULT_DEMO_PASSWORD,
+  reset = false,
+  log,
+}: SeedOptions) {
   const pool = new Pool({ connectionString: databaseUrl, max: 1 });
   const db = drizzle({ client: pool, schema });
 
   try {
+    const passwordHash = await hashPassword(password);
     const today = dateIn(TIMEZONE);
     const createdAt = new Date(Date.parse(`${addDays(today, -HISTORY_DAYS)}T12:00:00Z`));
 
@@ -91,9 +101,13 @@ export async function seedDemoData({ databaseUrl, userId, reset = false, log }: 
         name: 'Guest',
         email: DEMO_USER_EMAIL,
         timezone: TIMEZONE,
+        passwordHash,
+        emailVerifiedAt: createdAt,
         createdAt,
       })
-      .onConflictDoUpdate({ target: users.id, set: { createdAt } });
+      // Also on a database from before sign-in existed: the demo account gets
+      // its password, so the login screen's hint always works.
+      .onConflictDoUpdate({ target: users.id, set: { createdAt, passwordHash, emailVerifiedAt: createdAt } });
 
     if (reset) {
       await db.delete(goals).where(eq(goals.userId, userId));

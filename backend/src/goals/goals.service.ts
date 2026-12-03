@@ -15,7 +15,7 @@ import { dayBonus, dayPoints, nextBonusTier } from '../common/scoring.js';
 import { DATABASE } from '../database/database.constants.js';
 import type { Database } from '../database/database.types.js';
 import { checkIns, goalProgress, goals, type Goal } from '../database/schema.js';
-import type { CurrentUser } from '../users/users.service.js';
+import type { AuthUser as CurrentUser } from '../auth/auth.types.js';
 import { computeObjective } from './objective.js';
 
 @Injectable()

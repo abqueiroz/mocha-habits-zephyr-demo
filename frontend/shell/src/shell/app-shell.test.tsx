@@ -2,7 +2,7 @@
  * The shell's layout around the pages: navigation, account actions, theme, the
  * daily login bonus and the device timezone sync it runs on every visit.
  */
-import { API, fixtures, nock, renderPage, setupPageTests } from '@mocha-demo/testing'
+import { API, fixtures, nock, renderPage, setupPageTests, TEST_TOKEN } from '@mocha-demo/testing'
 import { screen, waitFor } from '@testing-library/react'
 import { Route, Routes } from 'react-router'
 import { AppShell } from './app-shell'
@@ -19,6 +19,7 @@ function App() {
         <Route path="/goals" element={<p>Goals page</p>} />
         <Route path="/settings" element={<p>Settings page</p>} />
       </Route>
+      <Route path="/login" element={<p>Sign-in page</p>} />
     </Routes>
   )
 }
@@ -77,6 +78,18 @@ describe('<AppShell>', () => {
     expect(document.documentElement).not.toHaveClass('dark')
   })
 
+  it('signs out: ends the session and goes to the sign-in page', async () => {
+    seenTour()
+    const signOut = nock(API).post('/api/auth/logout').matchHeader('authorization', `Bearer ${TEST_TOKEN}`).reply(204)
+    const { user } = renderPage(<App />)
+
+    await user.click(await screen.findByRole('button', { name: 'Sign out' }))
+
+    expect(await screen.findByText('Sign-in page')).toBeInTheDocument()
+    expect(signOut.isDone()).toBe(true)
+    expect(localStorage.getItem('mocha-session-token')).toBeNull()
+  })
+
   it('reopens the feature tour', async () => {
     seenTour()
     const { user } = renderPage(<App />)
@@ -89,7 +102,7 @@ describe('<AppShell>', () => {
   it("sends the device's timezone when the account has another one", async () => {
     seenTour()
     const sync = nock(API)
-      .patch('/api/me', { timezone: 'America/Sao_Paulo' })
+      .patch('/api/auth/me', { timezone: 'America/Sao_Paulo' })
       .reply(200, { ...fixtures.me, timezone: 'America/Sao_Paulo' })
     const { queryClient } = await import('@mocha-demo/api-client')
     queryClient.setQueryData(['session'], { ...fixtures.me, timezone: 'Europe/Lisbon' })

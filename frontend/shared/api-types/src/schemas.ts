@@ -80,7 +80,7 @@ export const undoCheckInQuerySchema = z.object({
 
 export type UndoCheckInQuery = z.output<typeof undoCheckInQuerySchema>
 
-function isTimezone(value: string) {
+export function isTimezone(value: string) {
   try {
     new Intl.DateTimeFormat('en-CA', { timeZone: value })
     return true
@@ -127,3 +127,45 @@ export const selectBadgeInputSchema = z.object({
 })
 
 export type SelectBadgeInput = z.output<typeof selectBadgeInputSchema>
+
+/*
+ * Sign-in and sign-up, as in Mocha Habits (backend/src/auth/auth.schemas.ts),
+ * without the language field: the demo speaks English only.
+ */
+const email = z.email(msg('validation.invalidEmail')).transform((value) => value.toLowerCase())
+const timezone = z.string().refine(isTimezone, msg('validation.invalidTimezone'))
+const newPassword = z.string().min(8, msg('validation.passwordTooShort')).max(128)
+
+export const registerSchema = z.object({
+  name: z.string().trim().min(1, msg('validation.nameRequired')).max(60, msg('validation.nameTooLong')),
+  email,
+  password: newPassword,
+  timezone,
+})
+
+const credentials = z.object({
+  email: z.string().trim().toLowerCase().min(1).max(254),
+  password: z.string().min(1).max(128),
+})
+
+export const loginSchema = credentials.extend({ timezone })
+export const resendCodeSchema = credentials
+export const verifyEmailSchema = credentials.extend({
+  timezone,
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, msg('validation.invalidCode')),
+})
+export const forgotPasswordSchema = z.object({ email })
+export const resetPasswordSchema = z.object({
+  token: z.string().min(1).max(100),
+  password: newPassword,
+})
+
+export type RegisterInput = z.output<typeof registerSchema>
+export type LoginInput = z.output<typeof loginSchema>
+export type ResendCodeInput = z.output<typeof resendCodeSchema>
+export type VerifyEmailInput = z.output<typeof verifyEmailSchema>
+export type ForgotPasswordInput = z.output<typeof forgotPasswordSchema>
+export type ResetPasswordInput = z.output<typeof resetPasswordSchema>

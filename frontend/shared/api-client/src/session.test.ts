@@ -13,8 +13,9 @@ const guest = { id: 'u1', publicId: 'DZVW8ZYQLP', name: 'Guest', email: 'guest@m
 
 beforeAll(() => nock.disableNetConnect())
 afterEach(() => {
-  expect(nock.pendingMocks()).toEqual([])
+  const pending = nock.pendingMocks()
   nock.cleanAll()
+  expect(pending).toEqual([])
   queryClient.clear()
 })
 afterAll(() => nock.enableNetConnect())
@@ -23,7 +24,7 @@ describe('updateName()', () => {
   it('sends only the name and stores the returned user in the session cache', async () => {
     queryClient.setQueryData(SESSION_KEY, guest)
     nock(API)
-      .patch('/api/me', { name: 'Arthur' })
+      .patch('/api/auth/me', { name: 'Arthur' })
       .reply(200, { ...guest, name: 'Arthur' })
 
     await updateName('Arthur')
@@ -34,7 +35,7 @@ describe('updateName()', () => {
   it('leaves the cache alone when the API refuses the change', async () => {
     queryClient.setQueryData(SESSION_KEY, guest)
     nock(API)
-      .patch('/api/me')
+      .patch('/api/auth/me')
       .reply(400, {
         message: 'validation.failed',
         errors: { fieldErrors: { name: ['validation.nameRequired'] } },

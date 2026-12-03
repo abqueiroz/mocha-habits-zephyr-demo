@@ -7,13 +7,13 @@
  *   const { user } = renderPage(<GoalsPage />)
  *   expect(await screen.findByText('Read 10 pages')).toBeInTheDocument()
  *
- * fixtures.json: real responses of the API (GET /me, /goals, /profiles, /badges),
+ * fixtures.json: real responses of the API (GET /auth/me, /goals, /profiles, /badges),
  * recorded from a throwaway database filled by the seed. To record them again,
  * see README "Testes".
  */
 import { afterAll, afterEach, beforeAll, beforeEach, jest } from '@jest/globals'
 import { Toaster, TooltipProvider } from '@mocha/design-system'
-import { queryClient, SESSION_KEY } from '@mocha-demo/api-client'
+import { queryClient, SESSION_KEY, setSessionToken } from '@mocha-demo/api-client'
 import type { BadgesResponse, Goal, HomeProfile, Profile, SessionUser } from '@mocha-demo/api-types'
 import { ThemeModeProvider } from '@mocha-demo/state'
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -40,6 +40,9 @@ export const fixtures = recorded as unknown as {
   profile: Profile
   badges: BadgesResponse
 }
+
+/** The session token page tests are signed in with. */
+export const TEST_TOKEN = 'test-session-token'
 
 /** The API's origin in tests (VITE_API_URL, set by frontend/jest/setup-env.js). */
 export const API = 'http://api.test'
@@ -75,7 +78,7 @@ export function mockApi() {
   const id = fixtures.me.publicId
   return nock(API)
     .persist()
-    .get('/api/me')
+    .get('/api/auth/me')
     .reply(200, fixtures.me)
     .get('/api/goals')
     .query({ includeArchived: 'true' })
@@ -107,6 +110,8 @@ export function setupPageTests() {
   beforeEach(() => {
     freezeTime()
     mockApi()
+    // Signed in: the app sends this token, and the session is fetched with it.
+    setSessionToken(TEST_TOKEN)
   })
   afterEach(() => {
     jest.useRealTimers()

@@ -1,12 +1,14 @@
-// A cut of Mocha Habits' schema (backend/src/database/schema/): no password,
-// sessions, e-mail tokens, follows, challenges or reminders. Everything the
-// Home, Goals and Performance pages read is here, column for column.
+// A cut of Mocha Habits' schema (backend/src/database/schema/): no follows,
+// challenges or reminders. Everything the Home, Goals and Performance pages
+// read, and what signing in needs (password, sessions, e-mail tokens), is
+// here, column for column.
 import {
   date,
   index,
   integer,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   unique,
@@ -20,8 +22,10 @@ export const users = pgTable('users', {
   id: uuid().primaryKey().defaultRandom(),
   publicId: text('public_id').notNull().unique(),
   name: text().notNull(),
-  /** Shown, never used: the demo has no sign-in. */
   email: text().notNull().unique(),
+  passwordHash: text('password_hash').notNull(),
+  /** When the person proved the address is theirs. Null: they can't sign in yet. */
+  emailVerifiedAt: timestamp('email_verified_at', { withTimezone: true }),
   /** Every "today" is computed in this timezone, never the server's. */
   timezone: text().notNull().default('America/Sao_Paulo'),
   streakShields: integer('streak_shields').notNull().default(1),
@@ -118,6 +122,41 @@ export const goalProgress = pgTable(
     unique('goal_progress_goal_date_unique').on(table.goalId, table.date),
     index('goal_progress_goal_id_idx').on(table.goalId),
   ],
+);
+
+export const sessions = pgTable(
+  'sessions',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [index('sessions_user_id_idx').on(table.userId)],
+);
+
+/**
+ * The secret last e-mailed to a person for each purpose (hashed): the code
+ * that confirms their address, or the password-reset token. `sentAt` and the
+ * window limit how often messages go out.
+ */
+export const emailTokens = pgTable(
+  'email_tokens',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    purpose: text({ enum: ['verifyEmail', 'resetPassword'] }).notNull(),
+    tokenHash: text('token_hash').notNull().unique(),
+    /** Codes typed so far. Reset tokens are too long to guess. */
+    attempts: integer().notNull().default(0),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true }).notNull(),
+    windowStartedAt: timestamp('window_started_at', { withTimezone: true }).notNull(),
+    sentCount: integer('sent_count').notNull().default(1),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.purpose] })],
 );
 
 export type User = typeof users.$inferSelect;

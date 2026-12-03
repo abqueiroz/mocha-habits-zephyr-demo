@@ -25,7 +25,8 @@ import {
   type UndoCheckInQuery,
 } from '@mocha-demo/api-types';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
-import { UsersService } from '../users/users.service.js';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
+import type { AuthUser } from '../auth/auth.types.js';
 import { GoalsService } from './goals.service.js';
 
 /** A malformed id gets the same 404 as an unknown one. */
@@ -34,63 +35,63 @@ const goalId = () =>
 
 @Controller('goals')
 export class GoalsController {
-  constructor(
-    private readonly goals: GoalsService,
-    private readonly users: UsersService,
-  ) {}
+  constructor(private readonly goals: GoalsService) {}
 
   @Get()
-  async list(@Query(new ZodValidationPipe(goalsListQuerySchema)) query: GoalsListQuery) {
-    return this.goals.list(await this.users.current(), {
+  async list(@CurrentUser() user: AuthUser, @Query(new ZodValidationPipe(goalsListQuerySchema)) query: GoalsListQuery) {
+    return this.goals.list(user, {
       includeArchived: query.includeArchived === 'true',
     });
   }
 
   @Post()
-  async create(@Body(new ZodValidationPipe(goalInputSchema)) body: GoalInput) {
-    return this.goals.create(await this.users.current(), body);
+  async create(@CurrentUser() user: AuthUser, @Body(new ZodValidationPipe(goalInputSchema)) body: GoalInput) {
+    return this.goals.create(user, body);
   }
 
   @Put(':id')
   async update(
+    @CurrentUser() user: AuthUser,
     @Param('id', goalId()) id: string,
     @Body(new ZodValidationPipe(goalInputSchema)) body: GoalInput,
   ) {
-    return this.goals.update(await this.users.current(), id, body);
+    return this.goals.update(user, id, body);
   }
 
   @HttpCode(200)
   @Post(':id/archive')
-  async archive(@Param('id', goalId()) id: string) {
-    return this.goals.archive(await this.users.current(), id);
+  async archive(@CurrentUser() user: AuthUser, @Param('id', goalId()) id: string) {
+    return this.goals.archive(user, id);
   }
 
   @HttpCode(200)
   @Post(':id/unarchive')
-  async unarchive(@Param('id', goalId()) id: string) {
-    return this.goals.unarchive(await this.users.current(), id);
+  async unarchive(@CurrentUser() user: AuthUser, @Param('id', goalId()) id: string) {
+    return this.goals.unarchive(user, id);
   }
 
   @HttpCode(204)
   @Delete(':id')
-  async remove(@Param('id', goalId()) id: string) {
-    await this.goals.remove(await this.users.current(), id);
+  async remove(@CurrentUser() user: AuthUser, @Param('id', goalId()) id: string) {
+    await this.goals.remove(user, id);
   }
 
   @HttpCode(200)
   @Post(':id/check-in')
   async checkIn(
+    @CurrentUser() user: AuthUser,
     @Param('id', goalId()) id: string,
     @Body(new ZodValidationPipe(checkInInputSchema)) body: CheckInInput,
   ) {
-    return this.goals.checkIn(await this.users.current(), id, body);
+    return this.goals.checkIn(user, id, body);
   }
 
   @Delete(':id/check-in')
   async undoCheckIn(
+    @CurrentUser() user: AuthUser,
     @Param('id', goalId()) id: string,
     @Query(new ZodValidationPipe(undoCheckInQuerySchema)) query: UndoCheckInQuery,
   ) {
-    return this.goals.undoCheckIn(await this.users.current(), id, query.date);
+    return this.goals.undoCheckIn(user, id, query.date);
   }
 }

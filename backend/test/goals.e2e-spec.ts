@@ -1,14 +1,16 @@
 import type { INestApplication } from '@nestjs/common';
 import { addDays, dateIn } from '../src/common/dates.js';
-import { createApp, resetDemoData, type Api } from './app.js';
+import { createApp, resetDemoData, type Api, type TestApp } from './app.js';
 
 let app: INestApplication;
 let api: () => Api;
 const today = () => dateIn('America/Sao_Paulo');
 
 beforeAll(async () => {
-  ({ app, api } = await createApp());
+  let signIn: TestApp['signIn'];
+  ({ app, api, signIn } = await createApp());
   await resetDemoData();
+  await signIn();
 });
 afterAll(() => app.close());
 

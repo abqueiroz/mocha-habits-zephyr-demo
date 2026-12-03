@@ -1,6 +1,7 @@
 // From Mocha Habits (frontend/src/lib/api.ts), with the API's address configurable.
 import type { ApiErrorBody } from '@mocha-demo/api-types'
 import { translate, translateApiMessage } from '@mocha-demo/messages'
+import { getSessionToken } from './session-token'
 
 /**
  * Where the BFF is. Relative `/api` by default: each app's Vite dev server
@@ -36,12 +37,17 @@ export async function api<T = void>(
     signal?: AbortSignal
   } = {},
 ): Promise<T> {
+  const headers: Record<string, string> = {}
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const token = getSessionToken()
+  if (token) headers.Authorization = `Bearer ${token}`
+
   let response: Response
   try {
     response = await fetch(`${API_URL}${path}`, {
       method,
       signal,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers,
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch (error) {

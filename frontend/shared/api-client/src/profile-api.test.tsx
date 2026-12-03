@@ -12,6 +12,7 @@ import { useBuyStreakShield, useHomeProfile, useProfile, useUseStreakShield } fr
 import { queryClient } from './query-client'
 import { useSession, useSessionUser } from './session'
 import { ApiError } from './api'
+import { getSessionToken } from './session-token'
 
 setupPageTests()
 
@@ -77,6 +78,17 @@ describe('streak shields', () => {
     await act(() => result.current.mutateAsync('2026-12-02'))
 
     expect(await screen.findByText('Shield activated!')).toBeInTheDocument()
+  })
+})
+
+describe('a 401', () => {
+  it('signs the person out: no token, no session', async () => {
+    queryClient.setQueryData(['session'], fixtures.me)
+    nock(API).get(`/api/profiles/${id}`).query({ year: '2001' }).reply(401, {})
+    renderHook(() => useProfile(id, 2001), { wrapper })
+
+    await waitFor(() => expect(queryClient.getQueryData(['session'])).toBeNull())
+    expect(getSessionToken()).toBeNull()
   })
 })
 

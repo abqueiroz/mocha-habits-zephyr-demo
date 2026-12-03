@@ -23,7 +23,7 @@ import { DATABASE } from '../database/database.constants.js';
 import type { Database } from '../database/database.types.js';
 import { checkIns, goalProgress, goals, streakFreezes, users } from '../database/schema.js';
 import { GoalsService } from '../goals/goals.service.js';
-import type { CurrentUser } from '../users/users.service.js';
+import type { AuthUser as CurrentUser } from '../auth/auth.types.js';
 
 const WEEKS_IN_GRAPH = 52;
 

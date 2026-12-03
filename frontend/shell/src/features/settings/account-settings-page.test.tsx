@@ -14,7 +14,7 @@ describe('<AccountSettingsPage>', () => {
   })
 
   it('saves a new name', async () => {
-    const save = nock(API).patch('/api/me', { name: 'Arthur' }).reply(200, { ...fixtures.me, name: 'Arthur' })
+    const save = nock(API).patch('/api/auth/me', { name: 'Arthur' }).reply(200, { ...fixtures.me, name: 'Arthur' })
     const { user } = renderPage(<AccountSettingsPage />)
 
     const name = await screen.findByRole('textbox', { name: 'Name' })
@@ -28,7 +28,7 @@ describe('<AccountSettingsPage>', () => {
 
   it('shows the field error the API answers with', async () => {
     nock(API)
-      .patch('/api/me')
+      .patch('/api/auth/me')
       .reply(400, { message: 'validation.failed', errors: { fieldErrors: { name: ['validation.nameTooLong'] } } })
     const { user } = renderPage(<AccountSettingsPage />)
 

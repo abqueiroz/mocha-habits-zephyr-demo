@@ -7,6 +7,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from '@jest/globals'
 import nock from 'nock'
 import { api, ApiError } from './api'
+import { clearSessionToken, setSessionToken } from './session-token'
 
 // VITE_API_URL, set by frontend/jest/setup-env.js.
 const API = 'http://api.test'
@@ -14,8 +15,9 @@ const API = 'http://api.test'
 beforeAll(() => nock.disableNetConnect())
 afterEach(() => {
   // A mocked request nobody made means the code called the wrong route.
-  expect(nock.pendingMocks()).toEqual([])
+  const pending = nock.pendingMocks()
   nock.cleanAll()
+  expect(pending).toEqual([])
 })
 afterAll(() => nock.enableNetConnect())
 
@@ -26,6 +28,20 @@ async function apiError(promise: Promise<unknown>): Promise<ApiError> {
 }
 
 describe('api()', () => {
+  it('sends the session token as Authorization: Bearer', async () => {
+    setSessionToken('abc123')
+    nock(API).get('/api/goals').matchHeader('authorization', 'Bearer abc123').reply(200, [])
+
+    await expect(api('/goals')).resolves.toEqual([])
+    clearSessionToken()
+  })
+
+  it('sends no Authorization header when signed out', async () => {
+    nock(API, { badheaders: ['authorization'] }).get('/api/goals').reply(200, [])
+
+    await expect(api('/goals')).resolves.toEqual([])
+  })
+
   it('returns the JSON body of a successful request', async () => {
     nock(API).get('/api/goals').reply(200, [{ id: 'g1', title: 'Read 10 pages' }])
 

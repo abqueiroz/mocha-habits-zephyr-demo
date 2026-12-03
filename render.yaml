@@ -42,6 +42,23 @@ services:
       # label) and the local dev servers, which may point at this API too.
       - key: CORS_ORIGINS
         value: https://*.zephyrcloud.app,http://localhost:3000,http://localhost:3001,http://localhost:3002
+      # Render's proxy in front of the API: the rate limit (sign-in: 10 a
+      # minute) counts per client, from X-Forwarded-For.
+      - key: TRUST_PROXY
+        value: "1"
+      # Sign-up codes and password-reset links, sent by Brevo's HTTP API (free
+      # services can't use SMTP). The API doesn't start without the key and
+      # the sender when MAIL_TRANSPORT is brevo.
+      - key: MAIL_TRANSPORT
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      # Sender address, verified in Brevo.
+      - key: MAIL_FROM
+        sync: false
+      # The shell's address on Zephyr: password-reset links open there.
+      - key: APP_URL
+        sync: false
     # Not expressible here, set in the dashboard (Environment > Secret Files):
     #   node_auth_token  a classic GitHub token with only read:packages. The
     #   Dockerfile mounts it as a BuildKit secret for `pnpm install` (the

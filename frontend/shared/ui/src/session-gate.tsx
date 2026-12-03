@@ -1,18 +1,20 @@
-// From Mocha Habits (frontend/src/features/auth/require-session.tsx). The
-// demo has no sign-in, so there is no redirect: only loading and failure.
+// For a remote's standalone page (its own index.html, no shell): Mocha's
+// RequireSession, but showing the sign-in page in place, since the remote has
+// no /login route of its own. The shell uses RequireSession.
 import type { ReactNode } from 'react'
 import { Skeleton } from '@mocha/design-system'
 import { useSession } from '@mocha-demo/api-client'
 import { useT } from '@mocha-demo/messages'
+import { AuthPage } from './auth/auth-page'
 import { ErrorState } from './page-state'
 
-/** Renders its children once the session (`GET /me`) is in, so `useSessionUser()` is safe below it. */
+/** Renders its children once someone is signed in, so `useSessionUser()` is safe below it. */
 export function SessionGate({ children }: { children: ReactNode }) {
   const { data: user, isPending, isError, refetch, isRefetching } = useSession()
   const t = useT('common')
 
   if (isPending) return <Skeleton variant="page" />
-  if (isError || !user) {
+  if (isError) {
     return (
       <div className="grid min-h-screen place-items-center p-4">
         <ErrorState
@@ -24,6 +26,8 @@ export function SessionGate({ children }: { children: ReactNode }) {
       </div>
     )
   }
+
+  if (!user) return <AuthPage />
 
   return children
 }

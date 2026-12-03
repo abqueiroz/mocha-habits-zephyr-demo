@@ -158,8 +158,8 @@ describe('<SessionGate>', () => {
 
   it('offers a retry when the API is down', async () => {
     nock.cleanAll()
-    nock(API).get('/api/me').replyWithError('connect ECONNREFUSED')
-    nock(API).get('/api/me').reply(200, fixtures.me)
+    nock(API).get('/api/auth/me').replyWithError('connect ECONNREFUSED')
+    nock(API).get('/api/auth/me').reply(200, fixtures.me)
     const { user } = renderPage(
       <SessionGate>
         <p>The app</p>

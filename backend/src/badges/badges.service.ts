@@ -8,7 +8,7 @@ import { computeStreaks } from '../common/scoring.js';
 import { DATABASE } from '../database/database.constants.js';
 import type { Database } from '../database/database.types.js';
 import { checkIns, goals, streakFreezes, users } from '../database/schema.js';
-import type { CurrentUser } from '../users/users.service.js';
+import type { AuthUser as CurrentUser } from '../auth/auth.types.js';
 import {
   type BadgeCategory,
   type BadgeMetric,

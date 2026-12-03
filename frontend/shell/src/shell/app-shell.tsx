@@ -13,6 +13,7 @@ import {
   HelpCircle,
   Home,
   ListChecks,
+  LogOut,
   Menu,
   Moon,
   Settings,
@@ -20,7 +21,8 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { matchPath, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { useSessionUser } from '@mocha-demo/api-client'
+import { logout, queryClient, SESSION_KEY, useSessionUser } from '@mocha-demo/api-client'
+import { useMutation } from '@tanstack/react-query'
 import { useT, type T } from '@mocha-demo/messages'
 import { openOnboardingTour, useOnboardingState, useThemeMode } from '@mocha-demo/state'
 import { UserAvatar } from '@mocha-demo/ui'
@@ -29,8 +31,8 @@ import { useDailyLogin } from '../features/profile/use-daily-login'
 
 /*
  * From Mocha Habits (frontend/src/shell/app-shell.tsx), with the pages of this
- * demo only (Home, Performance, Goals) and no sign-in: no notification bell,
- * no logout. The pages themselves come from the remotes, through the router.
+ * demo only (Home, Performance, Goals): no notification bell. The pages
+ * themselves come from the remotes, through the router.
  */
 
 const NAVIGATION = [
@@ -152,6 +154,15 @@ function SidebarAccount() {
   const { setOpenMobile } = useSidebar()
   const { resolvedTheme, toggleTheme } = useThemeMode()
   const t = useT('common')
+  const leave = useMutation({
+    mutationFn: logout,
+    // Signed out here even if the API couldn't be reached: the token is gone.
+    onSettled: () => {
+      queryClient.clear()
+      queryClient.setQueryData(SESSION_KEY, null)
+      navigate('/login')
+    },
+  })
 
   return (
     <div className="flex flex-col gap-2 p-3 group-data-[collapsible=icon]:items-center">
@@ -201,6 +212,16 @@ function SidebarAccount() {
             aria-label={t('nav.settings')}
           >
             <Settings aria-hidden />
+          </Button>
+        </Tooltip>
+        <Tooltip content={t('account.logout')}>
+          <Button
+            variant="text"
+            size="icon-sm"
+            onClick={() => leave.mutate()}
+            aria-label={t('account.logout')}
+          >
+            <LogOut aria-hidden />
           </Button>
         </Tooltip>
       </div>
