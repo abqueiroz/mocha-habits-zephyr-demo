@@ -1,6 +1,5 @@
 // From Mocha Habits (frontend/src/features/profile/account-settings-page.tsx),
-// with the profile card only: the demo has no sign-in, so no password to
-// change and no account to delete.
+// with the profile card only (no password change or account deletion).
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Button, FormTextInput, Typography } from '@mocha/design-system'
 import { useMutation } from '@tanstack/react-query'
@@ -110,7 +109,7 @@ function ProfileCard() {
 export function AccountSettingsPage() {
   const t = useT('profile')
   return (
-    <div className="flex flex-col pb-10">
+    <div className="flex flex-col gap-5 pb-10">
       <PageHeader title={t('settings.title')} description={t('settings.subtitle')} />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-5">
         <ProfileCard />
