@@ -90,7 +90,9 @@ API, which TypeScript 7 doesn't ship. Move the backend when Nest supports it.
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs typecheck, lint, build and every test
 on each push and pull request. It fails when coverage is under 50% (lines, statements,
 functions or branches). A local `pre-push` hook runs the same check and blocks the push. CI
-needs the `NODE_AUTH_TOKEN` repository secret.
+installs the private design system with the workflow's own `GITHUB_TOKEN`, so the package must
+grant this repository read access: in the package's settings on GitHub, *Manage Actions access*
+→ *Add repository* → this repo, role *Read*.
 
 ## Next features
 

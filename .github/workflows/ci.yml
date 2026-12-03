@@ -7,8 +7,10 @@
 # Both restore Nx's cache (.nx/cache) from earlier runs, so only the projects
 # a change touches are built and tested again.
 #
-# Secret: NODE_AUTH_TOKEN, a classic GitHub token with read:packages (the
-# private design system).
+# The private design system (@abqueiroz/design-system on GitHub Packages) is
+# installed with the workflow's own GITHUB_TOKEN, no personal token: the
+# package must grant this repository read access (package settings > Manage
+# Actions access > Add repository, role Read).
 name: CI
 
 on:
@@ -20,8 +22,12 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  packages: read
+
 env:
-  NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
+  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   checks:
