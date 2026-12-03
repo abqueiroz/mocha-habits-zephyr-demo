@@ -6,7 +6,7 @@ import { Button, FormTextInput, Typography } from '@mocha/design-system'
 import { useMutation } from '@tanstack/react-query'
 import { UserRound } from 'lucide-react'
 import { ApiError, updateName, useSessionUser } from '@mocha-demo/api-client'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 import { PageHeader } from '@mocha-demo/ui'
 
 /** The field error a mutation reported for `field`, if any. */

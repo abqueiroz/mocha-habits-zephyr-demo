@@ -20,11 +20,11 @@ import {
   FormDialogFooter,
 } from '@mocha-demo/ui'
 import { ApiError } from '@mocha-demo/api-client'
-import { errorMessage } from '@mocha-demo/i18n'
-import { formatNumber } from '@mocha-demo/i18n'
+import { errorMessage } from '@mocha-demo/messages'
+import { formatNumber } from '@mocha-demo/messages'
 import type { Goal } from '@mocha-demo/api-types'
 import { useAdvanceGoal, useUndoGoalProgress } from './goals-api'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 interface GoalProgressDialogProps {
   open: boolean

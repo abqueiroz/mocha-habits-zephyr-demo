@@ -15,7 +15,7 @@
   "dependencies": {
     "lucide-react": "^1.0.0",
     "@mocha/design-system": "npm:@abqueiroz/design-system@^0.1.4",
-    "@mocha-demo/i18n": "workspace:*",
+    "@mocha-demo/messages": "workspace:*",
     "@mocha-demo/api-types": "workspace:*",
     "@mocha-demo/api-client": "workspace:*"
   },

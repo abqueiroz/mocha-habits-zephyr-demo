@@ -13,13 +13,13 @@ import {
 } from '@mocha/design-system'
 import { Check, Globe, Lock, Sparkles } from 'lucide-react'
 import { ErrorState } from '@mocha-demo/ui'
-import { currentLanguage } from '@mocha-demo/i18n'
-import { formatDay, formatNumber } from '@mocha-demo/i18n'
+import { LOCALE } from '@mocha-demo/messages'
+import { formatDay, formatNumber } from '@mocha-demo/messages'
 import type { Contribution, ContributionGoal, Profile } from '@mocha-demo/api-types'
 import { ActivityTimeline } from './activity-timeline'
 import { ProfileSummary } from './profile-summary'
 import { useProfile } from '@mocha-demo/api-client'
-import { useT, fixedT } from '@mocha-demo/i18n'
+import { useT, fixedT } from '@mocha-demo/messages'
 
 const t = fixedT('profile')
 
@@ -350,7 +350,7 @@ export function ProfileView({ publicId, renderTop, renderGoals }: ProfileViewPro
               <ContributionGraph
                 range={profile.range}
                 days={profile.contributions}
-                locale={currentLanguage()}
+                locale={LOCALE}
                 weekdayLabels={t('view.graphWeekdays', { returnObjects: true })}
                 lessLabel={t('view.less')}
                 moreLabel={t('view.more')}

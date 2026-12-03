@@ -3,9 +3,9 @@ import { A as Put, B as isObject, C as Body, D as Get, E as Delete, G as CONTROL
 import { resolve } from "path";
 import * as fs from "fs";
 import { randomUUID } from "crypto";
-import { A as object, C as Pool, D as ZodISODate, E as number, F as flattenError, M as string, N as union, O as _enum, P as _isoDate, T as envSchema, _ as sql, a as gte, c as isNull, i as eq, j as preprocess, k as literal, l as lte, n as asc, o as inArray, r as and, s as isNotNull, t as drizzle } from "./chunks/driver-BUKN8us9.js";
-import { a as checkIns, c as users, i as periodBounds, n as dateIn, o as goals, r as dayOfWeek, s as schema_exports, t as addDays } from "./chunks/dates-CZ8W-7ab.js";
-import { t as runMigrations } from "./chunks/run-migrations-dxjhARVe.js";
+import { A as number, D as number$1, F as flattenError, M as preprocess, N as string, O as ZodISODate, P as _isoDate, a as asc, c as gte, d as lt, f as lte, i as envSchema, j as object, k as _enum, l as inArray, n as Pool, o as and, p as or, s as eq, t as drizzle, u as isNull, x as sql } from "./chunks/driver-C7DGKH2k.js";
+import { a as dayOfWeek, c as goalProgress, d as streakFreezes, f as users, i as dateIn, l as goals, n as computeObjective, o as periodBounds, p as generatePublicId, r as addDays, s as checkIns, t as seedDemoData, u as schema_exports } from "./chunks/seed-demo-BDkDSGks.js";
+import { t as runMigrations } from "./chunks/run-migrations--24wndvN.js";
 import { createRequire as __createRequire } from "node:module";
 function __require() {
 	const require = __createRequire(import.meta.url);
@@ -160,7 +160,7 @@ const CONFIGURATION_LOADED = Symbol("CONFIGURATION_LOADED");
 const PARTIAL_CONFIGURATION_KEY = "PARTIAL_CONFIGURATION_KEY";
 const VALIDATED_ENV_PROPNAME = Symbol("PROCESS_ENV_VALIDATED");
 // ../node_modules/.pnpm/@nestjs+config@12.1.1_@nestjs+common@12.6.3_reflect-metadata@0.2.2_rxjs@7.8.2_supports-color@7.2.0__rxjs@7.8.2/node_modules/@nestjs/config/dist/config-loaded.module.js
-var __decorate$17 = function(decorators, target, key, desc) {
+var __decorate$20 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -171,7 +171,7 @@ var __decorate$17 = function(decorators, target, key, desc) {
 * without any `forRoot()` call doesn't wait for a signal that never comes.
 */
 let ConfigLoadedModule = class ConfigLoadedModule {};
-ConfigLoadedModule = __decorate$17([Global(), Module({
+ConfigLoadedModule = __decorate$20([Global(), Module({
 	providers: [{
 		provide: CONFIGURATION_LOADED,
 		useFactory: () => {
@@ -965,16 +965,16 @@ function readEnvFiles(envFilePaths, parser) {
 	return config;
 }
 // ../node_modules/.pnpm/@nestjs+config@12.1.1_@nestjs+common@12.6.3_reflect-metadata@0.2.2_rxjs@7.8.2_supports-color@7.2.0__rxjs@7.8.2/node_modules/@nestjs/config/dist/config.service.js
-var __decorate$16 = function(decorators, target, key, desc) {
+var __decorate$19 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
 	return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-var __metadata$8 = function(k, v) {
+var __metadata$10 = function(k, v) {
 	if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-var __param$8 = function(paramIndex, decorator) {
+var __param$10 = function(paramIndex, decorator) {
 	return function(target, key) {
 		decorator(target, key, paramIndex);
 	};
@@ -1165,14 +1165,14 @@ let ConfigService = class ConfigService {
 		this.validatedEnv?.update(key, value);
 	}
 };
-ConfigService = __decorate$16([
+ConfigService = __decorate$19([
 	Injectable(),
-	__param$8(0, Optional()),
-	__param$8(0, Inject(CONFIGURATION_TOKEN)),
-	__metadata$8("design:paramtypes", [Object])
+	__param$10(0, Optional()),
+	__param$10(0, Inject(CONFIGURATION_TOKEN)),
+	__metadata$10("design:paramtypes", [Object])
 ], ConfigService);
 // ../node_modules/.pnpm/@nestjs+config@12.1.1_@nestjs+common@12.6.3_reflect-metadata@0.2.2_rxjs@7.8.2_supports-color@7.2.0__rxjs@7.8.2/node_modules/@nestjs/config/dist/config-host.module.js
-var __decorate$15 = function(decorators, target, key, desc) {
+var __decorate$18 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1182,7 +1182,7 @@ var __decorate$15 = function(decorators, target, key, desc) {
 * @publicApi
 */
 let ConfigHostModule = class ConfigHostModule {};
-ConfigHostModule = __decorate$15([Global(), Module({
+ConfigHostModule = __decorate$18([Global(), Module({
 	providers: [{
 		provide: CONFIGURATION_TOKEN,
 		useFactory: () => ({})
@@ -1366,7 +1366,7 @@ var ValidatedEnv = class {
 	}
 };
 // ../node_modules/.pnpm/@nestjs+config@12.1.1_@nestjs+common@12.6.3_reflect-metadata@0.2.2_rxjs@7.8.2_supports-color@7.2.0__rxjs@7.8.2/node_modules/@nestjs/config/dist/config.module.js
-var __decorate$14 = function(decorators, target, key, desc) {
+var __decorate$17 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1614,7 +1614,7 @@ let ConfigModule = ConfigModule_1 = class ConfigModule {
 ConfigModule._envVariablesLoaded = new Promise((resolve) => ConfigModule_1.environmentVariablesLoadedSignal = resolve);
 ConfigModule.pendingEnvLoads = /* @__PURE__ */ new Set();
 ConfigModule.loadedEnv = /* @__PURE__ */ new Map();
-ConfigModule = ConfigModule_1 = __decorate$14([Module({
+ConfigModule = ConfigModule_1 = __decorate$17([Module({
 	imports: [ConfigHostModule],
 	providers: [{
 		provide: ConfigService,
@@ -1629,72 +1629,15 @@ ConfigModule = ConfigModule_1 = __decorate$14([Module({
 	}],
 	exports: [ConfigHostModule, ConfigService]
 })], ConfigModule);
-// ../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js
-function date(params) {
-	return _isoDate(ZodISODate, params);
-}
-// ../node_modules/.pnpm/drizzle-orm@0.45.4_@types+pg@8.23.1_pg@8.23.1/node_modules/drizzle-orm/sql/functions/aggregate.js
-function count(expression) {
-	return sql`count(${expression || sql.raw("*")})`.mapWith(Number);
-}
-// dist/database/database.constants.js
-const PG_POOL = Symbol("PG_POOL");
-const DATABASE = Symbol("DATABASE");
-// dist/database/database.module.js
-var __decorate$13 = function(decorators, target, key, desc) {
-	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-	return c > 3 && r && Object.defineProperty(target, key, r), r;
-};
-var __metadata$7 = function(k, v) {
-	if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-};
-var __param$7 = function(paramIndex, decorator) {
-	return function(target, key) {
-		decorator(target, key, paramIndex);
-	};
-};
-let DatabaseModule = class DatabaseModule {
-	pool;
-	logger = new Logger("Database");
-	constructor(pool) {
-		this.pool = pool;
-		this.pool.on("error", (error) => this.logger.error(`Idle client failed: ${error.message}`));
-	}
-	async onApplicationShutdown() {
-		await this.pool.end();
-	}
-};
-DatabaseModule = __decorate$13([
-	Global(),
-	Module({
-		providers: [{
-			provide: PG_POOL,
-			inject: [ConfigService],
-			useFactory: (config) => new Pool({
-				connectionString: config.get("DATABASE_URL", { infer: true }),
-				max: 5,
-				connectionTimeoutMillis: 1e4
-			})
-		}, {
-			provide: DATABASE,
-			inject: [PG_POOL],
-			useFactory: (pool) => drizzle({
-				client: pool,
-				schema: schema_exports
-			})
-		}],
-		exports: [DATABASE]
-	}),
-	__param$7(0, Inject(PG_POOL)),
-	__metadata$7("design:paramtypes", [Pool])
-], DatabaseModule);
 // ../frontend/shared/api-types/dist/messages.js
-/** A message key, with its parameters as a query string: `validation.maxTarget?max=7`. */
+/** A message key, with its parameters as a query string: `shield.limitReached?max=3`. */
 function msg(key, params) {
 	if (!params) return key;
 	return `${key}?${Object.entries(params).map(([name, value]) => `${encodeURIComponent(name)}=${encodeURIComponent(String(value))}`).join("&")}`;
+}
+// ../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js
+function date(params) {
+	return _isoDate(ZodISODate, params);
 }
 // ../frontend/shared/api-types/dist/schemas.js
 const periodSchema = _enum([
@@ -1709,30 +1652,37 @@ const MAX_TARGET = {
 	weekly: 7,
 	monthly: 31
 };
-/** `YYYY-MM-DD`. An empty string (a cleared date field) reads as "no date". */
-const optionalDate = union([date({ error: msg("validation.invalidDate") }), literal("").transform(() => null)]).nullable().default(null);
+const objectiveInputSchema = object({
+	total: number().int().min(1, msg("validation.objectiveTotalMin")).max(1e6),
+	pace: number().int().min(1, msg("validation.paceMin")).max(1e6),
+	unit: string().trim().max(30).default("")
+}).refine(({ pace, total }) => pace <= total, {
+	path: ["pace"],
+	message: msg("validation.paceAboveTotal")
+});
 const goalInputSchema = object({
 	title: string().trim().min(1, msg("validation.goalTitleRequired")).max(80, msg("validation.goalTitleTooLong")),
 	description: string().trim().max(500, msg("validation.descriptionTooLong")).default(""),
 	period: periodSchema,
 	target: number().int().min(1, msg("validation.targetMin")),
-	visibility: visibilitySchema.default("private"),
-	/** Defaults to the owner's today when absent. */
-	startDate: optionalDate,
-	endDate: optionalDate
-}).superRefine(({ period, target, startDate, endDate }, context) => {
+	visibility: visibilitySchema,
+	endDate: date({ error: msg("validation.invalidDate") }).nullable().default(null),
+	objective: objectiveInputSchema.nullable().default(null)
+}).superRefine(({ period, target }, context) => {
 	if (target > MAX_TARGET[period]) context.addIssue({
 		code: "custom",
 		path: ["target"],
 		message: msg("validation.maxTarget", { max: MAX_TARGET[period] })
 	});
-	if (startDate && endDate && endDate < startDate) context.addIssue({
-		code: "custom",
-		path: ["endDate"],
-		message: msg("validation.endBeforeStart")
-	});
 });
-const checkInInputSchema = preprocess((value) => value ?? {}, object({ note: string().trim().max(280, msg("validation.noteTooLong")).optional() }));
+/** A check-in may come with no body at all. */
+const checkInInputSchema = preprocess((value) => value ?? {}, object({
+	amount: number().int().min(1, msg("validation.amountMin")).max(1e6).optional(),
+	note: string().trim().max(280, msg("validation.noteTooLong")).optional(),
+	date: date().optional()
+}));
+const goalsListQuerySchema = object({ includeArchived: _enum(["true", "false"]).optional() });
+const undoCheckInQuerySchema = object({ date: date().optional() });
 function isTimezone(value) {
 	try {
 		new Intl.DateTimeFormat("en-CA", { timeZone: value });
@@ -1741,14 +1691,23 @@ function isTimezone(value) {
 		return false;
 	}
 }
-const profileInputSchema = object({
-	name: string().trim().min(1, msg("validation.nameRequired")).max(60, msg("validation.nameTooLong")),
-	timezone: string().refine(isTimezone, msg("validation.invalidTimezone"))
+/**
+* What the person edits about their account: their name (Settings) and the
+* device timezone the app keeps in sync. Both optional, so each sends only
+* its field.
+*/
+const accountUpdateSchema = object({
+	name: string().trim().min(1, msg("validation.nameRequired")).max(60, msg("validation.nameTooLong")).optional(),
+	timezone: string().refine(isTimezone, msg("validation.invalidTimezone")).optional()
 });
-const goalsQuerySchema = object({ status: _enum(["active", "archived"]).default("active") });
-const performanceQuerySchema = object({ 
-/** A calendar year; absent means the last 12 months up to today. */
-year: number().int().min(2e3).max(2100).optional() });
+const profileQuerySchema = object({
+	/** A calendar year; absent means the last 12 months up to today. */
+	year: number$1().int().min(2e3).max(2100).optional(),
+	/** `home`: just what the Home page reads. */
+	view: _enum(["full", "home"]).default("full")
+});
+const useShieldInputSchema = preprocess((value) => value ?? {}, object({ date: date().optional() }));
+const selectBadgeInputSchema = object({ badgeId: string().trim().min(1).max(64).nullable() });
 // dist/common/zod-validation.pipe.js
 /**
 * Validates a body or query with a schema from @mocha-demo/api-types, the same
@@ -1769,17 +1728,24 @@ var ZodValidationPipe = class {
 		return result.data;
 	}
 };
+// ../node_modules/.pnpm/drizzle-orm@0.45.4_@types+pg@8.23.1_pg@8.23.1/node_modules/drizzle-orm/sql/functions/aggregate.js
+function count(expression) {
+	return sql`count(${expression || sql.raw("*")})`.mapWith(Number);
+}
+// dist/database/database.constants.js
+const PG_POOL = Symbol("PG_POOL");
+const DATABASE = Symbol("DATABASE");
 // dist/users/users.service.js
-var __decorate$12 = function(decorators, target, key, desc) {
+var __decorate$16 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
 	return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-var __metadata$6 = function(k, v) {
+var __metadata$9 = function(k, v) {
 	if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-var __param$6 = function(paramIndex, decorator) {
+var __param$9 = function(paramIndex, decorator) {
 	return function(target, key) {
 		decorator(target, key, paramIndex);
 	};
@@ -1801,7 +1767,9 @@ let UsersService = class UsersService {
 	async onModuleInit() {
 		if ((await this.db.insert(users).values({
 			id: this.demoUserId,
-			name: "Visitante"
+			publicId: generatePublicId(),
+			name: "Guest",
+			email: "guest@mocha.demo"
 		}).onConflictDoNothing().returning({ id: users.id })).length) this.logger.log(`Created demo user ${this.demoUserId}`);
 	}
 	async current() {
@@ -1809,57 +1777,23 @@ let UsersService = class UsersService {
 		if (!user) throw new Error(`Demo user ${this.demoUserId} is missing`);
 		return user;
 	}
-	async update(id, values) {
-		const [user] = await this.db.update(users).set(values).where(eq(users.id, id)).returning();
-		return user;
+	/** Mocha's `updateAccount`: the name from Settings, the timezone the app syncs. */
+	async updateAccount(user, { name, timezone }) {
+		const changes = {};
+		if (name !== void 0 && name !== user.name) changes.name = name;
+		if (timezone !== void 0 && timezone !== user.timezone) changes.timezone = timezone;
+		if (Object.keys(changes).length === 0) return user;
+		const [updated] = await this.db.update(users).set(changes).where(eq(users.id, user.id)).returning();
+		if (changes.name) this.logger.log(`User ${user.publicId} changed their name`);
+		if (changes.timezone) this.logger.log(`User ${user.publicId} moved to timezone ${changes.timezone}`);
+		return updated;
 	}
 };
-UsersService = __decorate$12([
+UsersService = __decorate$16([
 	Injectable(),
-	__param$6(0, Inject(DATABASE)),
-	__metadata$6("design:paramtypes", [Object, ConfigService])
+	__param$9(0, Inject(DATABASE)),
+	__metadata$9("design:paramtypes", [Object, ConfigService])
 ], UsersService);
-// dist/domain/goals.js
-/** Whether a goal accepts a check-in on `date`: between its start and end dates. */
-function isOpen(goal, date) {
-	return date >= goal.startDate && (goal.endDate === null || date <= goal.endDate);
-}
-/**
-* The first day whose check-ins `presentGoal` may need for every goal: the
-* start of the longest period containing today (a month).
-*/
-function earliestPeriodStart(goals, today) {
-	return goals.map(({ period }) => periodBounds(today, period).start).sort()[0] ?? today;
-}
-/**
-* A goal as the API shows it, from the goal and its recent check-ins (at least
-* those since `earliestPeriodStart`). Same rules as Mocha's GoalsService.list.
-*/
-function presentGoal(goal, checkIns, today) {
-	const { start, end } = periodBounds(today, goal.period);
-	const own = checkIns.filter(({ goalId }) => goalId === goal.id);
-	const inPeriod = own.filter(({ date }) => date >= start && date <= end).length;
-	const todayCheckIn = own.find(({ date }) => date === today);
-	return {
-		id: goal.id,
-		title: goal.title,
-		description: goal.description,
-		period: goal.period,
-		target: goal.target,
-		visibility: goal.visibility,
-		startDate: goal.startDate,
-		endDate: goal.endDate,
-		archivedAt: goal.archivedAt ? goal.archivedAt.toISOString() : null,
-		progress: {
-			count: inPeriod,
-			target: goal.target,
-			completed: inPeriod >= goal.target
-		},
-		doneToday: Boolean(todayCheckIn),
-		todayNote: todayCheckIn?.note ?? "",
-		canCheckIn: !goal.archivedAt && isOpen(goal, today)
-	};
-}
 /** The more goals completed in a single day, the larger the day's bonus. */
 const BONUS_TIERS = [
 	{
@@ -1888,35 +1822,34 @@ function dayPoints(checkIns) {
 function nextBonusTier(checkIns) {
 	return BONUS_TIERS.find((tier) => tier.checkIns > checkIns) ?? null;
 }
-/** Today's score: what the Home bonus meter and every check-in answer show. */
-function summarizeDay(date, checkIns) {
-	return {
-		date,
-		checkIns,
-		bonus: dayBonus(checkIns),
-		points: dayPoints(checkIns),
-		nextTier: nextBonusTier(checkIns)
-	};
-}
 /**
 * A streak counts consecutive days with a check-in. It stays alive until the
 * end of today, so it only breaks after a full day without one.
+* Frozen dates (Streak Shields) bridge missed days without breaking the run.
 */
-function computeStreaks(dates, today) {
+function computeStreaks(dates, today, frozenDates = []) {
 	const days = new Set(dates);
-	const sorted = [...days].sort();
+	const frozen = new Set(frozenDates.filter((d) => !days.has(d)));
+	const allDates = [.../* @__PURE__ */ new Set([...days, ...frozen])].sort();
 	let longest = 0;
 	let run = 0;
 	let previous;
-	for (const date of sorted) {
-		run = previous && addDays(previous, 1) === date ? run + 1 : 1;
-		longest = Math.max(longest, run);
-		previous = date;
+	for (const date of allDates) {
+		const isConsecutive = Boolean(previous && addDays(previous, 1) === date);
+		if (days.has(date)) {
+			run = isConsecutive ? run + 1 : 1;
+			longest = Math.max(longest, run);
+			previous = date;
+		} else if (frozen.has(date) && run > 0 && isConsecutive) previous = date;
+		else {
+			run = 0;
+			previous = void 0;
+		}
 	}
 	let current = 0;
-	let cursor = days.has(today) ? today : addDays(today, -1);
-	while (days.has(cursor)) {
-		current += 1;
+	let cursor = days.has(today) || frozen.has(today) ? today : addDays(today, -1);
+	while (days.has(cursor) || frozen.has(cursor)) {
+		if (days.has(cursor)) current += 1;
 		cursor = addDays(cursor, -1);
 	}
 	return {
@@ -1924,6 +1857,261 @@ function computeStreaks(dates, today) {
 		longest
 	};
 }
+// dist/badges/badge-catalog.js
+const tiers = (category, metric, prefix, thresholds) => thresholds.map((threshold, index) => ({
+	id: `${prefix}-${threshold}`,
+	category,
+	tier: index + 1,
+	metric,
+	threshold
+}));
+const BADGE_CATALOG = [
+	...tiers("streak", "longestStreak", "streak", [
+		7,
+		30,
+		100,
+		365
+	]),
+	...tiers("checkins", "checkIns", "checkins", [
+		50,
+		250,
+		1e3
+	]),
+	...tiers("goals", "goalsCreated", "goals", [
+		5,
+		15,
+		40
+	])
+];
+const BADGES_BY_ID = new Map(BADGE_CATALOG.map((badge) => [badge.id, badge]));
+function findBadge(id) {
+	return BADGES_BY_ID.get(id);
+}
+function evaluateBadges(metrics) {
+	return BADGE_CATALOG.map((badge) => {
+		const progress = metrics[badge.metric];
+		return {
+			...badge,
+			progress,
+			unlocked: progress >= badge.threshold
+		};
+	});
+}
+function isBadgeUnlocked(id, metrics) {
+	const badge = findBadge(id);
+	return Boolean(badge && metrics[badge.metric] >= badge.threshold);
+}
+/**
+* The stored selection, only while it still names a known badge the user has:
+* a badge removed from the catalog, or one lost (e.g. goals deleted), is
+* no longer shown.
+*/
+function resolveSelectedBadge(selectedBadgeId, metrics) {
+	if (!selectedBadgeId || !isBadgeUnlocked(selectedBadgeId, metrics)) return null;
+	return findBadge(selectedBadgeId) ?? null;
+}
+// dist/badges/badges.service.js
+var __decorate$15 = function(decorators, target, key, desc) {
+	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+	return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata$8 = function(k, v) {
+	if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+var __param$8 = function(paramIndex, decorator) {
+	return function(target, key) {
+		decorator(target, key, paramIndex);
+	};
+};
+let BadgesService = class BadgesService {
+	db;
+	constructor(db) {
+		this.db = db;
+	}
+	async list(user) {
+		const [selectedBadgeId, metrics] = await Promise.all([this.findSelectedBadgeId(user.id), this.computeMetrics(user.id, user.timezone)]);
+		return this.buildResponse(selectedBadgeId, metrics);
+	}
+	/** `null` clears the selection; anything else must be a badge the user has. */
+	async select(user, badgeId) {
+		const metrics = await this.computeMetrics(user.id, user.timezone);
+		if (badgeId !== null) {
+			if (!findBadge(badgeId)) throw new BadRequestException(msg("badge.unknown"));
+			if (!isBadgeUnlocked(badgeId, metrics)) throw new BadRequestException(msg("badge.locked"));
+		}
+		const [updated] = await this.db.update(users).set({ selectedBadgeId: badgeId }).where(eq(users.id, user.id)).returning({ id: users.id });
+		if (!updated) throw new NotFoundException(msg("person.notFound"));
+		return this.buildResponse(badgeId, metrics);
+	}
+	/**
+	* The badge a profile shows: the owner's choice, while it is still a known
+	* badge they have. Metrics are only computed when there is a choice.
+	*/
+	async findDisplayedBadge(userId, timezone, selectedBadgeId) {
+		const badge = selectedBadgeId ? findBadge(selectedBadgeId) : void 0;
+		if (!badge) return null;
+		return await this.metricQueries[badge.metric](userId, dateIn(timezone)) >= badge.threshold ? {
+			id: badge.id,
+			category: badge.category,
+			tier: badge.tier
+		} : null;
+	}
+	/**
+	* Badges count everything the user did, private goals included: a badge
+	* only says a threshold was reached, never what was done.
+	*/
+	async computeMetrics(userId, timezone) {
+		const today = dateIn(timezone);
+		const [longestStreak, checkInCount, goalsCreated] = await Promise.all([
+			this.metricQueries.longestStreak(userId, today),
+			this.metricQueries.checkIns(userId, today),
+			this.metricQueries.goalsCreated(userId, today)
+		]);
+		return {
+			longestStreak,
+			checkIns: checkInCount,
+			goalsCreated
+		};
+	}
+	metricQueries = {
+		longestStreak: async (userId, today) => {
+			const [dayRows, freezeRows] = await Promise.all([this.db.selectDistinct({ date: checkIns.date }).from(checkIns).where(eq(checkIns.userId, userId)), this.db.select({ date: streakFreezes.date }).from(streakFreezes).where(eq(streakFreezes.userId, userId))]);
+			return computeStreaks(dayRows.map(({ date }) => date), today, freezeRows.map(({ date }) => date)).longest;
+		},
+		checkIns: async (userId) => {
+			const [row] = await this.db.select({ value: count() }).from(checkIns).where(eq(checkIns.userId, userId));
+			return row?.value ?? 0;
+		},
+		goalsCreated: async (userId) => {
+			const [row] = await this.db.select({ value: count() }).from(goals).where(eq(goals.userId, userId));
+			return row?.value ?? 0;
+		}
+	};
+	async findSelectedBadgeId(userId) {
+		const [row] = await this.db.select({ selectedBadgeId: users.selectedBadgeId }).from(users).where(eq(users.id, userId));
+		if (!row) throw new NotFoundException(msg("person.notFound"));
+		return row.selectedBadgeId;
+	}
+	buildResponse(selectedBadgeId, metrics) {
+		return {
+			selectedBadgeId: resolveSelectedBadge(selectedBadgeId, metrics)?.id ?? null,
+			badges: evaluateBadges(metrics)
+		};
+	}
+};
+BadgesService = __decorate$15([
+	Injectable(),
+	__param$8(0, Inject(DATABASE)),
+	__metadata$8("design:paramtypes", [Object])
+], BadgesService);
+// dist/badges/badges.controller.js
+var __decorate$14 = function(decorators, target, key, desc) {
+	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+	return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata$7 = function(k, v) {
+	if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+var __param$7 = function(paramIndex, decorator) {
+	return function(target, key) {
+		decorator(target, key, paramIndex);
+	};
+};
+let BadgesController = class BadgesController {
+	badges;
+	users;
+	constructor(badges, users) {
+		this.badges = badges;
+		this.users = users;
+	}
+	async list() {
+		return this.badges.list(await this.users.current());
+	}
+	async select(body) {
+		return this.badges.select(await this.users.current(), body.badgeId);
+	}
+};
+__decorate$14([
+	Get(),
+	__metadata$7("design:type", Function),
+	__metadata$7("design:paramtypes", []),
+	__metadata$7("design:returntype", Promise)
+], BadgesController.prototype, "list", null);
+__decorate$14([
+	Put("selected"),
+	__param$7(0, Body(new ZodValidationPipe(selectBadgeInputSchema))),
+	__metadata$7("design:type", Function),
+	__metadata$7("design:paramtypes", [Object]),
+	__metadata$7("design:returntype", Promise)
+], BadgesController.prototype, "select", null);
+BadgesController = __decorate$14([Controller("badges"), __metadata$7("design:paramtypes", [BadgesService, UsersService])], BadgesController);
+// dist/badges/badges.module.js
+var __decorate$13 = function(decorators, target, key, desc) {
+	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+	return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+let BadgesModule = class BadgesModule {};
+BadgesModule = __decorate$13([Module({
+	controllers: [BadgesController],
+	providers: [BadgesService],
+	exports: [BadgesService]
+})], BadgesModule);
+// dist/database/database.module.js
+var __decorate$12 = function(decorators, target, key, desc) {
+	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+	return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata$6 = function(k, v) {
+	if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+var __param$6 = function(paramIndex, decorator) {
+	return function(target, key) {
+		decorator(target, key, paramIndex);
+	};
+};
+let DatabaseModule = class DatabaseModule {
+	pool;
+	logger = new Logger("Database");
+	constructor(pool) {
+		this.pool = pool;
+		this.pool.on("error", (error) => this.logger.error(`Idle client failed: ${error.message}`));
+	}
+	async onApplicationShutdown() {
+		await this.pool.end();
+	}
+};
+DatabaseModule = __decorate$12([
+	Global(),
+	Module({
+		providers: [{
+			provide: PG_POOL,
+			inject: [ConfigService],
+			useFactory: (config) => new Pool({
+				connectionString: config.get("DATABASE_URL", { infer: true }),
+				max: 5,
+				connectionTimeoutMillis: 1e4
+			})
+		}, {
+			provide: DATABASE,
+			inject: [PG_POOL],
+			useFactory: (pool) => drizzle({
+				client: pool,
+				schema: schema_exports
+			})
+		}],
+		exports: [DATABASE]
+	}),
+	__param$6(0, Inject(PG_POOL)),
+	__metadata$6("design:paramtypes", [Pool])
+], DatabaseModule);
 // dist/goals/goals.service.js
 var __decorate$11 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -1939,143 +2127,250 @@ var __param$5 = function(paramIndex, decorator) {
 		decorator(target, key, paramIndex);
 	};
 };
-/** A 400 shaped like a validation error, so the form shows it under the field. */
-const fieldError = (field, message) => new BadRequestException({
-	message: msg("validation.failed"),
-	errors: {
-		formErrors: [],
-		fieldErrors: { [field]: [message] }
-	}
-});
-let GoalsService = class GoalsService {
+var GoalsService_1;
+let GoalsService = GoalsService_1 = class GoalsService {
 	db;
-	logger = new Logger("Goals");
+	logger = new Logger(GoalsService_1.name);
 	constructor(db) {
 		this.db = db;
 	}
-	async list(owner, { status } = { status: "active" }) {
-		const rows = await this.db.select().from(goals).where(and(eq(goals.userId, owner.id), status === "archived" ? isNotNull(goals.archivedAt) : isNull(goals.archivedAt))).orderBy(asc(goals.createdAt));
-		return this.present(owner, rows);
-	}
-	async home(owner) {
-		const today = dateIn(owner.timezone);
-		const [active, days] = await Promise.all([this.list(owner), this.dailyCounts(owner.id)]);
-		return {
-			today: summarizeDay(today, days.find(({ date }) => date === today)?.count ?? 0),
-			stats: this.stats(days, today),
-			bonusTiers: BONUS_TIERS,
-			goals: active.filter((goal) => goal.canCheckIn)
-		};
-	}
-	async create(owner, input) {
-		const startDate = input.startDate ?? dateIn(owner.timezone);
-		if (input.endDate && input.endDate < startDate) throw fieldError("endDate", msg("validation.endBeforeStart"));
-		const [goal] = await this.db.insert(goals).values({
-			...input,
-			startDate,
-			userId: owner.id
-		}).returning();
-		this.logger.log(`Created goal ${goal.id}`);
-		return (await this.present(owner, [goal]))[0];
-	}
-	async update(owner, id, input) {
-		const existing = await this.findOwned(owner, id);
-		const startDate = input.startDate ?? existing.startDate;
-		if (input.endDate && input.endDate < startDate) throw fieldError("endDate", msg("validation.endBeforeStart"));
-		const [goal] = await this.db.update(goals).set({
-			...input,
-			startDate,
-			updatedAt: /* @__PURE__ */ new Date()
-		}).where(eq(goals.id, id)).returning();
-		return (await this.present(owner, [goal]))[0];
-	}
-	async archive(owner, id) {
-		await this.findOwned(owner, id);
-		const [goal] = await this.db.update(goals).set({
-			archivedAt: /* @__PURE__ */ new Date(),
-			updatedAt: /* @__PURE__ */ new Date()
-		}).where(eq(goals.id, id)).returning();
-		return (await this.present(owner, [goal]))[0];
-	}
-	async unarchive(owner, id) {
-		await this.findOwned(owner, id, { includeArchived: true });
-		const [goal] = await this.db.update(goals).set({
-			archivedAt: null,
-			updatedAt: /* @__PURE__ */ new Date()
-		}).where(eq(goals.id, id)).returning();
-		return (await this.present(owner, [goal]))[0];
-	}
-	/** Deletes the goal and, by cascade, its check-ins: its points leave the score. */
-	async remove(owner, id) {
-		await this.findOwned(owner, id, { includeArchived: true });
-		await this.db.delete(goals).where(eq(goals.id, id));
-		this.logger.log(`Deleted goal ${id}`);
-	}
-	async checkIn(owner, id, input) {
-		const goal = await this.findOwned(owner, id);
-		const today = dateIn(owner.timezone);
-		if (!isOpen(goal, today)) throw new BadRequestException(msg("goal.notActiveToday"));
-		const note = input.note ?? "";
-		await this.db.insert(checkIns).values({
-			goalId: id,
-			userId: owner.id,
-			date: today,
-			note
-		}).onConflictDoUpdate({
-			target: [checkIns.goalId, checkIns.date],
-			set: input.note === void 0 ? { goalId: id } : { note }
-		});
-		return this.checkInResult(owner, goal, today);
-	}
-	async undoCheckIn(owner, id) {
-		const goal = await this.findOwned(owner, id);
-		const today = dateIn(owner.timezone);
-		await this.db.delete(checkIns).where(and(eq(checkIns.goalId, id), eq(checkIns.date, today)));
-		return this.checkInResult(owner, goal, today);
-	}
-	/** Check-ins per day over the owner's whole history, oldest first. */
-	async dailyCounts(userId) {
-		return this.db.select({
-			date: checkIns.date,
-			count: count()
-		}).from(checkIns).where(eq(checkIns.userId, userId)).groupBy(checkIns.date).orderBy(asc(checkIns.date));
-	}
-	/** Computed on every read, never stored: a change of tiers applies to past days. */
-	stats(days, today) {
-		const streaks = computeStreaks(days.map(({ date }) => date), today);
-		return {
-			points: days.reduce((sum, day) => sum + dayPoints(day.count), 0),
-			checkIns: days.reduce((sum, day) => sum + day.count, 0),
-			currentStreak: streaks.current,
-			longestStreak: streaks.longest
-		};
-	}
-	async checkInResult(owner, goal, today) {
-		const [[view], [todayCount]] = await Promise.all([this.present(owner, [goal]), this.db.select({ value: count() }).from(checkIns).where(and(eq(checkIns.userId, owner.id), eq(checkIns.date, today)))]);
-		return {
-			goal: view,
-			today: summarizeDay(today, todayCount?.value ?? 0)
-		};
-	}
-	/** Goals as the API shows them, with one query for the check-ins of all of them. */
-	async present(owner, rows) {
+	/** Lists a user's goals with their progress in the current period. */
+	async list(owner, { publicOnly = false, includeArchived = false } = {}) {
+		const rows = await this.db.select().from(goals).where(and(eq(goals.userId, owner.id), includeArchived ? void 0 : isNull(goals.archivedAt), publicOnly ? eq(goals.visibility, "public") : void 0)).orderBy(asc(goals.createdAt));
 		if (rows.length === 0) return [];
+		const goalIds = rows.map((goal) => goal.id);
 		const today = dateIn(owner.timezone);
-		const recent = await this.db.select({
+		const yesterday = addDays(today, -1);
+		const periods = rows.map((goal) => periodBounds(today, goal.period));
+		const since = [yesterday, ...periods.map(({ start }) => start)].sort()[0];
+		const [recent, progressRows] = await Promise.all([this.db.select({
 			goalId: checkIns.goalId,
 			date: checkIns.date,
 			note: checkIns.note
-		}).from(checkIns).where(and(inArray(checkIns.goalId, rows.map(({ id }) => id)), gte(checkIns.date, earliestPeriodStart(rows, today))));
-		return rows.map((goal) => presentGoal(goal, recent, today));
+		}).from(checkIns).where(and(inArray(checkIns.goalId, goalIds), gte(checkIns.date, since))), this.db.select({
+			goalId: goalProgress.goalId,
+			date: goalProgress.date,
+			amount: goalProgress.amount,
+			note: goalProgress.note
+		}).from(goalProgress).where(inArray(goalProgress.goalId, goalIds)).orderBy(asc(goalProgress.date))]);
+		return rows.map((goal, index) => {
+			const { start, end } = periods[index];
+			const goalCheckIns = recent.filter(({ goalId }) => goalId === goal.id);
+			const dates = goalCheckIns.filter(({ date }) => date >= start && date <= end).map(({ date }) => date);
+			const goalProgressList = progressRows.filter(({ goalId }) => goalId === goal.id);
+			const todayCheckIn = goalCheckIns.find(({ date }) => date === today);
+			const todayNote = goalProgressList.find(({ date }) => date === today)?.note || todayCheckIn?.note || "";
+			const doneYesterday = goalCheckIns.some(({ date }) => date === yesterday);
+			const isArchived = Boolean(goal.archivedAt);
+			const objectiveState = goal.objectiveTotal !== null && goal.objectivePace !== null ? computeObjective({
+				total: goal.objectiveTotal,
+				pace: goal.objectivePace,
+				unit: goal.objectiveUnit
+			}, goalProgressList, today) : null;
+			return {
+				id: goal.id,
+				title: goal.title,
+				description: goal.description,
+				period: goal.period,
+				target: goal.target,
+				visibility: goal.visibility,
+				startDate: goal.startDate,
+				endDate: goal.endDate,
+				archivedAt: goal.archivedAt ? goal.archivedAt.toISOString() : null,
+				objective: objectiveState ? {
+					total: objectiveState.total,
+					unit: objectiveState.unit,
+					pace: objectiveState.pace,
+					currentPace: objectiveState.currentPace,
+					todayTarget: objectiveState.todayTarget,
+					todayDone: objectiveState.todayDone,
+					completed: objectiveState.completed,
+					remaining: objectiveState.remaining,
+					remainingCheckIns: objectiveState.remainingCheckIns
+				} : null,
+				progress: {
+					count: dates.length,
+					target: goal.target,
+					completed: dates.length >= goal.target
+				},
+				doneToday: dates.includes(today),
+				doneYesterday,
+				todayNote,
+				canCheckIn: !isArchived && this.isOpen(goal, today),
+				canCheckInYesterday: !isArchived && !doneYesterday && this.isOpen(goal, yesterday)
+			};
+		});
 	}
-	/** The same answer for "missing" and "not yours" keeps other people's goals hidden. */
-	async findOwned(owner, id, { includeArchived = false } = {}) {
-		const [goal] = await this.db.select().from(goals).where(and(eq(goals.id, id), eq(goals.userId, owner.id), includeArchived ? void 0 : isNull(goals.archivedAt)));
+	async create(user, input) {
+		const startDate = dateIn(user.timezone);
+		this.assertEndDate(input.endDate, startDate);
+		const { objective, ...fields } = input;
+		const [goal] = await this.db.insert(goals).values({
+			...fields,
+			objectiveTotal: objective?.total ?? null,
+			objectivePace: objective?.pace ?? null,
+			objectiveUnit: objective?.unit ?? "",
+			userId: user.id,
+			startDate
+		}).returning({ id: goals.id });
+		this.logger.log(`User ${user.publicId} created goal ${goal.id}`);
+		return this.present(user, goal.id);
+	}
+	async update(user, id, input) {
+		const goal = await this.findOwned(user, id);
+		const { objective, ...fields } = input;
+		this.assertEndDate(input.endDate, goal.startDate);
+		await this.db.update(goals).set({
+			...fields,
+			objectiveTotal: objective?.total ?? null,
+			objectivePace: objective?.pace ?? null,
+			objectiveUnit: objective?.unit ?? "",
+			updatedAt: /* @__PURE__ */ new Date()
+		}).where(eq(goals.id, id));
+		this.logger.log(`User ${user.publicId} updated goal ${id}`);
+		return this.present(user, id);
+	}
+	async remove(user, id) {
+		await this.findOwned(user, id);
+		await this.db.delete(goals).where(eq(goals.id, id));
+		this.logger.log(`User ${user.publicId} deleted goal ${id}`);
+	}
+	async archive(user, id) {
+		await this.findOwned(user, id, { includeArchived: true });
+		await this.db.update(goals).set({
+			archivedAt: /* @__PURE__ */ new Date(),
+			updatedAt: /* @__PURE__ */ new Date()
+		}).where(eq(goals.id, id));
+		this.logger.log(`User ${user.publicId} archived goal ${id}`);
+		return this.present(user, id, { includeArchived: true });
+	}
+	async unarchive(user, id) {
+		await this.findOwned(user, id, { includeArchived: true });
+		await this.db.update(goals).set({
+			archivedAt: null,
+			updatedAt: /* @__PURE__ */ new Date()
+		}).where(eq(goals.id, id));
+		this.logger.log(`User ${user.publicId} unarchived goal ${id}`);
+		return this.present(user, id, { includeArchived: true });
+	}
+	async checkIn(user, id, input = {}) {
+		const goal = await this.findOwned(user, id);
+		const today = dateIn(user.timezone);
+		const yesterday = addDays(today, -1);
+		const targetDate = input.date ?? today;
+		const cleanNote = input.note?.trim() ?? "";
+		if (targetDate !== today && targetDate !== yesterday) throw new BadRequestException(msg("goal.checkInWindow"));
+		if (!this.isOpen(goal, targetDate)) throw new BadRequestException(msg("goal.notActiveOnDate"));
+		const before = await this.countCheckIns(user.id, targetDate);
+		let completedGoalOnDate = false;
+		if (goal.objectiveTotal !== null && goal.objectivePace !== null) {
+			const entries = await this.db.select({
+				date: goalProgress.date,
+				amount: goalProgress.amount,
+				note: goalProgress.note
+			}).from(goalProgress).where(eq(goalProgress.goalId, id)).orderBy(asc(goalProgress.date));
+			const config = {
+				total: goal.objectiveTotal,
+				pace: goal.objectivePace,
+				unit: goal.objectiveUnit
+			};
+			const stateBefore = computeObjective(config, entries, targetDate);
+			const added = input.amount ?? Math.max(1, stateBefore.todayTarget - stateBefore.todayDone);
+			const nextAmount = stateBefore.todayDone + added;
+			const existingProgress = entries.find(({ date }) => date === targetDate);
+			const nextNote = cleanNote || existingProgress?.note || "";
+			await this.db.insert(goalProgress).values({
+				goalId: id,
+				userId: user.id,
+				date: targetDate,
+				amount: nextAmount,
+				note: nextNote
+			}).onConflictDoUpdate({
+				target: [goalProgress.goalId, goalProgress.date],
+				set: {
+					amount: nextAmount,
+					note: nextNote,
+					updatedAt: /* @__PURE__ */ new Date()
+				}
+			});
+			const nextEntries = [...entries.filter(({ date }) => date !== targetDate), {
+				date: targetDate,
+				amount: nextAmount
+			}];
+			if (computeObjective(config, nextEntries, targetDate).doneToday) {
+				await this.db.insert(checkIns).values({
+					goalId: id,
+					userId: user.id,
+					date: targetDate,
+					note: nextNote
+				}).onConflictDoUpdate({
+					target: [checkIns.goalId, checkIns.date],
+					set: { note: nextNote }
+				});
+				completedGoalOnDate = true;
+			}
+		} else {
+			await this.db.insert(checkIns).values({
+				goalId: id,
+				userId: user.id,
+				date: targetDate,
+				note: cleanNote
+			}).onConflictDoUpdate({
+				target: [checkIns.goalId, checkIns.date],
+				set: cleanNote ? { note: cleanNote } : { date: targetDate }
+			});
+			completedGoalOnDate = true;
+		}
+		const after = await this.countCheckIns(user.id, targetDate);
+		const todayTotal = targetDate === today ? after : await this.countCheckIns(user.id, today);
+		this.logger.log(`User ${user.publicId} checked in goal ${id} on ${targetDate} (${completedGoalOnDate ? "completed" : "partial progress"})`);
+		return {
+			goal: await this.present(user, id),
+			today: this.summarizeDay(todayTotal),
+			bonusEarned: dayBonus(after) - dayBonus(before)
+		};
+	}
+	async undoCheckIn(user, id, date) {
+		await this.findOwned(user, id);
+		const today = dateIn(user.timezone);
+		const yesterday = addDays(today, -1);
+		const targetDate = date ?? today;
+		if (targetDate !== today && targetDate !== yesterday) throw new BadRequestException(msg("goal.undoWindow"));
+		await Promise.all([this.db.delete(checkIns).where(and(eq(checkIns.goalId, id), eq(checkIns.date, targetDate))), this.db.delete(goalProgress).where(and(eq(goalProgress.goalId, id), eq(goalProgress.date, targetDate)))]);
+		this.logger.log(`User ${user.publicId} undid check-in of goal ${id} on ${targetDate}`);
+		return {
+			goal: await this.present(user, id),
+			today: this.summarizeDay(await this.countCheckIns(user.id, today))
+		};
+	}
+	summarizeDay(checkInCount) {
+		return {
+			checkIns: checkInCount,
+			bonus: dayBonus(checkInCount),
+			points: dayPoints(checkInCount),
+			nextTier: nextBonusTier(checkInCount)
+		};
+	}
+	async countCheckIns(userId, date) {
+		const [result] = await this.db.select({ value: count() }).from(checkIns).where(and(eq(checkIns.userId, userId), eq(checkIns.date, date)));
+		return result.value;
+	}
+	async present(user, id, { includeArchived = false } = {}) {
+		return (await this.list(user, { includeArchived })).find((goal) => goal.id === id);
+	}
+	async findOwned(user, id, { includeArchived = false } = {}) {
+		const [goal] = await this.db.select().from(goals).where(and(eq(goals.id, id), eq(goals.userId, user.id), includeArchived ? void 0 : isNull(goals.archivedAt)));
 		if (!goal) throw new NotFoundException(msg("goal.notFound"));
 		return goal;
 	}
+	isOpen(goal, today) {
+		return today >= goal.startDate && (goal.endDate === null || today <= goal.endDate);
+	}
+	assertEndDate(endDate, startDate) {
+		if (endDate && endDate < startDate) throw new BadRequestException(msg("goal.endBeforeStart"));
+	}
 };
-GoalsService = __decorate$11([
+GoalsService = GoalsService_1 = __decorate$11([
 	Injectable(),
 	__param$5(0, Inject(DATABASE)),
 	__metadata$5("design:paramtypes", [Object])
@@ -2105,7 +2400,7 @@ let GoalsController = class GoalsController {
 		this.users = users;
 	}
 	async list(query) {
-		return this.goals.list(await this.users.current(), query);
+		return this.goals.list(await this.users.current(), { includeArchived: query.includeArchived === "true" });
 	}
 	async create(body) {
 		return this.goals.create(await this.users.current(), body);
@@ -2125,13 +2420,13 @@ let GoalsController = class GoalsController {
 	async checkIn(id, body) {
 		return this.goals.checkIn(await this.users.current(), id, body);
 	}
-	async undoCheckIn(id) {
-		return this.goals.undoCheckIn(await this.users.current(), id);
+	async undoCheckIn(id, query) {
+		return this.goals.undoCheckIn(await this.users.current(), id, query.date);
 	}
 };
 __decorate$10([
 	Get(),
-	__param$4(0, Query(new ZodValidationPipe(goalsQuerySchema))),
+	__param$4(0, Query(new ZodValidationPipe(goalsListQuerySchema))),
 	__metadata$4("design:type", Function),
 	__metadata$4("design:paramtypes", [Object]),
 	__metadata$4("design:returntype", Promise)
@@ -2152,32 +2447,32 @@ __decorate$10([
 	__metadata$4("design:returntype", Promise)
 ], GoalsController.prototype, "update", null);
 __decorate$10([
-	Post(":id/archive"),
 	HttpCode(200),
+	Post(":id/archive"),
 	__param$4(0, Param("id", goalId())),
 	__metadata$4("design:type", Function),
 	__metadata$4("design:paramtypes", [String]),
 	__metadata$4("design:returntype", Promise)
 ], GoalsController.prototype, "archive", null);
 __decorate$10([
-	Post(":id/unarchive"),
 	HttpCode(200),
+	Post(":id/unarchive"),
 	__param$4(0, Param("id", goalId())),
 	__metadata$4("design:type", Function),
 	__metadata$4("design:paramtypes", [String]),
 	__metadata$4("design:returntype", Promise)
 ], GoalsController.prototype, "unarchive", null);
 __decorate$10([
-	Delete(":id"),
 	HttpCode(204),
+	Delete(":id"),
 	__param$4(0, Param("id", goalId())),
 	__metadata$4("design:type", Function),
 	__metadata$4("design:paramtypes", [String]),
 	__metadata$4("design:returntype", Promise)
 ], GoalsController.prototype, "remove", null);
 __decorate$10([
-	Post(":id/check-in"),
 	HttpCode(200),
+	Post(":id/check-in"),
 	__param$4(0, Param("id", goalId())),
 	__param$4(1, Body(new ZodValidationPipe(checkInInputSchema))),
 	__metadata$4("design:type", Function),
@@ -2187,30 +2482,12 @@ __decorate$10([
 __decorate$10([
 	Delete(":id/check-in"),
 	__param$4(0, Param("id", goalId())),
+	__param$4(1, Query(new ZodValidationPipe(undoCheckInQuerySchema))),
 	__metadata$4("design:type", Function),
-	__metadata$4("design:paramtypes", [String]),
+	__metadata$4("design:paramtypes", [String, Object]),
 	__metadata$4("design:returntype", Promise)
 ], GoalsController.prototype, "undoCheckIn", null);
 GoalsController = __decorate$10([Controller("goals"), __metadata$4("design:paramtypes", [GoalsService, UsersService])], GoalsController);
-let HomeController = class HomeController {
-	goals;
-	users;
-	constructor(goals, users) {
-		this.goals = goals;
-		this.users = users;
-	}
-	/** Everything the Home page reads, in one request. */
-	async get() {
-		return this.goals.home(await this.users.current());
-	}
-};
-__decorate$10([
-	Get(),
-	__metadata$4("design:type", Function),
-	__metadata$4("design:paramtypes", []),
-	__metadata$4("design:returntype", Promise)
-], HomeController.prototype, "get", null);
-HomeController = __decorate$10([Controller("home"), __metadata$4("design:paramtypes", [GoalsService, UsersService])], HomeController);
 // dist/goals/goals.module.js
 var __decorate$9 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -2220,7 +2497,7 @@ var __decorate$9 = function(decorators, target, key, desc) {
 };
 let GoalsModule = class GoalsModule {};
 GoalsModule = __decorate$9([Module({
-	controllers: [GoalsController, HomeController],
+	controllers: [GoalsController],
 	providers: [GoalsService],
 	exports: [GoalsService]
 })], GoalsModule);
@@ -2298,10 +2575,12 @@ var __param$2 = function(paramIndex, decorator) {
 		decorator(target, key, paramIndex);
 	};
 };
-const present = (user) => ({
-	name: user.name,
-	timezone: user.timezone,
-	today: dateIn(user.timezone)
+/** Mocha's `GET /me` and `PATCH /me` (auth.controller.ts), for the demo user. */
+const present = ({ publicId, name, email, timezone }) => ({
+	publicId,
+	name,
+	email,
+	timezone
 });
 let MeController = class MeController {
 	users;
@@ -2311,9 +2590,9 @@ let MeController = class MeController {
 	async get() {
 		return present(await this.users.current());
 	}
+	/** The name from the settings form, and the device timezone the app syncs. */
 	async update(body) {
-		const user = await this.users.current();
-		return present(await this.users.update(user.id, body));
+		return present(await this.users.updateAccount(await this.users.current(), body));
 	}
 };
 __decorate$6([
@@ -2324,7 +2603,7 @@ __decorate$6([
 ], MeController.prototype, "get", null);
 __decorate$6([
 	Patch(),
-	__param$2(0, Body(new ZodValidationPipe(profileInputSchema))),
+	__param$2(0, Body(new ZodValidationPipe(accountUpdateSchema))),
 	__metadata$2("design:type", Function),
 	__metadata$2("design:paramtypes", [Object]),
 	__metadata$2("design:returntype", Promise)
@@ -2339,59 +2618,7 @@ var __decorate$5 = function(decorators, target, key, desc) {
 };
 let MeModule = class MeModule {};
 MeModule = __decorate$5([Module({ controllers: [MeController] })], MeModule);
-// dist/domain/performance.js
-/**
-* The dates the graph covers: a calendar year, or the last 52 weeks up to
-* today, starting on a Sunday so every column of the graph is a whole week.
-*/
-function resolveRange(today, year) {
-	if (year) return {
-		from: `${year}-01-01`,
-		to: `${year}-12-31`
-	};
-	return {
-		from: addDays(today, -(364 + dayOfWeek(today))),
-		to: today
-	};
-}
-/** Every year from the first day with possible activity to today, newest first. */
-function listYears(firstDay, today) {
-	const first = Number(firstDay.slice(0, 4));
-	const last = Number(today.slice(0, 4));
-	return Array.from({ length: Math.max(1, last - first + 1) }, (_, index) => last - index);
-}
-/** Totals over the days in range: check-ins per day, as grouped by the database. */
-function summarizeRange(days) {
-	const weekdays = [
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0
-	];
-	let bestDay = null;
-	let checkIns = 0;
-	let points = 0;
-	for (const day of days) {
-		weekdays[dayOfWeek(day.date)] += day.count;
-		checkIns += day.count;
-		points += dayPoints(day.count);
-		if (!bestDay || day.count > bestDay.count) bestDay = {
-			date: day.date,
-			count: day.count
-		};
-	}
-	return {
-		activeDays: days.length,
-		bestDay,
-		checkIns,
-		points,
-		weekdays
-	};
-}
-// dist/performance/performance.service.js
+// dist/profiles/profiles.service.js
 var __decorate$4 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -2406,71 +2633,278 @@ var __param$1 = function(paramIndex, decorator) {
 		decorator(target, key, paramIndex);
 	};
 };
-let PerformanceService = class PerformanceService {
+let ProfilesService = class ProfilesService {
 	db;
 	goals;
-	constructor(db, goals) {
+	badges;
+	constructor(db, goals, badges) {
 		this.db = db;
 		this.goals = goals;
+		this.badges = badges;
 	}
-	async get(owner, year) {
+	/**
+	* Everything here is computed from `visibleGoals`: a visitor's numbers come
+	* from public goals alone, so totals never reveal private activity.
+	*/
+	async get(viewer, publicId, year, view = "full") {
+		const full = view === "full";
+		const [owner] = await this.db.select({
+			id: users.id,
+			publicId: users.publicId,
+			name: users.name,
+			timezone: users.timezone,
+			streakShields: users.streakShields,
+			spentPoints: users.spentPoints,
+			loginPoints: users.loginPoints,
+			selectedBadgeId: users.selectedBadgeId,
+			createdAt: users.createdAt
+		}).from(users).where(eq(users.publicId, publicId.toUpperCase()));
+		if (!owner) throw new NotFoundException(msg("person.notFound"));
+		const isOwner = owner.id === viewer.id;
+		const visibleGoals = and(eq(goals.userId, owner.id), isOwner ? void 0 : eq(goals.visibility, "public"));
 		const today = dateIn(owner.timezone);
-		const range = resolveRange(today, year);
-		const [days, rows] = await Promise.all([this.goals.dailyCounts(owner.id), this.db.select({
-			date: checkIns.date,
-			id: goals.id,
-			title: goals.title,
-			note: checkIns.note
-		}).from(checkIns).innerJoin(goals, eq(goals.id, checkIns.goalId)).where(and(eq(checkIns.userId, owner.id), gte(checkIns.date, range.from), lte(checkIns.date, range.to))).orderBy(asc(goals.title))]);
-		const inRange = days.filter(({ date }) => date >= range.from && date <= range.to);
-		const summary = summarizeRange(inRange);
-		const allTime = this.goals.stats(days, today);
-		const contributionGoals = [];
-		const indexById = /* @__PURE__ */ new Map();
-		const goalsByDate = Map.groupBy(rows, ({ date }) => date);
-		const firstDay = [days[0]?.date, dateIn(owner.timezone, owner.createdAt)].filter((date) => Boolean(date)).sort()[0];
+		const yesterday = addDays(today, -1);
+		const range = this.resolveRange(today, year);
+		const [days, freezeRows, ownerGoals, contributionGoals, badge, activity] = await Promise.all([
+			this.db.select({
+				date: checkIns.date,
+				count: count()
+			}).from(checkIns).innerJoin(goals, eq(goals.id, checkIns.goalId)).where(visibleGoals).groupBy(checkIns.date).orderBy(asc(checkIns.date)),
+			this.db.select({ date: streakFreezes.date }).from(streakFreezes).where(eq(streakFreezes.userId, owner.id)).orderBy(asc(streakFreezes.date)),
+			this.goals.list(owner, { publicOnly: !isOwner }),
+			full ? this.db.select({
+				date: checkIns.date,
+				id: goals.id,
+				title: goals.title,
+				visibility: goals.visibility,
+				amount: goalProgress.amount,
+				unit: goals.objectiveUnit,
+				checkInNote: checkIns.note,
+				progressNote: goalProgress.note
+			}).from(checkIns).innerJoin(goals, eq(goals.id, checkIns.goalId)).leftJoin(goalProgress, and(eq(goalProgress.goalId, checkIns.goalId), eq(goalProgress.date, checkIns.date))).where(and(visibleGoals, gte(checkIns.date, range.from), lte(checkIns.date, range.to))).orderBy(asc(goals.title)) : Promise.resolve([]),
+			full ? this.badges.findDisplayedBadge(owner.id, owner.timezone, owner.selectedBadgeId) : Promise.resolve(null),
+			full ? this.buildActivity(visibleGoals, owner.timezone, range) : Promise.resolve([])
+		]);
+		const frozenDates = freezeRows.map(({ date }) => date);
+		let currentShields = owner.streakShields;
+		if (isOwner && currentShields > 0) {
+			const activeSet = new Set(days.map(({ date }) => date));
+			const frozenSet = new Set(frozenDates);
+			const twoDaysAgo = addDays(today, -2);
+			if (!activeSet.has(yesterday) && !frozenSet.has(yesterday) && activeSet.has(twoDaysAgo)) {
+				if (await this.db.transaction(async (tx) => {
+					const [inserted] = await tx.insert(streakFreezes).values({
+						userId: owner.id,
+						date: yesterday
+					}).onConflictDoNothing().returning({ id: streakFreezes.id });
+					if (!inserted) return false;
+					await tx.update(users).set({ streakShields: sql`GREATEST(0, ${users.streakShields} - 1)` }).where(eq(users.id, owner.id));
+					return true;
+				})) {
+					frozenDates.push(yesterday);
+					frozenDates.sort();
+					currentShields = Math.max(0, currentShields - 1);
+				}
+			}
+		}
+		const streaks = computeStreaks(days.map(({ date }) => date), today, frozenDates);
+		const todayCount = days.find(({ date }) => date === today)?.count ?? 0;
+		const loginPoints = isOwner ? owner.loginPoints : 0;
+		const totalPoints = days.reduce((sum, day) => sum + dayPoints(day.count), 0) + loginPoints;
+		const availablePoints = Math.max(0, totalPoints - owner.spentPoints);
+		const summary = {
+			user: {
+				publicId: owner.publicId,
+				name: owner.name,
+				joinedAt: owner.createdAt
+			},
+			isOwner,
+			streakShields: {
+				available: currentShields,
+				max: 3,
+				cost: 500,
+				spentPoints: owner.spentPoints,
+				availablePoints,
+				frozenDates: frozenDates.filter((date) => date >= range.from && date <= range.to)
+			},
+			today: {
+				date: today,
+				...this.goals.summarizeDay(todayCount)
+			},
+			stats: {
+				points: totalPoints,
+				bonusPoints: days.reduce((sum, day) => sum + dayBonus(day.count), 0),
+				loginPoints,
+				checkIns: days.reduce((sum, day) => sum + day.count, 0),
+				currentStreak: streaks.current,
+				longestStreak: streaks.longest
+			},
+			bonusTiers: BONUS_TIERS,
+			goals: ownerGoals
+		};
+		if (!full) return summary;
+		const goalList = [];
+		const goalIndex = /* @__PURE__ */ new Map();
+		const indexOf = ({ id, title, visibility, unit }) => {
+			let index = goalIndex.get(id);
+			if (index === void 0) {
+				index = goalList.push({
+					id,
+					title,
+					visibility,
+					unit
+				}) - 1;
+				goalIndex.set(id, index);
+			}
+			return index;
+		};
+		const goalsByDate = Map.groupBy(contributionGoals, ({ date }) => date);
+		const contributions = days.filter(({ date }) => date >= range.from && date <= range.to).map(({ date, count: checkInCount }) => ({
+			date,
+			count: checkInCount,
+			bonus: dayBonus(checkInCount),
+			points: dayPoints(checkInCount),
+			goals: (goalsByDate.get(date) ?? []).map((row) => ({
+				goal: indexOf(row),
+				amount: row.amount ?? void 0,
+				note: row.progressNote || row.checkInNote || void 0
+			}))
+		}));
 		return {
+			...summary,
+			badge,
 			year: year ?? null,
 			range,
-			years: listYears(firstDay, today),
-			contributions: inRange.map(({ date, count }) => ({
-				date,
-				count,
-				points: dayPoints(count),
-				goals: (goalsByDate.get(date) ?? []).map(({ id, title, note }) => {
-					let index = indexById.get(id);
-					if (index === void 0) {
-						index = contributionGoals.push({
-							id,
-							title
-						}) - 1;
-						indexById.set(id, index);
-					}
-					return note ? {
-						goal: index,
-						note
-					} : { goal: index };
-				})
-			})),
-			contributionGoals,
-			stats: {
-				points: summary.points,
-				checkIns: summary.checkIns,
-				activeDays: summary.activeDays,
-				bestDay: summary.bestDay,
-				currentStreak: allTime.currentStreak,
-				longestStreak: allTime.longestStreak
-			},
-			weekdays: summary.weekdays
+			years: this.listYears(dateIn(owner.timezone, owner.createdAt), today),
+			contributions,
+			contributionGoals: goalList,
+			activity
 		};
 	}
+	async buyStreakShield(user) {
+		const [owner] = await this.db.select({
+			id: users.id,
+			streakShields: users.streakShields,
+			spentPoints: users.spentPoints,
+			loginPoints: users.loginPoints
+		}).from(users).where(eq(users.id, user.id));
+		if (!owner) throw new NotFoundException(msg("person.notFound"));
+		if (owner.streakShields >= 3) throw new BadRequestException(msg("shield.limitReached", { max: 3 }));
+		const totalPoints = (await this.db.select({
+			date: checkIns.date,
+			count: count()
+		}).from(checkIns).where(eq(checkIns.userId, user.id)).groupBy(checkIns.date)).reduce((sum, day) => sum + dayPoints(day.count), 0) + owner.loginPoints;
+		const availablePoints = Math.max(0, totalPoints - owner.spentPoints);
+		if (availablePoints < 500) throw new BadRequestException(msg("shield.insufficientPoints", {
+			cost: 500,
+			balance: availablePoints
+		}));
+		await this.db.update(users).set({
+			streakShields: sql`${users.streakShields} + 1`,
+			spentPoints: sql`${users.spentPoints} + ${500}`
+		}).where(eq(users.id, user.id));
+		return this.get(user, user.publicId);
+	}
+	/**
+	* Grants the daily login bonus the first time the user opens the app on a
+	* given day (in their timezone). Repeated calls on the same day are no-ops.
+	*/
+	async claimDailyLogin(user) {
+		const today = dateIn(user.timezone);
+		const [updated] = await this.db.update(users).set({
+			loginPoints: sql`${users.loginPoints} + ${5}`,
+			lastLoginBonusDate: today
+		}).where(and(eq(users.id, user.id), or(isNull(users.lastLoginBonusDate), lt(users.lastLoginBonusDate, today)))).returning({ id: users.id });
+		return {
+			date: today,
+			awarded: Boolean(updated),
+			points: updated ? 5 : 0
+		};
+	}
+	async useStreakShield(user, date) {
+		const today = dateIn(user.timezone);
+		const yesterday = addDays(today, -1);
+		const targetDate = date ?? today;
+		if (targetDate !== today && targetDate !== yesterday) throw new BadRequestException(msg("shield.window"));
+		const [owner] = await this.db.select({ streakShields: users.streakShields }).from(users).where(eq(users.id, user.id));
+		if (!owner || owner.streakShields <= 0) throw new BadRequestException(msg("shield.none"));
+		await this.db.transaction(async (tx) => {
+			const [inserted] = await tx.insert(streakFreezes).values({
+				userId: user.id,
+				date: targetDate
+			}).onConflictDoNothing().returning({ id: streakFreezes.id });
+			if (!inserted) throw new BadRequestException(msg("shield.dateAlreadyProtected"));
+			await tx.update(users).set({ streakShields: sql`GREATEST(0, ${users.streakShields} - 1)` }).where(eq(users.id, user.id));
+		});
+		return this.get(user, user.publicId);
+	}
+	resolveRange(today, year) {
+		if (year) return {
+			from: `${year}-01-01`,
+			to: `${year}-12-31`
+		};
+		return {
+			from: addDays(today, -(364 + dayOfWeek(today))),
+			to: today
+		};
+	}
+	listYears(firstDay, today) {
+		const first = Number(firstDay.slice(0, 4));
+		const last = Number(today.slice(0, 4));
+		return Array.from({ length: last - first + 1 }, (_, i) => last - i);
+	}
+	async buildActivity(visibleGoals, timezone, { from, to }) {
+		const month = sql`to_char(${checkIns.date}, 'YYYY-MM')`;
+		const [checkInRows, createdRows] = await Promise.all([this.db.select({
+			month,
+			id: goals.id,
+			title: goals.title,
+			visibility: goals.visibility,
+			count: count()
+		}).from(checkIns).innerJoin(goals, eq(goals.id, checkIns.goalId)).where(and(visibleGoals, gte(checkIns.date, from), lte(checkIns.date, to))).groupBy(month, goals.id, goals.title, goals.visibility).orderBy(sql`count(*) desc`), this.db.select({
+			id: goals.id,
+			title: goals.title,
+			visibility: goals.visibility,
+			createdAt: goals.createdAt
+		}).from(goals).where(visibleGoals).orderBy(asc(goals.createdAt))]);
+		const months = /* @__PURE__ */ new Map();
+		const monthEntry = (key) => {
+			const entry = months.get(key) ?? {
+				month: key,
+				checkIns: {
+					total: 0,
+					goals: []
+				},
+				created: []
+			};
+			months.set(key, entry);
+			return entry;
+		};
+		for (const { month: key, ...goal } of checkInRows) {
+			const entry = monthEntry(key);
+			entry.checkIns.total += goal.count;
+			entry.checkIns.goals.push(goal);
+		}
+		for (const { createdAt, ...goal } of createdRows) {
+			const date = dateIn(timezone, createdAt);
+			if (date >= from && date <= to) monthEntry(date.slice(0, 7)).created.push({
+				...goal,
+				date
+			});
+		}
+		return [...months.values()].sort((a, b) => b.month.localeCompare(a.month));
+	}
 };
-PerformanceService = __decorate$4([
+ProfilesService = __decorate$4([
 	Injectable(),
 	__param$1(0, Inject(DATABASE)),
-	__metadata$1("design:paramtypes", [Object, GoalsService])
-], PerformanceService);
-// dist/performance/performance.controller.js
+	__metadata$1("design:paramtypes", [
+		Object,
+		GoalsService,
+		BadgesService
+	])
+], ProfilesService);
+// dist/profiles/profiles.controller.js
 var __decorate$3 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -2485,38 +2919,70 @@ var __param = function(paramIndex, decorator) {
 		decorator(target, key, paramIndex);
 	};
 };
-let PerformanceController = class PerformanceController {
-	performance;
+let ProfilesController = class ProfilesController {
+	profiles;
 	users;
-	constructor(performance, users) {
-		this.performance = performance;
+	constructor(profiles, users) {
+		this.profiles = profiles;
 		this.users = users;
 	}
-	async get(query) {
-		return this.performance.get(await this.users.current(), query.year);
+	async claimDailyLogin() {
+		return this.profiles.claimDailyLogin(await this.users.current());
+	}
+	async buyStreakShield() {
+		return this.profiles.buyStreakShield(await this.users.current());
+	}
+	async useStreakShield(body) {
+		return this.profiles.useStreakShield(await this.users.current(), body.date);
+	}
+	async get(publicId, query) {
+		return this.profiles.get(await this.users.current(), publicId, query.year, query.view);
 	}
 };
 __decorate$3([
-	Get(),
-	__param(0, Query(new ZodValidationPipe(performanceQuerySchema))),
+	HttpCode(200),
+	Post("daily-login"),
+	__metadata("design:type", Function),
+	__metadata("design:paramtypes", []),
+	__metadata("design:returntype", Promise)
+], ProfilesController.prototype, "claimDailyLogin", null);
+__decorate$3([
+	HttpCode(200),
+	Post("streak-shields/buy"),
+	__metadata("design:type", Function),
+	__metadata("design:paramtypes", []),
+	__metadata("design:returntype", Promise)
+], ProfilesController.prototype, "buyStreakShield", null);
+__decorate$3([
+	HttpCode(200),
+	Post("streak-shields/use"),
+	__param(0, Body(new ZodValidationPipe(useShieldInputSchema))),
 	__metadata("design:type", Function),
 	__metadata("design:paramtypes", [Object]),
 	__metadata("design:returntype", Promise)
-], PerformanceController.prototype, "get", null);
-PerformanceController = __decorate$3([Controller("performance"), __metadata("design:paramtypes", [PerformanceService, UsersService])], PerformanceController);
-// dist/performance/performance.module.js
+], ProfilesController.prototype, "useStreakShield", null);
+__decorate$3([
+	Get(":publicId"),
+	__param(0, Param("publicId")),
+	__param(1, Query(new ZodValidationPipe(profileQuerySchema))),
+	__metadata("design:type", Function),
+	__metadata("design:paramtypes", [String, Object]),
+	__metadata("design:returntype", Promise)
+], ProfilesController.prototype, "get", null);
+ProfilesController = __decorate$3([Controller("profiles"), __metadata("design:paramtypes", [ProfilesService, UsersService])], ProfilesController);
+// dist/profiles/profiles.module.js
 var __decorate$2 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
 	return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-let PerformanceModule = class PerformanceModule {};
-PerformanceModule = __decorate$2([Module({
-	imports: [GoalsModule],
-	controllers: [PerformanceController],
-	providers: [PerformanceService]
-})], PerformanceModule);
+let ProfilesModule = class ProfilesModule {};
+ProfilesModule = __decorate$2([Module({
+	imports: [GoalsModule, BadgesModule],
+	controllers: [ProfilesController],
+	providers: [ProfilesService]
+})], ProfilesModule);
 // dist/users/users.module.js
 var __decorate$1 = function(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -2546,7 +3012,8 @@ AppModule = __decorate([Module({ imports: [
 	UsersModule,
 	MeModule,
 	GoalsModule,
-	PerformanceModule,
+	ProfilesModule,
+	BadgesModule,
 	HealthModule
 ] })], AppModule);
 // ../node_modules/.pnpm/helmet@8.3.0/node_modules/helmet/index.mjs
@@ -3045,16 +3512,27 @@ function configureApp(app) {
 }
 // dist/main.js
 const logger = new Logger("Bootstrap");
-/** With RUN_MIGRATIONS=true the schema is brought up to date before any module starts. */
-async function migrateIfAsked() {
+/**
+* Before any module starts: with RUN_MIGRATIONS=true the schema is brought up
+* to date, and with RUN_SEED=true the demo user gets its sample data.
+*/
+async function prepareDatabase() {
 	const env = envSchema.pick({
 		DATABASE_URL: true,
-		RUN_MIGRATIONS: true
+		DEMO_USER_ID: true,
+		RUN_MIGRATIONS: true,
+		RUN_SEED: true
 	}).parse(process.env);
-	if (env.RUN_MIGRATIONS) await runMigrations(env.DATABASE_URL, (message) => logger.log(message));
+	const log = (message) => logger.log(message);
+	if (env.RUN_MIGRATIONS) await runMigrations(env.DATABASE_URL, log);
+	if (env.RUN_SEED) await seedDemoData({
+		databaseUrl: env.DATABASE_URL,
+		userId: env.DEMO_USER_ID,
+		log
+	});
 }
 async function bootstrap() {
-	await migrateIfAsked();
+	await prepareDatabase();
 	const app = await NestFactory.create(AppModule);
 	configureApp(app);
 	const port = app.get(ConfigService).get("PORT", { infer: true });

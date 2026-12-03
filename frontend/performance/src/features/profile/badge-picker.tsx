@@ -13,8 +13,8 @@ import {
   FormDialogBody,
   FormDialogFooter,
 } from '@mocha-demo/ui'
-import { useT } from '@mocha-demo/i18n'
-import { errorMessage } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
+import { errorMessage } from '@mocha-demo/messages'
 import type { BadgeCategory, BadgeId, BadgeItem } from '@mocha-demo/api-types'
 import { BadgeMedal } from './badge-icon'
 import {

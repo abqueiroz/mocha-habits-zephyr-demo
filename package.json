@@ -10,6 +10,7 @@
     "dev:api": "docker compose up --build",
     "dev:backend": "nx run @mocha-demo/backend:dev --tui=false",
     "build": "nx run-many -t build",
+    "deploy:zephyr": "nx run @mocha-demo/shell:deploy --tui=false",
     "preview": "nx run-many -t preview --parallel=3 --tui=false",
     "typecheck": "nx run-many -t typecheck",
     "lint": "nx run-many -t lint",

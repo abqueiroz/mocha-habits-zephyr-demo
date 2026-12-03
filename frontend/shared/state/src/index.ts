@@ -1,4 +1,3 @@
-export { languageAtom, LANGUAGES, type Language } from './language'
 export {
   closeOnboardingTour,
   hasSeenOnboarding,
@@ -6,10 +5,4 @@ export {
   openOnboardingTour,
   useOnboardingState,
 } from './onboarding'
-export {
-  resolvedThemeAtom,
-  themePreferenceAtom,
-  useApplyTheme,
-  type ResolvedTheme,
-  type ThemePreference,
-} from './theme'
+export { ThemeModeContext, ThemeModeProvider, useThemeMode } from './theme'

@@ -1,20 +1,19 @@
 // From Mocha Habits (frontend/src/lib/format.ts).
 import type { Period } from '@mocha-demo/api-types'
-import { currentLanguage, i18n } from './instance'
+import { LOCALE } from './catalog'
+import { fixedT, translate } from './use-t'
 
 /*
- * Dates and numbers follow the language picked in the app. Formatters are
- * cached per language, since building an Intl formatter is not free.
+ * Dates and numbers in English (en-US). Formatters are cached, since building
+ * an Intl formatter is not free.
  */
 const formatters = new Map<string, Intl.DateTimeFormat>()
 
 function dateFormat(name: string, options: Intl.DateTimeFormatOptions) {
-  const language = currentLanguage()
-  const key = `${language}:${name}`
-  let format = formatters.get(key)
+  let format = formatters.get(name)
   if (!format) {
-    format = new Intl.DateTimeFormat(language, options)
-    formatters.set(key, format)
+    format = new Intl.DateTimeFormat(LOCALE, options)
+    formatters.set(name, format)
   }
   return format
 }
@@ -67,11 +66,11 @@ export const formatMonth = (month: string) =>
     dateFormat('month', { month: 'long', year: 'numeric' }).format(parseDate(`${month}-01`)),
   )
 
-/** "Monday" / "Segunda-feira", capitalized for headings. */
+/** "Monday", capitalized for headings. */
 export const formatWeekday = (date: string) =>
   capitalize(dateFormat('weekday', { weekday: 'long' }).format(parseDate(date)))
 
-export const formatNumber = (value: number) => value.toLocaleString(currentLanguage())
+export const formatNumber = (value: number) => value.toLocaleString(LOCALE)
 
 export const formatDateTime = (value: string) =>
   dateFormat('dateTime', {
@@ -81,17 +80,17 @@ export const formatDateTime = (value: string) =>
     minute: '2-digit',
   }).format(new Date(value))
 
-export const periodLabel = (period: Period) => i18n.t(`period.${period}`)
+export const periodLabel = (period: Period) => translate(`period.${period}`)
 
-/** "Diárias", "Semanais"… for filters over many goals. */
-export const periodPluralLabel = (period: Period) => i18n.t(`period.${period}Plural`)
+/** "Daily", "Weekly"… for filters over many goals. */
+export const periodPluralLabel = (period: Period) => translate(`period.${period}Plural`)
 
-export const periodNounOf = (period: Exclude<Period, 'daily'>) => i18n.t(`period.noun.${period}`)
+export const periodNounOf = (period: Exclude<Period, 'daily'>) => translate(`period.noun.${period}`)
 
 export function frequencyLabel(period: Period, target: number) {
-  if (period === 'daily') return i18n.t('period.everyDay')
-  return i18n.t('period.timesPer', { count: target, noun: periodNounOf(period) })
+  if (period === 'daily') return translate('period.everyDay')
+  return translate('period.timesPer', { count: target, noun: periodNounOf(period) })
 }
 
 /** Short weekday names, Sunday first (0 is Sunday, as in the API). */
-export const weekdayNames = () => i18n.t('weekdays.short', { returnObjects: true }) as string[]
+export const weekdayNames = () => fixedT('common')('weekdays.short', { returnObjects: true })

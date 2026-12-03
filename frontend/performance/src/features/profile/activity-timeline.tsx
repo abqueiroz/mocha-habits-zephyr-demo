@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { Button, Typography } from '@mocha/design-system'
 import { Lock, Plus, SquareCheckBig } from 'lucide-react'
-import { formatDay, formatMonth } from '@mocha-demo/i18n'
+import { formatDay, formatMonth } from '@mocha-demo/messages'
 import type { ActivityMonth, Visibility } from '@mocha-demo/api-types'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 const MONTHS_PER_PAGE = 3
 

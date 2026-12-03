@@ -51,7 +51,7 @@ import {
   periodPluralLabel,
   shiftDate,
   toIsoDate,
-} from '@mocha-demo/i18n'
+} from '@mocha-demo/messages'
 import type { Goal, Period, Visibility } from '@mocha-demo/api-types'
 import { GoalDialog } from './goal-dialog'
 import { GoalProgressDialog } from './goal-progress-dialog'
@@ -63,7 +63,7 @@ import {
   useToggleCheckIn,
   useUnarchiveGoal,
 } from './goals-api'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 type PeriodFilter = Period | 'all'
 type StatusFilter = 'all' | 'done_today' | 'pending'

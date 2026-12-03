@@ -16,7 +16,9 @@ x-api: &api
   environment:
     DATABASE_URL: postgres://${POSTGRES_USER:-mocha}:${POSTGRES_PASSWORD:-mocha}@db:5432/${POSTGRES_DB:-mocha_demo}
     PORT: 3333
-    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001,http://localhost:3002}
+    # The three dev servers, and the frontends deployed to Zephyr (one
+    # subdomain per version), which call this API on the visitor's machine.
+    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001,http://localhost:3002,https://*.zephyrcloud.app}
 
 services:
   db:

@@ -1,6 +1,6 @@
 // From Mocha Habits (frontend/src/lib/query-client.ts).
 import { showSnackbar } from '@mocha/design-system'
-import { errorMessage } from '@mocha-demo/i18n'
+import { errorMessage } from '@mocha-demo/messages'
 import { MutationCache, QueryClient } from '@tanstack/react-query'
 import { ApiError } from './api'
 

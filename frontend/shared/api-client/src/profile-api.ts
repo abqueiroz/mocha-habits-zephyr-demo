@@ -3,7 +3,7 @@
 // remote) both read the profile and use the streak shields.
 import { showSnackbar } from '@mocha/design-system'
 import type { HomeProfile, Profile } from '@mocha-demo/api-types'
-import { i18n } from '@mocha-demo/i18n'
+import { translate } from '@mocha-demo/messages'
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { api } from './api'
 import { queryClient } from './query-client'
@@ -53,8 +53,8 @@ export function useBuyStreakShield() {
     mutationFn: () => api<Profile>('/profiles/streak-shields/buy', { method: 'POST' }),
     onSuccess: (profile) => {
       showSnackbar({
-        title: i18n.t('profile:toast.shieldBought'),
-        description: i18n.t('profile:toast.shieldBoughtDesc'),
+        title: translate('profile:toast.shieldBought'),
+        description: translate('profile:toast.shieldBoughtDesc'),
         variant: 'success',
       })
       return storeOwnProfile(profile)
@@ -71,8 +71,8 @@ export function useUseStreakShield() {
       }),
     onSuccess: (profile) => {
       showSnackbar({
-        title: i18n.t('profile:toast.shieldUsed'),
-        description: i18n.t('profile:toast.shieldUsedDesc'),
+        title: translate('profile:toast.shieldUsed'),
+        description: translate('profile:toast.shieldUsedDesc'),
         variant: 'success',
       })
       return storeOwnProfile(profile)

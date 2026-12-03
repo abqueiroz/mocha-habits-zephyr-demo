@@ -14,7 +14,7 @@ import {
   Trophy,
   Zap,
 } from 'lucide-react'
-import { currentLanguage } from '@mocha-demo/i18n'
+import { LOCALE } from '@mocha-demo/messages'
 import {
   formatDay,
   formatMonth,
@@ -22,9 +22,9 @@ import {
   frequencyLabel,
   parseDate,
   weekdayNames,
-} from '@mocha-demo/i18n'
+} from '@mocha-demo/messages'
 import type { Contribution, Goal, Profile } from '@mocha-demo/api-types'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 interface StreakPeriod {
   start: string
@@ -185,7 +185,7 @@ function TimelineEvolutionChart({ profile }: { profile: Profile }) {
         key: iso,
         label: formatDay(iso),
         // 15/11 in Portuguese, 11/15 in English.
-        shortLabel: new Intl.DateTimeFormat(currentLanguage(), {
+        shortLabel: new Intl.DateTimeFormat(LOCALE, {
           day: '2-digit',
           month: '2-digit',
         }).format(parseDate(iso)),

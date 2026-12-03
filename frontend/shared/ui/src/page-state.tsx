@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react'
 import { Button, State, type StateProps } from '@mocha/design-system'
 import { RotateCcw } from 'lucide-react'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 interface PageStateProps {
   state: StateProps['state']

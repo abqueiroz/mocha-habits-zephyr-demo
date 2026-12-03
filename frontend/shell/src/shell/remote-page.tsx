@@ -1,5 +1,5 @@
 import { Skeleton } from '@mocha/design-system'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 import { ErrorState } from '@mocha-demo/ui'
 import { Component, Suspense, type ComponentType, type ErrorInfo, type ReactNode } from 'react'
 

@@ -1,6 +1,6 @@
 import { showSnackbar } from '@mocha/design-system'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { i18n } from '@mocha-demo/i18n'
+import { translate } from '@mocha-demo/messages'
 import { api } from '@mocha-demo/api-client'
 import { queryClient } from '@mocha-demo/api-client'
 import type { BadgeId, BadgesResponse } from '@mocha-demo/api-types'
@@ -31,12 +31,12 @@ export function useSelectBadge() {
       showSnackbar(
         data.selectedBadgeId
           ? {
-              title: i18n.t('profile:badges.toast.selected'),
-              description: i18n.t('profile:badges.toast.selectedDesc'),
+              title: translate('profile:badges.toast.selected'),
+              description: translate('profile:badges.toast.selectedDesc'),
               variant: 'success',
             }
           : {
-              title: i18n.t('profile:badges.toast.cleared'),
+              title: translate('profile:badges.toast.cleared'),
               variant: 'success',
             },
       )

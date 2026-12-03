@@ -1,5 +1,5 @@
-import { T as envSchema } from "./chunks/driver-BUKN8us9.js";
-import { t as runMigrations } from "./chunks/run-migrations-dxjhARVe.js";
+import { i as envSchema } from "./chunks/driver-C7DGKH2k.js";
+import { t as runMigrations } from "./chunks/run-migrations--24wndvN.js";
 // dist/database/migrate.js
 const { DATABASE_URL } = envSchema.pick({ DATABASE_URL: true }).parse(process.env);
 try {

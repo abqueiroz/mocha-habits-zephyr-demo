@@ -19,14 +19,14 @@ import {
   Sparkles,
   TrendingUp,
 } from 'lucide-react'
-import { shiftDate } from '@mocha-demo/i18n'
+import { shiftDate } from '@mocha-demo/messages'
 import type { Goal, HomeProfile } from '@mocha-demo/api-types'
 import { LazyGoalDialog } from '../goals/lazy-goal-dialog'
 import { GoalProgressDialog } from '../goals/goal-progress-dialog'
 import { GoalRow } from '../goals/goal-row'
 import { toggleTodayCheckIn, usePendingCheckIns, useToggleCheckIn } from '../goals/goals-api'
 import { openOnboardingTour } from '@mocha-demo/state'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 /** The period's target was met on another day, so there is nothing left to check in. */
 const periodDone = (goal: Goal) => goal.progress.completed && !goal.doneToday

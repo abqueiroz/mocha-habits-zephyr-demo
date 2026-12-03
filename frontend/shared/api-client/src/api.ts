@@ -1,6 +1,6 @@
 // From Mocha Habits (frontend/src/lib/api.ts), with the API's address configurable.
 import type { ApiErrorBody } from '@mocha-demo/api-types'
-import { i18n, translateApiMessage } from '@mocha-demo/i18n'
+import { translate, translateApiMessage } from '@mocha-demo/messages'
 
 /**
  * Where the BFF is. Relative `/api` by default: each app's Vite dev server
@@ -47,7 +47,7 @@ export async function api<T = void>(
   } catch (error) {
     if (signal?.aborted) throw error
     // The API is down or unreachable: Mocha's "check your connection".
-    throw new ApiError(i18n.t('errors:offline'), 0)
+    throw new ApiError(translate('errors:offline'), 0)
   }
 
   if (response.ok) {
@@ -56,7 +56,7 @@ export async function api<T = void>(
 
   const data = (await response.json().catch(() => ({}))) as Partial<ApiErrorBody>
   const message =
-    response.status === 429 ? i18n.t('errors:tooManyRequests') : translateApiMessage(data.message)
+    response.status === 429 ? translate('errors:tooManyRequests') : translateApiMessage(data.message)
   const fieldErrors = Object.fromEntries(
     Object.entries(data.errors?.fieldErrors ?? {}).map(([field, messages]) => [
       field,

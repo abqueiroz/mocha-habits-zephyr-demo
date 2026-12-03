@@ -3,7 +3,7 @@
  *
  * Errors carry a key from this list as their message (Zod field errors too),
  * built with `msg()`. The frontend translates it from the `errors` locale
- * files (@mocha-demo/i18n) and falls back to a generic message for anything
+ * files (@mocha-demo/messages) and falls back to a generic message for anything
  * it doesn't know. Add a key here and to both `errors.json` files together.
  * Same keys as Mocha Habits (backend/src/common/i18n/messages.ts), for the
  * routes this demo has, plus a few validation messages of its own.

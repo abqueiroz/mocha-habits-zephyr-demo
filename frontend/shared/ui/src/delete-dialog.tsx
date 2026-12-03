@@ -9,7 +9,7 @@ import {
 } from '@mocha/design-system'
 import { Trash2 } from 'lucide-react'
 import { SHEET_HANDLE_CLASS, SHEET_ON_PHONE_CLASS } from './responsive-classes'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 interface DeleteDialogProps {
   open: boolean

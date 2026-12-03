@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import { Skeleton } from '@mocha/design-system'
 import { useSession } from '@mocha-demo/api-client'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 import { ErrorState } from './page-state'
 
 /** Renders its children once the session (`GET /me`) is in, so `useSessionUser()` is safe below it. */

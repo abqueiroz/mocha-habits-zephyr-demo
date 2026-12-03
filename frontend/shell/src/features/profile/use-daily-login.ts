@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { showSnackbar } from '@mocha/design-system'
 import { api, queryClient, SESSION_KEY } from '@mocha-demo/api-client'
 import type { DailyLoginResult, SessionUser } from '@mocha-demo/api-types'
-import { i18n } from '@mocha-demo/i18n'
+import { translate } from '@mocha-demo/messages'
 
 /** Device-local day already claimed, shared across remounts. */
 let claimedDay: string | null = null
@@ -59,8 +59,8 @@ export function useDailyLogin() {
         storeDay(day)
         if (result.awarded) {
           showSnackbar({
-            title: i18n.t('profile:toast.dailyLogin', { count: result.points }),
-            description: i18n.t('profile:toast.dailyLoginDesc'),
+            title: translate('profile:toast.dailyLogin', { count: result.points }),
+            description: translate('profile:toast.dailyLoginDesc'),
             variant: 'success',
           })
           // The points show on the person's own profile.

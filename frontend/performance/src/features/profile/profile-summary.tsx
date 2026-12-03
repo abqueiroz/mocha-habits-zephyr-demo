@@ -19,7 +19,7 @@ import {
 import { useRef, useState, type ComponentType } from 'react'
 import { type ApiError, useBuyStreakShield, useUseStreakShield } from '@mocha-demo/api-client'
 import type { Profile, ProfileBadge } from '@mocha-demo/api-types'
-import { errorMessage, formatDay, formatNumber, toIsoDate, useT } from '@mocha-demo/i18n'
+import { errorMessage, formatDay, formatNumber, toIsoDate, useT } from '@mocha-demo/messages'
 import { CopyId, UserAvatar } from '@mocha-demo/ui'
 import { BadgeMedal } from './badge-icon'
 import { TIER_TEXT, toTier, useBadgeText } from './badge-meta'

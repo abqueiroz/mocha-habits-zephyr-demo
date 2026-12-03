@@ -8,7 +8,6 @@ import {
   useSidebar,
   type MenuGroupType,
 } from '@mocha/design-system'
-import { useAtomValue, useSetAtom } from 'jotai'
 import {
   BarChart3,
   HelpCircle,
@@ -22,17 +21,11 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { matchPath, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useSessionUser } from '@mocha-demo/api-client'
-import { useT, type T } from '@mocha-demo/i18n'
-import {
-  openOnboardingTour,
-  resolvedThemeAtom,
-  themePreferenceAtom,
-  useOnboardingState,
-} from '@mocha-demo/state'
+import { useT, type T } from '@mocha-demo/messages'
+import { openOnboardingTour, useOnboardingState, useThemeMode } from '@mocha-demo/state'
 import { UserAvatar } from '@mocha-demo/ui'
 import { useTimezoneSync } from '../features/auth/use-timezone-sync'
 import { useDailyLogin } from '../features/profile/use-daily-login'
-import { LanguageSwitch } from './language-switch'
 
 /*
  * From Mocha Habits (frontend/src/shell/app-shell.tsx), with the pages of this
@@ -157,10 +150,7 @@ function SidebarAccount() {
   const user = useSessionUser()
   const navigate = useNavigate()
   const { setOpenMobile } = useSidebar()
-  // Mocha's useThemeMode, on the shared atoms the remotes read too.
-  const resolvedTheme = useAtomValue(resolvedThemeAtom)
-  const setTheme = useSetAtom(themePreferenceAtom)
-  const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+  const { resolvedTheme, toggleTheme } = useThemeMode()
   const t = useT('common')
 
   return (
@@ -199,7 +189,6 @@ function SidebarAccount() {
             {resolvedTheme === 'dark' ? <Sun aria-hidden /> : <Moon aria-hidden />}
           </Button>
         </Tooltip>
-        <LanguageSwitch />
         <Tooltip content={t('nav.settings')}>
           <Button
             variant="text"

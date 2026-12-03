@@ -10,6 +10,9 @@ Zephyr, BFF NestJS como Lambda, Floci e OpenTofu. Entram também **Jotai** (esta
 > NestJS comum em Docker (`docker compose`: Postgres, migrations, seed e API), sem Floci,
 > Lambda, OpenTofu nem Zephyr. Entram nesta fase as Etapas 1, 2, 3, 7 e 8. O upload de foto
 > (S3) sai até o Floci voltar. As Etapas 4 a 6 continuam descritas abaixo e ficam para depois.
+>
+> **2026-12-03:** a Etapa 6 (Zephyr) foi antecipada. Os três apps publicam com
+> `pnpm deploy:zephyr`, e os frontends publicados chamam a API do Docker local (ver README).
 
 ---
 

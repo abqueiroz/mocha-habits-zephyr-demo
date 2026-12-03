@@ -1,15 +1,47 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "defaultBase": "main",
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "{workspaceRoot}/frontend/mf.shared.ts"
+    ]
+  },
   "targetDefaults": {
     "build": {
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build"
+      ],
       "cache": true,
-      "outputs": ["{projectRoot}/dist"]
+      "outputs": [
+        "{projectRoot}/dist"
+      ]
     },
-    "typecheck": { "dependsOn": ["^build"], "cache": true },
-    "lint": { "cache": true },
-    "test": { "dependsOn": ["^build"], "cache": true },
-    "dev": { "dependsOn": ["^build"] }
-  }
+    "typecheck": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": true
+    },
+    "lint": {
+      "cache": true
+    },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": true
+    },
+    "dev": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "deploy": {
+      "dependsOn": [
+        "^build"
+      ]
+    }
+  },
+  "analytics": true
 }

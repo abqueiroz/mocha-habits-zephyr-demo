@@ -1,0 +1,20 @@
+{
+  "name": "@mocha-demo/messages",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The UI text in English (a message catalog, no i18n library), API error messages and date/number formatting.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@mocha-demo/api-types": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

@@ -2,7 +2,7 @@
   "name": "@mocha-demo/state",
   "private": true,
   "version": "0.1.0",
-  "description": "Client state shared across the micro-frontends: Jotai atoms for theme and language, and the onboarding tour state.",
+  "description": "Client state shared across the micro-frontends: the theme (a React context over the design system useTheme, as in Mocha) and the onboarding tour.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
@@ -10,9 +10,6 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "oxlint src"
-  },
-  "dependencies": {
-    "jotai": "^3.0.0"
   },
   "peerDependencies": {
     "react": "^19.0.0"
@@ -23,5 +20,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@mocha/design-system": "npm:@abqueiroz/design-system@^0.1.4"
   }
 }

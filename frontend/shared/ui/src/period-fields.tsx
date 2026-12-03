@@ -1,8 +1,8 @@
 // From Mocha Habits (frontend/src/components/period-fields.tsx)
 import { FormTextInput, SegmentButton, Typography } from '@mocha/design-system'
-import { periodLabel, periodNounOf } from '@mocha-demo/i18n'
+import { periodLabel, periodNounOf } from '@mocha-demo/messages'
 import type { Period } from '@mocha-demo/api-types'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 const PERIODS: Period[] = ['daily', 'weekly', 'monthly']
 const MAX_TARGET = { weekly: 7, monthly: 31 } as const

@@ -9,9 +9,9 @@ import {
   Typography,
 } from '@mocha/design-system'
 import { Globe, Lock, MessageSquareText } from 'lucide-react'
-import { formatDay, formatNumber, frequencyLabel } from '@mocha-demo/i18n'
+import { formatDay, formatNumber, frequencyLabel } from '@mocha-demo/messages'
 import type { Goal } from '@mocha-demo/api-types'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 interface GoalRowProps {
   goal: Goal

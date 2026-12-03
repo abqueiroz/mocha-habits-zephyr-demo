@@ -32,7 +32,7 @@ import { api, queryClient } from '@mocha-demo/api-client'
 import type { GoalInput } from '@mocha-demo/api-types'
 import { useSessionUser } from '@mocha-demo/api-client'
 import { useOnboardingState } from '@mocha-demo/state'
-import { useT, type T } from '@mocha-demo/i18n'
+import { useT, type T } from '@mocha-demo/messages'
 
 interface StarterPreset {
   id: string

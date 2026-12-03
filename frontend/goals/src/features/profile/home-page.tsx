@@ -25,7 +25,7 @@ import {
   useSessionUser,
   useUseStreakShield,
 } from '@mocha-demo/api-client'
-import { errorMessage, formatDay, formatNumber, useT } from '@mocha-demo/i18n'
+import { errorMessage, formatDay, formatNumber, useT } from '@mocha-demo/messages'
 import { openOnboardingTour } from '@mocha-demo/state'
 import { CopyId, ErrorState, PageHeader, StatCard, StatHint } from '@mocha-demo/ui'
 import { TodayPanel } from './today-panel'

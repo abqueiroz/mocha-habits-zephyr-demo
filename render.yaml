@@ -1,0 +1,49 @@
+# Render Blueprint: the API, as a Docker web service. The frontends are on
+# Zephyr Cloud and call it cross-origin (CORS); the database is on Neon.
+# Same model as mocha-habits-system's render.yaml, without the static site.
+#
+# Create it from the Render dashboard: New > Blueprint, pick this repo. Before
+# the first deploy succeeds, add the Secret File below (see README, "Deploy da
+# API no Render"). Values marked `sync: false` are asked for when the
+# Blueprint is created and never stored here.
+
+services:
+  - type: web
+    name: mocha-demo-api
+    runtime: docker
+    plan: free
+    # Next to Neon's us-east-1.
+    region: virginia
+    branch: main
+    # The image needs frontend/shared/api-types, so the context is the repo root.
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    # Only API changes redeploy it, not frontend work.
+    buildFilter:
+      paths:
+        - backend/**
+        - frontend/shared/api-types/**
+        - pnpm-lock.yaml
+    # Liveness without the database, so health checks don't keep Neon awake.
+    healthCheckPath: /api/health/live
+    envVars:
+      # Neon, direct connection string (not the pooler), with
+      # `?sslmode=verify-full`.
+      - key: DATABASE_URL
+        sync: false
+      # Free services have no pre-deploy step: the API applies pending
+      # migrations, then fills the demo user, before it starts. Both are
+      # idempotent, and there is a single instance.
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: RUN_SEED
+        value: "true"
+      # The frontends deployed to Zephyr (one subdomain per version, `*` is one
+      # label) and the local dev servers, which may point at this API too.
+      - key: CORS_ORIGINS
+        value: https://*.zephyrcloud.app,http://localhost:3000,http://localhost:3001,http://localhost:3002
+    # Not expressible here, set in the dashboard (Environment > Secret Files):
+    #   node_auth_token  a classic GitHub token with only read:packages. The
+    #   Dockerfile mounts it as a BuildKit secret for `pnpm install` (the
+    #   workspace lockfile lists the private design system). It never ends up
+    #   in an image layer.

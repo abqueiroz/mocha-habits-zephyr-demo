@@ -25,18 +25,6 @@
     "useDarkTheme": "Use dark theme",
     "logout": "Sign out"
   },
-  "language": {
-    "label": "Language",
-    "switchTo": "Switch language to {{language}}",
-    "names": {
-      "pt-BR": "Português",
-      "en-US": "English"
-    },
-    "short": {
-      "pt-BR": "PT",
-      "en-US": "EN"
-    }
-  },
   "actions": {
     "cancel": "Cancel",
     "clearFilters": "Clear filters",
@@ -84,36 +72,6 @@
     "days_other": "{{count}} days",
     "members_one": "{{count}} participant",
     "members_other": "{{count}} participants"
-  },
-  "designSystem": {
-    "close": "Close",
-    "goBack": "Go back",
-    "removeFilter": "Remove filter",
-    "clearSearch": "Clear search",
-    "clearSelection": "Clear selection",
-    "clearAll": "Clear all",
-    "select": "Select...",
-    "search": "Search...",
-    "noOptions": "No options found",
-    "noResults": "No results found",
-    "pickDate": "Pick a date",
-    "pickTime": "Pick a time",
-    "pickDateTime": "Pick a date & time",
-    "previous": "Previous",
-    "next": "Next",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
-    "morePages": "More pages",
-    "rowsPerPage": "Rows per page",
-    "pageRange": "{start}–{end} of {total}",
-    "zeroResults": "0 results",
-    "selectAll": "Select all",
-    "selectRow": "Select row {number}",
-    "copied": "Copied",
-    "copyFailed": "Couldn't copy",
-    "weekdays": "Days of the week",
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month"
   },
   "remote": {
     "unavailable": "This part of the app ({{name}}) could not be loaded."

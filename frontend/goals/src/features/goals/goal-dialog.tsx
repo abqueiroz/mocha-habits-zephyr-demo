@@ -33,10 +33,10 @@ import {
   FormDialogFooter,
 } from '@mocha-demo/ui'
 import { PeriodFields } from '@mocha-demo/ui'
-import { i18n } from '@mocha-demo/i18n'
+import { translate } from '@mocha-demo/messages'
 import { ApiError } from '@mocha-demo/api-client'
-import { errorMessage } from '@mocha-demo/i18n'
-import { formatDay, formatNumber } from '@mocha-demo/i18n'
+import { errorMessage } from '@mocha-demo/messages'
+import { formatDay, formatNumber } from '@mocha-demo/messages'
 import type {
   Goal,
   GoalInput,
@@ -53,12 +53,12 @@ import {
   MAX_USER_GOAL_TEMPLATES,
   useUserGoalTemplates,
 } from './user-goal-templates'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 
 const defaultObjective = (): GoalObjectiveInput => ({
   total: 200,
   pace: 10,
-  unit: i18n.t('goals:dialog.defaultUnit'),
+  unit: translate('goals:dialog.defaultUnit'),
 })
 
 const emptyGoal: GoalInput = {
@@ -74,9 +74,9 @@ const emptyGoal: GoalInput = {
 /** Built on use, so they come in the language the app is in. */
 const quickSuggestions = (): Array<{ label: string; input: GoalInput }> => [
   {
-    label: i18n.t('goals:dialog.suggestions.read.label'),
+    label: translate('goals:dialog.suggestions.read.label'),
     input: {
-      title: i18n.t('goals:dialog.suggestions.read.title'),
+      title: translate('goals:dialog.suggestions.read.title'),
       description: '',
       period: 'daily',
       target: 1,
@@ -86,9 +86,9 @@ const quickSuggestions = (): Array<{ label: string; input: GoalInput }> => [
     },
   },
   {
-    label: i18n.t('goals:dialog.suggestions.water.label'),
+    label: translate('goals:dialog.suggestions.water.label'),
     input: {
-      title: i18n.t('goals:dialog.suggestions.water.title'),
+      title: translate('goals:dialog.suggestions.water.title'),
       description: '',
       period: 'daily',
       target: 1,
@@ -98,9 +98,9 @@ const quickSuggestions = (): Array<{ label: string; input: GoalInput }> => [
     },
   },
   {
-    label: i18n.t('goals:dialog.suggestions.workout.label'),
+    label: translate('goals:dialog.suggestions.workout.label'),
     input: {
-      title: i18n.t('goals:dialog.suggestions.workout.title'),
+      title: translate('goals:dialog.suggestions.workout.title'),
       description: '',
       period: 'weekly',
       target: 4,

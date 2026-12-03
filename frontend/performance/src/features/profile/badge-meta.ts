@@ -8,7 +8,7 @@ import {
   Target,
   type LucideIcon,
 } from 'lucide-react'
-import { useT } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/messages'
 import type { BadgeCategory, BadgeId, BadgeTier } from '@mocha-demo/api-types'
 
 /** The order categories are listed in. */

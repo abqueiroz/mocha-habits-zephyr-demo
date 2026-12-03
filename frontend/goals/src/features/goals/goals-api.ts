@@ -10,7 +10,7 @@ import {
 } from '@tanstack/react-query'
 import { api, queryClient } from '@mocha-demo/api-client'
 import type { CheckInResult, Goal, GoalInput, Profile } from '@mocha-demo/api-types'
-import { fixedT, formatNumber } from '@mocha-demo/i18n'
+import { fixedT, formatNumber } from '@mocha-demo/messages'
 
 const t = fixedT('goals')
 

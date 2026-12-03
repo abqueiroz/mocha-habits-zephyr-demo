@@ -4,8 +4,8 @@ import '@fontsource-variable/instrument-sans/wght-italic.css'
 import './standalone.css'
 import { Toaster, TooltipProvider } from '@mocha/design-system'
 import { queryClient } from '@mocha-demo/api-client'
-import { LanguageBoundary, useLanguageSync, useT } from '@mocha-demo/i18n'
-import { useApplyTheme } from '@mocha-demo/state'
+import { useT } from '@mocha-demo/messages'
+import { ThemeModeProvider } from '@mocha-demo/state'
 import { SessionGate } from '@mocha-demo/ui'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { StrictMode } from 'react'
@@ -17,12 +17,10 @@ import { HomePage } from './features/profile/home-page'
 /**
  * Standalone entry, for working on this remote without the shell
  * (http://localhost:3001). It stands in for what the shell provides: theme,
- * language, the design system's providers, the session and a router. The
+ * the design system's providers, the session and a router. The
  * shell never loads this file; it imports the pages through `remoteEntry.js`.
  */
 function Standalone() {
-  useApplyTheme()
-  useLanguageSync()
   const t = useT('common')
   return (
     <BrowserRouter>
@@ -49,13 +47,13 @@ function Standalone() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <LanguageBoundary>
+    <ThemeModeProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
           <Standalone />
           <Toaster />
-        </LanguageBoundary>
-      </TooltipProvider>
-    </QueryClientProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeModeProvider>
   </StrictMode>,
 )
