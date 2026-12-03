@@ -86,6 +86,10 @@ function ProfileCard() {
             value={user.email}
             disabled
             readOnly
+            // The DS paints disabled text with `text-action-disabled`, a 10%
+            // background tint: the address would be barely visible. The class
+            // lands on the wrapper, so it targets the input inside.
+            className="[&_input:disabled]:text-text-secondary"
           />
           <Typography as="p" variant="caption" color="secondary">
             {t('settings.profile.emailLocked')}

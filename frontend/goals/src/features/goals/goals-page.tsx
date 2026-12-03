@@ -605,7 +605,8 @@ export function GoalsPage() {
                     </Button>
                   </DropdownMenuTrigger>
                 </Tooltip>
-                <DropdownMenuContent align="end">
+                {/* The DS sets `border` with no color, so it takes the dark text color. */}
+                <DropdownMenuContent align="end" className="border-outline-1">
                   {primary && (
                     <>
                       {primary}
