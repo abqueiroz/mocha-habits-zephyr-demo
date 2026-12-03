@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => ({
       },
       shared: shared('host'),
       shareStrategy,
+      // Resolves every remote through Zephyr's manifest, not only the first
+      // one requested (see the file). Next to the plugin withZephyr adds.
+      runtimePlugins: isZephyrDeploy(mode) ? ['./src/federation/zephyr-remote-entries.ts'] : [],
       dts: false,
     }),
     // After federation: it reads that plugin's options.
