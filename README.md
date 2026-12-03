@@ -50,12 +50,13 @@ Na primeira vez:
    o login no navegador quando o `stdin` é um terminal, e as tarefas do NX não têm um. Por
    isso o `pnpm deploy:zephyr` sem login falha com `ZE10018`. O token fica salvo na máquina, e
    os próximos deploys pelo NX usam ele. Em CI, use `ZE_SECRET_TOKEN`.
-3. No dashboard, crie a tag `latest` para `goals` e para `performance` (branch `main`,
-   target web). O shell resolve os remotes por essa tag (`frontend/shell/zephyr.config.ts`).
+3. No dashboard, crie uma tag para `goals` e para `performance` (aqui, `web_latest_mochancodes`:
+   target web, versão mais recente). O shell resolve os remotes por essa tag
+   (`REMOTES_TAG` em `frontend/shell/zephyr.config.ts`).
 4. Rode `pnpm deploy:zephyr` de novo. O log do shell mostra os remotes resolvidos.
 
 **Nova versão sem rebuild do shell:** publique só o remote
-(`pnpm nx run @mocha-demo/goals:deploy`). Quando a tag `latest` aponta para a versão nova,
+(`pnpm nx run @mocha-demo/goals:deploy`). Quando a tag aponta para a versão nova,
 o shell publicado passa a carregá-la. Ele lê o `zephyr-manifest.json` em tempo de execução.
 O rollback é mover a tag de volta no dashboard.
 
