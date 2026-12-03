@@ -4,7 +4,7 @@ import { z } from 'zod';
 export const DEFAULT_DEMO_USER_ID = '00000000-0000-4000-8000-000000000001';
 
 /** The demo user's fixed placeholder address, shown (disabled) in Settings. */
-export const DEMO_USER_EMAIL = 'visitante@mocha.demo';
+export const DEMO_USER_EMAIL = 'guest@mocha.demo';
 
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),

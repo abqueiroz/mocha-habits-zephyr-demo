@@ -35,7 +35,7 @@ export class UsersService implements OnModuleInit {
       .values({
         id: this.demoUserId,
         publicId: generatePublicId(),
-        name: 'Visitante',
+        name: 'Guest',
         email: DEMO_USER_EMAIL,
       })
       .onConflictDoNothing()

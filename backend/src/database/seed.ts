@@ -5,7 +5,7 @@
  *
  * Idempotent: it does nothing when the user already has goals. `--reset`
  * deletes the user's goals (and by cascade their check-ins and progress),
- * and resets their streak shields, points spent and chosen badge, first.
+ * and resets their name, streak shields, points spent and chosen badge, first.
  * Deterministic: the same seed draws the same days, run after run, except
  * that the dates follow today.
  */
@@ -39,16 +39,16 @@ type SampleGoal = {
 };
 
 const SAMPLE_GOALS: SampleGoal[] = [
-  { title: 'Ler 10 páginas', description: 'Antes de dormir', period: 'daily', target: 1, chance: 0.78, startedDaysAgo: 420, notes: ['Terminei o capítulo 3', 'Livro novo começado'] },
-  { title: 'Beber 2 L de água', period: 'daily', target: 1, chance: 0.86, startedDaysAgo: 400 },
-  { title: 'Meditar 10 minutos', period: 'daily', target: 1, chance: 0.6, startedDaysAgo: 300, notes: ['Respiração 4-7-8'] },
-  { title: 'Correr 5 km', description: 'No parque', period: 'weekly', target: 3, chance: 0.45, startedDaysAgo: 380, notes: ['Pace de 5:40', 'Com chuva'] },
-  { title: 'Estudar inglês', period: 'weekly', target: 4, chance: 0.55, startedDaysAgo: 250 },
-  { title: 'Ligar para a família', period: 'weekly', target: 1, chance: 0.18, startedDaysAgo: 420 },
-  { title: 'Organizar as finanças', period: 'monthly', target: 2, chance: 0.08, startedDaysAgo: 200 },
-  { title: 'Aprender violão', period: 'weekly', target: 2, chance: 0.3, startedDaysAgo: 360, archived: true },
-  { title: 'Ler "Dom Casmurro"', description: 'Um livro inteiro, aos poucos', period: 'daily', target: 1, chance: 0.75, startedDaysAgo: 18, objective: { total: 256, pace: 12, unit: 'páginas' }, notes: ['Capítulo do ciúme'] },
-  { title: 'Pedalar 300 km', period: 'weekly', target: 3, chance: 0.4, startedDaysAgo: 45, objective: { total: 300, pace: 15, unit: 'km' } },
+  { title: 'Read 10 pages', description: 'Before bed', period: 'daily', target: 1, chance: 0.78, startedDaysAgo: 420, notes: ['Finished chapter 3', 'Started a new book'] },
+  { title: 'Drink 2 L of water', period: 'daily', target: 1, chance: 0.86, startedDaysAgo: 400 },
+  { title: 'Meditate for 10 minutes', period: 'daily', target: 1, chance: 0.6, startedDaysAgo: 300, notes: ['4-7-8 breathing'] },
+  { title: 'Run 5 km', description: 'In the park', period: 'weekly', target: 3, chance: 0.45, startedDaysAgo: 380, notes: ['5:40 pace', 'In the rain'] },
+  { title: 'Study Spanish', period: 'weekly', target: 4, chance: 0.55, startedDaysAgo: 250 },
+  { title: 'Call the family', period: 'weekly', target: 1, chance: 0.18, startedDaysAgo: 420 },
+  { title: 'Sort out the finances', period: 'monthly', target: 2, chance: 0.08, startedDaysAgo: 200 },
+  { title: 'Learn the guitar', period: 'weekly', target: 2, chance: 0.3, startedDaysAgo: 360, archived: true },
+  { title: 'Read "The Great Gatsby"', description: 'A whole book, a little at a time', period: 'daily', target: 1, chance: 0.75, startedDaysAgo: 18, objective: { total: 180, pace: 12, unit: 'pages' }, notes: ['The party chapter'] },
+  { title: 'Cycle 300 km', period: 'weekly', target: 3, chance: 0.4, startedDaysAgo: 45, objective: { total: 300, pace: 15, unit: 'km' } },
 ];
 
 /** mulberry32: a tiny seeded PRNG, so the sample is the same on every run. */
@@ -79,7 +79,7 @@ async function seed() {
       .values({
         id: userId,
         publicId: generatePublicId(),
-        name: 'Visitante',
+        name: 'Guest',
         email: DEMO_USER_EMAIL,
         timezone: TIMEZONE,
         createdAt,
@@ -91,9 +91,17 @@ async function seed() {
       await db.delete(streakFreezes).where(eq(streakFreezes.userId, userId));
       await db
         .update(users)
-        .set({ streakShields: 1, spentPoints: 0, loginPoints: 0, lastLoginBonusDate: null, selectedBadgeId: null })
+        .set({
+          name: 'Guest',
+          email: DEMO_USER_EMAIL,
+          streakShields: 1,
+          spentPoints: 0,
+          loginPoints: 0,
+          lastLoginBonusDate: null,
+          selectedBadgeId: null,
+        })
         .where(eq(users.id, userId));
-      console.log('[seed] Removed existing goals, used shields, points spent and the chosen badge');
+      console.log('[seed] Removed existing goals and reset the demo user (name, shields, points spent, badge)');
     } else if ((await db.select({ id: goals.id }).from(goals).where(eq(goals.userId, userId)).limit(1)).length) {
       console.log('[seed] The demo user already has goals; nothing to do (use --reset to start over)');
       return;

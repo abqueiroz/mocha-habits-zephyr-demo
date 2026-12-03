@@ -26,7 +26,7 @@ ALTER TABLE "goals" ADD COLUMN "objective_unit" text DEFAULT '' NOT NULL;--> sta
 -- the columns become NOT NULL.
 ALTER TABLE "users" ADD COLUMN "public_id" text;--> statement-breakpoint
 ALTER TABLE "users" ADD COLUMN "email" text;--> statement-breakpoint
-UPDATE "users" AS "u" SET "public_id" = (SELECT string_agg(substr('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 1 + floor(random() * 32)::int, 1), '') FROM generate_series(1, 10) WHERE "u"."id" IS NOT NULL), "email" = CASE WHEN "n"."rn" = 1 THEN 'visitante@mocha.demo' ELSE 'visitante+' || "u"."id"::text || '@mocha.demo' END FROM (SELECT "id", row_number() OVER (ORDER BY "created_at") AS "rn" FROM "users") AS "n" WHERE "n"."id" = "u"."id";--> statement-breakpoint
+UPDATE "users" AS "u" SET "public_id" = (SELECT string_agg(substr('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 1 + floor(random() * 32)::int, 1), '') FROM generate_series(1, 10) WHERE "u"."id" IS NOT NULL), "email" = CASE WHEN "n"."rn" = 1 THEN 'guest@mocha.demo' ELSE 'guest+' || "u"."id"::text || '@mocha.demo' END FROM (SELECT "id", row_number() OVER (ORDER BY "created_at") AS "rn" FROM "users") AS "n" WHERE "n"."id" = "u"."id";--> statement-breakpoint
 ALTER TABLE "users" ALTER COLUMN "public_id" SET NOT NULL;--> statement-breakpoint
 ALTER TABLE "users" ALTER COLUMN "email" SET NOT NULL;--> statement-breakpoint
 ALTER TABLE "users" ADD COLUMN "streak_shields" integer DEFAULT 1 NOT NULL;--> statement-breakpoint
