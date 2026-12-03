@@ -30,7 +30,8 @@ export class GoalsService {
     {
       publicOnly = false,
       includeArchived = false,
-    }: { publicOnly?: boolean; includeArchived?: boolean } = {},
+      goalId,
+    }: { publicOnly?: boolean; includeArchived?: boolean; goalId?: string } = {},
   ): Promise<GoalView[]> {
     const rows = await this.db
       .select()
@@ -40,6 +41,8 @@ export class GoalsService {
           eq(goals.userId, owner.id),
           includeArchived ? undefined : isNull(goals.archivedAt),
           publicOnly ? eq(goals.visibility, 'public') : undefined,
+          // One goal, as a write answers it: its own rows only, not the whole list.
+          goalId ? eq(goals.id, goalId) : undefined,
         ),
       )
       .orderBy(asc(goals.createdAt));
@@ -366,8 +369,8 @@ export class GoalsService {
     id: string,
     { includeArchived = false }: { includeArchived?: boolean } = {},
   ) {
-    const list = await this.list(user, { includeArchived });
-    return list.find((goal) => goal.id === id)!;
+    const [goal] = await this.list(user, { includeArchived, goalId: id });
+    return goal!;
   }
 
   private async findOwned(

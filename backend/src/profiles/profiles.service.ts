@@ -7,7 +7,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { msg, type DailyLoginResult } from '@mocha-demo/api-types';
-import { and, asc, count, eq, gte, isNull, lt, lte, or, sql } from 'drizzle-orm';
+import { and, asc, count, eq, gt, gte, isNull, lt, lte, or, sql } from 'drizzle-orm';
 import { BadgesService } from '../badges/badges.service.js';
 import { addDays, dateIn, dayOfWeek } from '../common/dates.js';
 import {
@@ -281,51 +281,55 @@ export class ProfilesService {
   }
 
   async buyStreakShield(user: CurrentUser) {
-    const [owner] = await this.db
-      .select({
-        id: users.id,
-        streakShields: users.streakShields,
-        spentPoints: users.spentPoints,
-        loginPoints: users.loginPoints,
-      })
-      .from(users)
-      .where(eq(users.id, user.id));
+    // The user row stays locked from the balance check to the purchase, so two
+    // purchases at once can't both spend the same points.
+    await this.db.transaction(async (tx) => {
+      const [owner] = await tx
+        .select({
+          streakShields: users.streakShields,
+          spentPoints: users.spentPoints,
+          loginPoints: users.loginPoints,
+        })
+        .from(users)
+        .where(eq(users.id, user.id))
+        .for('update');
 
-    if (!owner) throw new NotFoundException(msg('person.notFound'));
+      if (!owner) throw new NotFoundException(msg('person.notFound'));
 
-    if (owner.streakShields >= MAX_STREAK_SHIELDS) {
-      throw new BadRequestException(
-        msg('shield.limitReached', { max: MAX_STREAK_SHIELDS }),
-      );
-    }
+      if (owner.streakShields >= MAX_STREAK_SHIELDS) {
+        throw new BadRequestException(
+          msg('shield.limitReached', { max: MAX_STREAK_SHIELDS }),
+        );
+      }
 
-    const days = await this.db
-      .select({ date: checkIns.date, count: count() })
-      .from(checkIns)
-      .where(eq(checkIns.userId, user.id))
-      .groupBy(checkIns.date);
+      const days = await tx
+        .select({ date: checkIns.date, count: count() })
+        .from(checkIns)
+        .where(eq(checkIns.userId, user.id))
+        .groupBy(checkIns.date);
 
-    const totalPoints =
-      days.reduce((sum, day) => sum + dayPoints(day.count), 0) +
-      owner.loginPoints;
-    const availablePoints = Math.max(0, totalPoints - owner.spentPoints);
+      const totalPoints =
+        days.reduce((sum, day) => sum + dayPoints(day.count), 0) +
+        owner.loginPoints;
+      const availablePoints = Math.max(0, totalPoints - owner.spentPoints);
 
-    if (availablePoints < STREAK_SHIELD_COST) {
-      throw new BadRequestException(
-        msg('shield.insufficientPoints', {
-          cost: STREAK_SHIELD_COST,
-          balance: availablePoints,
-        }),
-      );
-    }
+      if (availablePoints < STREAK_SHIELD_COST) {
+        throw new BadRequestException(
+          msg('shield.insufficientPoints', {
+            cost: STREAK_SHIELD_COST,
+            balance: availablePoints,
+          }),
+        );
+      }
 
-    await this.db
-      .update(users)
-      .set({
-        streakShields: sql`${users.streakShields} + 1`,
-        spentPoints: sql`${users.spentPoints} + ${STREAK_SHIELD_COST}`,
-      })
-      .where(eq(users.id, user.id));
+      await tx
+        .update(users)
+        .set({
+          streakShields: sql`${users.streakShields} + 1`,
+          spentPoints: sql`${users.spentPoints} + ${STREAK_SHIELD_COST}`,
+        })
+        .where(eq(users.id, user.id));
+    });
 
     return this.get(user, user.publicId);
   }
@@ -371,16 +375,17 @@ export class ProfilesService {
       throw new BadRequestException(msg('shield.window'));
     }
 
-    const [owner] = await this.db
-      .select({ streakShields: users.streakShields })
-      .from(users)
-      .where(eq(users.id, user.id));
-
-    if (!owner || owner.streakShields <= 0) {
-      throw new BadRequestException(msg('shield.none'));
-    }
-
     await this.db.transaction(async (tx) => {
+      // Spent and checked in one statement, so two uses at once can't share
+      // the last shield; a date already protected rolls it back.
+      const [spent] = await tx
+        .update(users)
+        .set({ streakShields: sql`${users.streakShields} - 1` })
+        .where(and(eq(users.id, user.id), gt(users.streakShields, 0)))
+        .returning({ id: users.id });
+
+      if (!spent) throw new BadRequestException(msg('shield.none'));
+
       const [inserted] = await tx
         .insert(streakFreezes)
         .values({ userId: user.id, date: targetDate })
@@ -390,13 +395,6 @@ export class ProfilesService {
       if (!inserted) {
         throw new BadRequestException(msg('shield.dateAlreadyProtected'));
       }
-
-      await tx
-        .update(users)
-        .set({
-          streakShields: sql`GREATEST(0, ${users.streakShields} - 1)`,
-        })
-        .where(eq(users.id, user.id));
     });
 
     return this.get(user, user.publicId);

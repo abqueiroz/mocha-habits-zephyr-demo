@@ -1,8 +1,8 @@
 /*
  * From Mocha Habits (backend/src/auth/auth.service.ts), without what the demo
- * doesn't have: reminders, the in-memory session cache, the language of the
- * e-mails (English only), password change and account deletion. The session
- * token goes back to the app in the response body (see auth.controller.ts).
+ * doesn't have: reminders, the language of the e-mails (English only),
+ * password change and account deletion. The session token goes back to the
+ * app in the response body (see auth.controller.ts).
  */
 import {
   BadRequestException,
@@ -44,6 +44,7 @@ import {
   type EmailTokenPurpose,
 } from './email-tokens.service.js';
 import { hashPassword, verifyPassword } from './password.js';
+import { SessionCache } from './session-cache.js';
 
 export const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -56,6 +57,9 @@ export class AuthService {
   private readonly logger = new Logger(AuthService.name);
   // Compared when the e-mail is unknown, so both cases take the same time.
   private readonly decoyHash = hashPassword('decoy');
+  // Spares the guard a query per request; evicted by whatever ends a session
+  // or changes the user row.
+  private readonly sessionCache = new SessionCache();
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -203,6 +207,7 @@ export class AuthService {
       this.logger.warn('Password reset rejected: unknown, used or expired link');
       throw new BadRequestException(msg('auth.resetLinkInvalid'));
     }
+    this.sessionCache.deleteUser(userId);
     this.logger.log(`User ${userId} reset their password; all sessions ended`);
   }
 
@@ -255,9 +260,11 @@ export class AuthService {
   }
 
   async logout(token: string) {
+    const tokenHash = hashToken(token);
+    this.sessionCache.delete(tokenHash);
     const ended = await this.db
       .delete(sessions)
-      .where(eq(sessions.tokenHash, hashToken(token)))
+      .where(eq(sessions.tokenHash, tokenHash))
       .returning({ userId: sessions.userId });
 
     if (ended.length > 0) this.logger.log(`Session ended for user ${ended[0]!.userId}`);
@@ -272,6 +279,7 @@ export class AuthService {
     let updated = user;
     if (name !== undefined && name !== user.name) {
       [updated] = await this.db.update(users).set({ name }).where(eq(users.id, user.id)).returning();
+      this.sessionCache.deleteUser(user.id);
       this.logger.log(`User ${user.publicId} changed their name`);
     }
     if (timezone !== undefined && timezone !== user.timezone) {
@@ -283,17 +291,27 @@ export class AuthService {
 
   private async changeTimezone(user: User, timezone: string) {
     const [updated] = await this.db.update(users).set({ timezone }).where(eq(users.id, user.id)).returning();
+    // Every device's "today" follows the new timezone at once, not after the cache TTL.
+    this.sessionCache.deleteUser(user.id);
     return updated ?? user;
   }
 
-  /** Runs on every authenticated request. */
+  /** Runs on every authenticated request: from the cache when it was looked up recently. */
   async findUserByToken(token: string): Promise<AuthUser | undefined> {
+    const tokenHash = hashToken(token);
+    const cached = this.sessionCache.get(tokenHash);
+    if (cached) return cached;
+
+    const snapshot = this.sessionCache.snapshot();
     const [found] = await this.db
-      .select({ user: users })
+      .select({ user: users, expiresAt: sessions.expiresAt })
       .from(sessions)
       .innerJoin(users, eq(users.id, sessions.userId))
-      .where(and(eq(sessions.tokenHash, hashToken(token)), gt(sessions.expiresAt, new Date())));
-    return found?.user;
+      .where(and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, new Date())));
+    if (!found) return undefined;
+
+    this.sessionCache.set(tokenHash, found.user, found.expiresAt, snapshot);
+    return found.user;
   }
 
   /**

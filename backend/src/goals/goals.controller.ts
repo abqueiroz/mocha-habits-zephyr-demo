@@ -1,5 +1,5 @@
 // From Mocha Habits (backend/src/goals/goals.controller.ts), without the
-// History endpoint. No sign-in: every request is the demo user.
+// History endpoint. Every route acts as the signed-in person (AuthGuard).
 import {
   Body,
   Controller,
