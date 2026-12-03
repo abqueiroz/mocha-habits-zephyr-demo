@@ -1,0 +1,13 @@
+#!/bin/sh
+# Blocks a push when tests fail or coverage is under 50% (lines, statements,
+# functions or branches). Installed by `pnpm install` (the `prepare` script
+# sets core.hooksPath to .githooks). CI runs the same check on every push.
+#
+# Skip once, knowingly: git push --no-verify
+echo "pre-push: running tests with coverage (minimum 50%)…"
+if ! pnpm --silent test:coverage:check; then
+  echo ""
+  echo "pre-push: push blocked. Tests failed or coverage is under 50%."
+  echo "          Report: coverage/index.html"
+  exit 1
+fi

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * pnpm test:coverage [--open]
+ * pnpm test:coverage [--open] [--min <percent>]
  *
  * Runs every project's tests with coverage and writes one HTML report:
  *
@@ -10,6 +10,10 @@
  * Frontend packages use Jest; the backend uses Vitest, with its e2e tests
  * against a throwaway database on the docker compose Postgres, started here.
  * Without Docker the backend runs its unit tests only, and the report says so.
+ *
+ * --min 50 (or COVERAGE_MIN=50): fails when the total of lines, statements,
+ * functions or branches is under that percentage. CI and the pre-push hook
+ * run it as `pnpm test:coverage:check`.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -19,6 +23,8 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const out = join(root, 'coverage')
 const open = process.argv.includes('--open')
+const minArg = process.argv.indexOf('--min')
+const minimum = Number(minArg > -1 ? process.argv[minArg + 1] : (process.env.COVERAGE_MIN ?? 0))
 
 /** Each project that has a `test:coverage` script, with a short name for its folder. */
 const projects = [
@@ -136,4 +142,16 @@ for (const r of [...results, { label: 'Total', passed, summary: total }]) {
 }
 log(`HTML report: ${join(out, 'index.html')}`)
 if (open) spawnSync(process.platform === 'darwin' ? 'open' : 'xdg-open', [join(out, 'index.html')])
-process.exitCode = results.every((r) => r.ok) ? 0 : 1
+
+const testsPassed = results.every((r) => r.ok)
+const belowMinimum = metrics.filter((metric) => total[metric].pct < minimum)
+if (minimum > 0) {
+  if (belowMinimum.length) {
+    log(
+      `\x1b[31mCoverage below ${minimum}%: ${belowMinimum.map((m) => `${m} ${total[m].pct}%`).join(', ')}\x1b[0m`,
+    )
+  } else {
+    log(`\x1b[32mCoverage at or above ${minimum}% on lines, statements, functions and branches\x1b[0m`)
+  }
+}
+process.exitCode = testsPassed && belowMinimum.length === 0 ? 0 : 1

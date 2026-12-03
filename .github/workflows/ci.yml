@@ -1,0 +1,92 @@
+# CI for every push and pull request:
+#
+#   checks    typecheck, lint and production build of all projects
+#   coverage  every test (backend e2e on a real Postgres) with coverage; fails
+#             under 50% on lines, statements, functions or branches
+#
+# Secret: NODE_AUTH_TOKEN, a classic GitHub token with read:packages (the
+# private design system).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
+
+jobs:
+  checks:
+    name: Typecheck, lint, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@abqueiroz'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+
+  coverage:
+    name: Tests and coverage (min 50%)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: mocha
+          POSTGRES_PASSWORD: mocha
+          POSTGRES_DB: mocha
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U mocha"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      # The backend e2e tests create (and drop) a throwaway database here.
+      E2E_DATABASE_URL: postgres://mocha:mocha@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@abqueiroz'
+      - run: pnpm install --frozen-lockfile
+      - name: Tests with coverage, minimum 50%
+        run: pnpm test:coverage:check
+      - name: Coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          if-no-files-found: ignore
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f coverage/index.html ]; then
+            node -e '
+              const fs = require("fs");
+              const dirs = fs.readdirSync("coverage", { withFileTypes: true }).filter((d) => d.isDirectory());
+              const rows = dirs
+                .map((d) => [d.name, `coverage/${d.name}/coverage-summary.json`])
+                .filter(([, f]) => fs.existsSync(f))
+                .map(([name, f]) => { const t = JSON.parse(fs.readFileSync(f)).total; return `| ${name} | ${t.lines.pct}% | ${t.branches.pct}% |` });
+              console.log(["### Coverage", "", "| Project | Lines | Branches |", "|---|---|---|", ...rows].join("\n"));
+            ' >> "$GITHUB_STEP_SUMMARY"
+          fi

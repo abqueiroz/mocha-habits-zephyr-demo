@@ -16,7 +16,9 @@
     "lint": "nx run-many -t lint",
     "test": "nx run-many -t test",
     "test:coverage": "node scripts/coverage.mjs",
-    "db:seed:reset": "docker compose run --rm seed node bundle/seed.js --reset"
+    "test:coverage:check": "node scripts/coverage.mjs --min 50",
+    "db:seed:reset": "docker compose run --rm seed node bundle/seed.js --reset",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "nx": "24.1.0",
