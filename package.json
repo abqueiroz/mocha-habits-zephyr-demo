@@ -15,6 +15,7 @@
     "typecheck": "nx run-many -t typecheck",
     "lint": "nx run-many -t lint",
     "test": "nx run-many -t test",
+    "test:coverage": "node scripts/coverage.mjs",
     "db:seed:reset": "docker compose run --rm seed node bundle/seed.js --reset"
   },
   "devDependencies": {

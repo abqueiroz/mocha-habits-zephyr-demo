@@ -1,0 +1,8025 @@
+{
+ "capturedAt": "2026-12-03T15:56:30.620Z",
+ "me": {
+  "publicId": "NXTEYSA2ND",
+  "name": "Guest",
+  "email": "guest@mocha.demo",
+  "timezone": "America/Sao_Paulo"
+ },
+ "goals": [
+  {
+   "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+   "title": "Read 10 pages",
+   "description": "Before bed",
+   "period": "daily",
+   "target": 1,
+   "visibility": "public",
+   "startDate": "2025-10-09",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+   "title": "Drink 2 L of water",
+   "description": "",
+   "period": "daily",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2025-10-29",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+   "title": "Meditate for 10 minutes",
+   "description": "",
+   "period": "daily",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2026-02-06",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+   "title": "Run 5 km",
+   "description": "In the park",
+   "period": "weekly",
+   "target": 3,
+   "visibility": "public",
+   "startDate": "2025-11-18",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 2,
+    "target": 3,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+   "title": "Study Spanish",
+   "description": "",
+   "period": "weekly",
+   "target": 4,
+   "visibility": "private",
+   "startDate": "2026-03-28",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 3,
+    "target": 4,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+   "title": "Call the family",
+   "description": "",
+   "period": "weekly",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2025-10-09",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 2,
+    "target": 1,
+    "completed": true
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+   "title": "Sort out the finances",
+   "description": "",
+   "period": "monthly",
+   "target": 2,
+   "visibility": "public",
+   "startDate": "2026-05-17",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 2,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "a7013821-3643-426b-a2c2-aceca521cca8",
+   "title": "Read \"The Great Gatsby\"",
+   "description": "A whole book, a little at a time",
+   "period": "daily",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2026-11-15",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": {
+    "total": 180,
+    "unit": "pages",
+    "pace": 12,
+    "currentPace": 12,
+    "todayTarget": 12,
+    "todayDone": 0,
+    "completed": 156,
+    "remaining": 24,
+    "remainingCheckIns": 2
+   },
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "52bfbd1f-3df1-41fe-8b12-3fd18eaa07d0",
+   "title": "Cycle 300 km",
+   "description": "",
+   "period": "weekly",
+   "target": 3,
+   "visibility": "public",
+   "startDate": "2026-10-19",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": {
+    "total": 300,
+    "unit": "km",
+    "pace": 15,
+    "currentPace": 16,
+    "todayTarget": 16,
+    "todayDone": 0,
+    "completed": 204,
+    "remaining": 96,
+    "remainingCheckIns": 6
+   },
+   "progress": {
+    "count": 1,
+    "target": 3,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  }
+ ],
+ "goalsAll": [
+  {
+   "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+   "title": "Read 10 pages",
+   "description": "Before bed",
+   "period": "daily",
+   "target": 1,
+   "visibility": "public",
+   "startDate": "2025-10-09",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+   "title": "Drink 2 L of water",
+   "description": "",
+   "period": "daily",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2025-10-29",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+   "title": "Meditate for 10 minutes",
+   "description": "",
+   "period": "daily",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2026-02-06",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+   "title": "Run 5 km",
+   "description": "In the park",
+   "period": "weekly",
+   "target": 3,
+   "visibility": "public",
+   "startDate": "2025-11-18",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 2,
+    "target": 3,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+   "title": "Study Spanish",
+   "description": "",
+   "period": "weekly",
+   "target": 4,
+   "visibility": "private",
+   "startDate": "2026-03-28",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 3,
+    "target": 4,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+   "title": "Call the family",
+   "description": "",
+   "period": "weekly",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2025-10-09",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 2,
+    "target": 1,
+    "completed": true
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+   "title": "Sort out the finances",
+   "description": "",
+   "period": "monthly",
+   "target": 2,
+   "visibility": "public",
+   "startDate": "2026-05-17",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 2,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  },
+  {
+   "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+   "title": "Learn the guitar",
+   "description": "",
+   "period": "weekly",
+   "target": 2,
+   "visibility": "private",
+   "startDate": "2025-12-08",
+   "endDate": null,
+   "archivedAt": "2026-10-24T12:00:00.000Z",
+   "objective": null,
+   "progress": {
+    "count": 0,
+    "target": 2,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": false,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "a7013821-3643-426b-a2c2-aceca521cca8",
+   "title": "Read \"The Great Gatsby\"",
+   "description": "A whole book, a little at a time",
+   "period": "daily",
+   "target": 1,
+   "visibility": "private",
+   "startDate": "2026-11-15",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": {
+    "total": 180,
+    "unit": "pages",
+    "pace": 12,
+    "currentPace": 12,
+    "todayTarget": 12,
+    "todayDone": 0,
+    "completed": 156,
+    "remaining": 24,
+    "remainingCheckIns": 2
+   },
+   "progress": {
+    "count": 0,
+    "target": 1,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": true,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": false
+  },
+  {
+   "id": "52bfbd1f-3df1-41fe-8b12-3fd18eaa07d0",
+   "title": "Cycle 300 km",
+   "description": "",
+   "period": "weekly",
+   "target": 3,
+   "visibility": "public",
+   "startDate": "2026-10-19",
+   "endDate": null,
+   "archivedAt": null,
+   "objective": {
+    "total": 300,
+    "unit": "km",
+    "pace": 15,
+    "currentPace": 16,
+    "todayTarget": 16,
+    "todayDone": 0,
+    "completed": 204,
+    "remaining": 96,
+    "remainingCheckIns": 6
+   },
+   "progress": {
+    "count": 1,
+    "target": 3,
+    "completed": false
+   },
+   "doneToday": false,
+   "doneYesterday": false,
+   "todayNote": "",
+   "canCheckIn": true,
+   "canCheckInYesterday": true
+  }
+ ],
+ "homeProfile": {
+  "user": {
+   "publicId": "NXTEYSA2ND",
+   "name": "Guest",
+   "joinedAt": "2025-10-09T12:00:00.000Z"
+  },
+  "isOwner": true,
+  "streakShields": {
+   "available": 1,
+   "max": 3,
+   "cost": 500,
+   "spentPoints": 0,
+   "availablePoints": 17705,
+   "frozenDates": []
+  },
+  "today": {
+   "date": "2026-12-03",
+   "checkIns": 0,
+   "bonus": 0,
+   "points": 0,
+   "nextTier": {
+    "checkIns": 2,
+    "bonus": 5
+   }
+  },
+  "stats": {
+   "points": 17705,
+   "bonusPoints": 5695,
+   "loginPoints": 0,
+   "checkIns": 1201,
+   "currentStreak": 8,
+   "longestStreak": 44
+  },
+  "bonusTiers": [
+   {
+    "checkIns": 2,
+    "bonus": 5
+   },
+   {
+    "checkIns": 3,
+    "bonus": 15
+   },
+   {
+    "checkIns": 5,
+    "bonus": 40
+   },
+   {
+    "checkIns": 8,
+    "bonus": 80
+   }
+  ],
+  "goals": [
+   {
+    "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+    "title": "Read 10 pages",
+    "description": "Before bed",
+    "period": "daily",
+    "target": 1,
+    "visibility": "public",
+    "startDate": "2025-10-09",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+    "title": "Drink 2 L of water",
+    "description": "",
+    "period": "daily",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2025-10-29",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+    "title": "Meditate for 10 minutes",
+    "description": "",
+    "period": "daily",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2026-02-06",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+    "title": "Run 5 km",
+    "description": "In the park",
+    "period": "weekly",
+    "target": 3,
+    "visibility": "public",
+    "startDate": "2025-11-18",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 2,
+     "target": 3,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+    "title": "Study Spanish",
+    "description": "",
+    "period": "weekly",
+    "target": 4,
+    "visibility": "private",
+    "startDate": "2026-03-28",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 3,
+     "target": 4,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+    "title": "Call the family",
+    "description": "",
+    "period": "weekly",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2025-10-09",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 2,
+     "target": 1,
+     "completed": true
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+    "title": "Sort out the finances",
+    "description": "",
+    "period": "monthly",
+    "target": 2,
+    "visibility": "public",
+    "startDate": "2026-05-17",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 2,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "a7013821-3643-426b-a2c2-aceca521cca8",
+    "title": "Read \"The Great Gatsby\"",
+    "description": "A whole book, a little at a time",
+    "period": "daily",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2026-11-15",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": {
+     "total": 180,
+     "unit": "pages",
+     "pace": 12,
+     "currentPace": 12,
+     "todayTarget": 12,
+     "todayDone": 0,
+     "completed": 156,
+     "remaining": 24,
+     "remainingCheckIns": 2
+    },
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "52bfbd1f-3df1-41fe-8b12-3fd18eaa07d0",
+    "title": "Cycle 300 km",
+    "description": "",
+    "period": "weekly",
+    "target": 3,
+    "visibility": "public",
+    "startDate": "2026-10-19",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": {
+     "total": 300,
+     "unit": "km",
+     "pace": 15,
+     "currentPace": 16,
+     "todayTarget": 16,
+     "todayDone": 0,
+     "completed": 204,
+     "remaining": 96,
+     "remainingCheckIns": 6
+    },
+    "progress": {
+     "count": 1,
+     "target": 3,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   }
+  ]
+ },
+ "profile": {
+  "user": {
+   "publicId": "NXTEYSA2ND",
+   "name": "Guest",
+   "joinedAt": "2025-10-09T12:00:00.000Z"
+  },
+  "isOwner": true,
+  "streakShields": {
+   "available": 1,
+   "max": 3,
+   "cost": 500,
+   "spentPoints": 0,
+   "availablePoints": 17705,
+   "frozenDates": []
+  },
+  "today": {
+   "date": "2026-12-03",
+   "checkIns": 0,
+   "bonus": 0,
+   "points": 0,
+   "nextTier": {
+    "checkIns": 2,
+    "bonus": 5
+   }
+  },
+  "stats": {
+   "points": 17705,
+   "bonusPoints": 5695,
+   "loginPoints": 0,
+   "checkIns": 1201,
+   "currentStreak": 8,
+   "longestStreak": 44
+  },
+  "bonusTiers": [
+   {
+    "checkIns": 2,
+    "bonus": 5
+   },
+   {
+    "checkIns": 3,
+    "bonus": 15
+   },
+   {
+    "checkIns": 5,
+    "bonus": 40
+   },
+   {
+    "checkIns": 8,
+    "bonus": 80
+   }
+  ],
+  "goals": [
+   {
+    "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+    "title": "Read 10 pages",
+    "description": "Before bed",
+    "period": "daily",
+    "target": 1,
+    "visibility": "public",
+    "startDate": "2025-10-09",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+    "title": "Drink 2 L of water",
+    "description": "",
+    "period": "daily",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2025-10-29",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+    "title": "Meditate for 10 minutes",
+    "description": "",
+    "period": "daily",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2026-02-06",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+    "title": "Run 5 km",
+    "description": "In the park",
+    "period": "weekly",
+    "target": 3,
+    "visibility": "public",
+    "startDate": "2025-11-18",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 2,
+     "target": 3,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+    "title": "Study Spanish",
+    "description": "",
+    "period": "weekly",
+    "target": 4,
+    "visibility": "private",
+    "startDate": "2026-03-28",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 3,
+     "target": 4,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+    "title": "Call the family",
+    "description": "",
+    "period": "weekly",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2025-10-09",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 2,
+     "target": 1,
+     "completed": true
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+    "title": "Sort out the finances",
+    "description": "",
+    "period": "monthly",
+    "target": 2,
+    "visibility": "public",
+    "startDate": "2026-05-17",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": null,
+    "progress": {
+     "count": 0,
+     "target": 2,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   },
+   {
+    "id": "a7013821-3643-426b-a2c2-aceca521cca8",
+    "title": "Read \"The Great Gatsby\"",
+    "description": "A whole book, a little at a time",
+    "period": "daily",
+    "target": 1,
+    "visibility": "private",
+    "startDate": "2026-11-15",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": {
+     "total": 180,
+     "unit": "pages",
+     "pace": 12,
+     "currentPace": 12,
+     "todayTarget": 12,
+     "todayDone": 0,
+     "completed": 156,
+     "remaining": 24,
+     "remainingCheckIns": 2
+    },
+    "progress": {
+     "count": 0,
+     "target": 1,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": true,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": false
+   },
+   {
+    "id": "52bfbd1f-3df1-41fe-8b12-3fd18eaa07d0",
+    "title": "Cycle 300 km",
+    "description": "",
+    "period": "weekly",
+    "target": 3,
+    "visibility": "public",
+    "startDate": "2026-10-19",
+    "endDate": null,
+    "archivedAt": null,
+    "objective": {
+     "total": 300,
+     "unit": "km",
+     "pace": 15,
+     "currentPace": 16,
+     "todayTarget": 16,
+     "todayDone": 0,
+     "completed": 204,
+     "remaining": 96,
+     "remainingCheckIns": 6
+    },
+    "progress": {
+     "count": 1,
+     "target": 3,
+     "completed": false
+    },
+    "doneToday": false,
+    "doneYesterday": false,
+    "todayNote": "",
+    "canCheckIn": true,
+    "canCheckInYesterday": true
+   }
+  ],
+  "badge": null,
+  "year": null,
+  "range": {
+   "from": "2025-11-30",
+   "to": "2026-12-03"
+  },
+  "years": [
+   2026,
+   2025
+  ],
+  "contributions": [
+   {
+    "date": "2025-11-30",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-01",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2025-12-02",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     }
+    ]
+   },
+   {
+    "date": "2025-12-03",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-04",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-05",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-06",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-07",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-08",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-09",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     }
+    ]
+   },
+   {
+    "date": "2025-12-10",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2025-12-11",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2025-12-12",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2025-12-13",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-14",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-15",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-16",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-17",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2025-12-18",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-19",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0,
+      "note": "Finished chapter 3"
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-20",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-21",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-22",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-23",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-24",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-25",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-26",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2025-12-28",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-29",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2025-12-30",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2025-12-31",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2026-01-01",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-02",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 3
+     }
+    ]
+   },
+   {
+    "date": "2026-01-03",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-05",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-01-06",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2026-01-07",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-08",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-09",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-01-11",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-01-12",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-13",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-14",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-15",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-16",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-17",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-01-18",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-01-19",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-20",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-21",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-22",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2026-01-23",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     }
+    ]
+   },
+   {
+    "date": "2026-01-24",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2026-01-25",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-26",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-27",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-28",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-01-29",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     }
+    ]
+   },
+   {
+    "date": "2026-01-31",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-02-01",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     }
+    ]
+   },
+   {
+    "date": "2026-02-02",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-02-03",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-04",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-05",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-07",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-08",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-02-09",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-10",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-02-11",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-12",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-13",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-14",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-15",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-02-16",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     }
+    ]
+   },
+   {
+    "date": "2026-02-17",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2026-02-18",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-02-19",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-02-21",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-22",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-23",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-02-24",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-25",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-02-26",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     }
+    ]
+   },
+   {
+    "date": "2026-02-27",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-02-28",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-01",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-03",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-04",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-05",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     }
+    ]
+   },
+   {
+    "date": "2026-03-06",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-07",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-08",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-03-09",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-10",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-11",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-12",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-13",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2026-03-14",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-15",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-16",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-18",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-19",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-20",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-21",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-03-22",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-23",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-24",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-25",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-26",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-27",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-03-28",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 3
+     }
+    ]
+   },
+   {
+    "date": "2026-03-29",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-03-30",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-03-31",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-01",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-02",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2026-04-03",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-04",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-04-05",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-06",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-07",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-04-09",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-10",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-04-11",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-04-12",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2026-04-13",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-04-14",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-15",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-16",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-17",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-04-18",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2026-04-19",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-20",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-04-21",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-22",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-23",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-24",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-25",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     }
+    ]
+   },
+   {
+    "date": "2026-04-26",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     }
+    ]
+   },
+   {
+    "date": "2026-04-27",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-04-28",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-04-29",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-04-30",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-05-01",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-02",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-04",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-05-05",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-06",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-05-07",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-08",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-05-09",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-10",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-05-11",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-05-12",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-05-13",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-05-14",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-16",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-05-17",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-05-18",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-19",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-20",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-21",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-22",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-05-23",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-05-24",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-05-25",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-26",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-27",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-05-28",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-05-29",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-05-30",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-05-31",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-01",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-02",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-04",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-06-05",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-06-07",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-08",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-06-09",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-10",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 7
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-11",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-06-12",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-13",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-06-14",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-15",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-06-16",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-06-17",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-18",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-19",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-06-20",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-21",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 3
+     }
+    ]
+   },
+   {
+    "date": "2026-06-22",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-06-23",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-06-24",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-25",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-06-27",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-06-28",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-06-29",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 7
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-06-30",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0,
+      "note": "Finished chapter 3"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-07-02",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-07-03",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-07-05",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-07-06",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-07-07",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-07-08",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-07-09",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-07-10",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-07-11",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-07-12",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 2
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-07-13",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-07-14",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-07-15",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-07-16",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-07-17",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-07-18",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-07-19",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-07-27",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-07-28",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-07-29",
+    "count": 7,
+    "bonus": 40,
+    "points": 110,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 7
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-07-31",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-08-01",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-02",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-03",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-04",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-08-05",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-06",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-07",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 2,
+      "note": "In the rain"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-08",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-08-09",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-08-10",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-11",
+    "count": 7,
+    "bonus": 40,
+    "points": 110,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-12",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-08-13",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-14",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-08-15",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     }
+    ]
+   },
+   {
+    "date": "2026-08-16",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     }
+    ]
+   },
+   {
+    "date": "2026-08-17",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-18",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-08-19",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-08-20",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-08-21",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-22",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-08-23",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-24",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-25",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     }
+    ]
+   },
+   {
+    "date": "2026-08-26",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Finished chapter 3"
+     }
+    ]
+   },
+   {
+    "date": "2026-08-27",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     }
+    ]
+   },
+   {
+    "date": "2026-08-28",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-29",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-08-30",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-08-31",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 7
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-01",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-02",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-03",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-04",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-09-05",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-06",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-07",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-08",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-09",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-10",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-11",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-12",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-09-14",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-15",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-16",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-17",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-09-18",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-19",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-20",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-21",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-22",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-23",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-09-24",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-09-25",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-26",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "5:40 pace"
+     }
+    ]
+   },
+   {
+    "date": "2026-09-27",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 3
+     }
+    ]
+   },
+   {
+    "date": "2026-09-29",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-09-30",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-02",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-10-03",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Finished chapter 3"
+     }
+    ]
+   },
+   {
+    "date": "2026-10-04",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-10-05",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-06",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2026-10-07",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-08",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-10-09",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-10",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-10-11",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 5
+     }
+    ]
+   },
+   {
+    "date": "2026-10-12",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-13",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-10-14",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-10-15",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-16",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-17",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-20",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 4
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-10-21",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 15
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-22",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-23",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-24",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-10-25",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-26",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 15
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-10-27",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     }
+    ]
+   },
+   {
+    "date": "2026-10-29",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 7
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-30",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-10-31",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-11-01",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-11-02",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 7
+     }
+    ]
+   },
+   {
+    "date": "2026-11-03",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 16
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-11-04",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-11-05",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-06",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-11-08",
+    "count": 1,
+    "bonus": 0,
+    "points": 10,
+    "goals": [
+     {
+      "goal": 1
+     }
+    ]
+   },
+   {
+    "date": "2026-11-09",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-10",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 8,
+      "amount": 17
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-11",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-12",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 17
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-11-13",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Started a new book"
+     }
+    ]
+   },
+   {
+    "date": "2026-11-14",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-15",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2,
+      "note": "In the rain"
+     },
+     {
+      "goal": 7
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-16",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 9,
+      "amount": 12
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-11-17",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 17
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 9,
+      "amount": 12
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-18",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 17
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-19",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 9,
+      "amount": 13
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-20",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 17
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0,
+      "note": "Finished chapter 3"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-21",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 9,
+      "amount": 13
+     },
+     {
+      "goal": 0,
+      "note": "Finished chapter 3"
+     }
+    ]
+   },
+   {
+    "date": "2026-11-22",
+    "count": 2,
+    "bonus": 5,
+    "points": 25,
+    "goals": [
+     {
+      "goal": 9,
+      "amount": 13,
+      "note": "The party chapter"
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-23",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 9,
+      "amount": 13
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-11-25",
+    "count": 6,
+    "bonus": 40,
+    "points": 100,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 8,
+      "amount": 17
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 9,
+      "amount": 13
+     },
+     {
+      "goal": 2
+     }
+    ]
+   },
+   {
+    "date": "2026-11-26",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 9,
+      "amount": 13
+     },
+     {
+      "goal": 0
+     }
+    ]
+   },
+   {
+    "date": "2026-11-27",
+    "count": 5,
+    "bonus": 40,
+    "points": 90,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 17
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5,
+      "note": "4-7-8 breathing"
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-28",
+    "count": 3,
+    "bonus": 15,
+    "points": 45,
+    "goals": [
+     {
+      "goal": 1
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 9,
+      "amount": 12
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 9,
+      "amount": 12
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 2
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 8,
+      "amount": 16
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 9,
+      "amount": 12
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 5
+     },
+     {
+      "goal": 0
+     },
+     {
+      "goal": 6
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "count": 4,
+    "bonus": 15,
+    "points": 55,
+    "goals": [
+     {
+      "goal": 3
+     },
+     {
+      "goal": 1
+     },
+     {
+      "goal": 9,
+      "amount": 12
+     },
+     {
+      "goal": 2
+     }
+    ]
+   }
+  ],
+  "contributionGoals": [
+   {
+    "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+    "title": "Read 10 pages",
+    "visibility": "public",
+    "unit": ""
+   },
+   {
+    "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+    "title": "Drink 2 L of water",
+    "visibility": "private",
+    "unit": ""
+   },
+   {
+    "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+    "title": "Run 5 km",
+    "visibility": "public",
+    "unit": ""
+   },
+   {
+    "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+    "title": "Call the family",
+    "visibility": "private",
+    "unit": ""
+   },
+   {
+    "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+    "title": "Learn the guitar",
+    "visibility": "private",
+    "unit": ""
+   },
+   {
+    "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+    "title": "Meditate for 10 minutes",
+    "visibility": "private",
+    "unit": ""
+   },
+   {
+    "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+    "title": "Study Spanish",
+    "visibility": "private",
+    "unit": ""
+   },
+   {
+    "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+    "title": "Sort out the finances",
+    "visibility": "public",
+    "unit": ""
+   },
+   {
+    "id": "52bfbd1f-3df1-41fe-8b12-3fd18eaa07d0",
+    "title": "Cycle 300 km",
+    "visibility": "public",
+    "unit": "km"
+   },
+   {
+    "id": "a7013821-3643-426b-a2c2-aceca521cca8",
+    "title": "Read \"The Great Gatsby\"",
+    "visibility": "private",
+    "unit": "pages"
+   }
+  ],
+  "activity": [
+   {
+    "month": "2026-12",
+    "checkIns": {
+     "total": 8,
+     "goals": [
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 2
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 1
+      },
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 1
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 1
+      },
+      {
+       "id": "a7013821-3643-426b-a2c2-aceca521cca8",
+       "title": "Read \"The Great Gatsby\"",
+       "visibility": "private",
+       "count": 1
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 1
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 1
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-11",
+    "checkIns": {
+     "total": 114,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 23
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 19
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 19
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 14
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 12
+      },
+      {
+       "id": "a7013821-3643-426b-a2c2-aceca521cca8",
+       "title": "Read \"The Great Gatsby\"",
+       "visibility": "private",
+       "count": 11
+      },
+      {
+       "id": "52bfbd1f-3df1-41fe-8b12-3fd18eaa07d0",
+       "title": "Cycle 300 km",
+       "visibility": "public",
+       "count": 9
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 5
+      },
+      {
+       "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+       "title": "Sort out the finances",
+       "visibility": "public",
+       "count": 2
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-10",
+    "checkIns": {
+     "total": 97,
+     "goals": [
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 21
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 19
+      },
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 19
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 14
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 9
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 8
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 3
+      },
+      {
+       "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+       "title": "Sort out the finances",
+       "visibility": "public",
+       "count": 2
+      },
+      {
+       "id": "52bfbd1f-3df1-41fe-8b12-3fd18eaa07d0",
+       "title": "Cycle 300 km",
+       "visibility": "public",
+       "count": 2
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-09",
+    "checkIns": {
+     "total": 89,
+     "goals": [
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 23
+      },
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 20
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 13
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 13
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 9
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 7
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 3
+      },
+      {
+       "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+       "title": "Sort out the finances",
+       "visibility": "public",
+       "count": 1
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-08",
+    "checkIns": {
+     "total": 109,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 23
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 23
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 16
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 15
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 12
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 10
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 8
+      },
+      {
+       "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+       "title": "Sort out the finances",
+       "visibility": "public",
+       "count": 2
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-07",
+    "checkIns": {
+     "total": 76,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 18
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 16
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 12
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 9
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 7
+      },
+      {
+       "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+       "title": "Sort out the finances",
+       "visibility": "public",
+       "count": 5
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 5
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 4
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-06",
+    "checkIns": {
+     "total": 99,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 23
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 18
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 17
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 13
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 10
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 9
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 7
+      },
+      {
+       "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+       "title": "Sort out the finances",
+       "visibility": "public",
+       "count": 2
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-05",
+    "checkIns": {
+     "total": 103,
+     "goals": [
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 22
+      },
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 21
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 18
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 14
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 11
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 9
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 6
+      },
+      {
+       "id": "cb227310-37d2-4647-ade1-7e51ba4ee01e",
+       "title": "Sort out the finances",
+       "visibility": "public",
+       "count": 2
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-04",
+    "checkIns": {
+     "total": 117,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 27
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 25
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 16
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 14
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 14
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 12
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 9
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-03",
+    "checkIns": {
+     "total": 90,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 25
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 21
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 17
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 10
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 8
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 6
+      },
+      {
+       "id": "b22151b1-27e1-477a-8af4-d6256da4ccb8",
+       "title": "Study Spanish",
+       "visibility": "private",
+       "count": 3
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-02",
+    "checkIns": {
+     "total": 76,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 24
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 17
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 14
+      },
+      {
+       "id": "df21e056-81ce-4fe2-b71b-5e1a99f457fd",
+       "title": "Meditate for 10 minutes",
+       "visibility": "private",
+       "count": 11
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 6
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 4
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2026-01",
+    "checkIns": {
+     "total": 76,
+     "goals": [
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 20
+      },
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 19
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 18
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 15
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 4
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2025-12",
+    "checkIns": {
+     "total": 65,
+     "goals": [
+      {
+       "id": "5aa52f93-e4d4-4ea2-8880-1e1931c6970d",
+       "title": "Drink 2 L of water",
+       "visibility": "private",
+       "count": 23
+      },
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 21
+      },
+      {
+       "id": "db6412b9-6bf3-4f89-8351-ec8e5b08d974",
+       "title": "Run 5 km",
+       "visibility": "public",
+       "count": 13
+      },
+      {
+       "id": "1f00f6d0-caa4-43ef-bbbb-2fdc6ca2a493",
+       "title": "Learn the guitar",
+       "visibility": "private",
+       "count": 6
+      },
+      {
+       "id": "87fc6294-1925-4114-9188-3f06cab4473c",
+       "title": "Call the family",
+       "visibility": "private",
+       "count": 2
+      }
+     ]
+    },
+    "created": []
+   },
+   {
+    "month": "2025-11",
+    "checkIns": {
+     "total": 1,
+     "goals": [
+      {
+       "id": "bdfd283f-1b1d-465d-8c32-b4eced200d98",
+       "title": "Read 10 pages",
+       "visibility": "public",
+       "count": 1
+      }
+     ]
+    },
+    "created": []
+   }
+  ]
+ },
+ "badges": {
+  "selectedBadgeId": null,
+  "badges": [
+   {
+    "id": "streak-7",
+    "category": "streak",
+    "tier": 1,
+    "metric": "longestStreak",
+    "threshold": 7,
+    "progress": 44,
+    "unlocked": true
+   },
+   {
+    "id": "streak-30",
+    "category": "streak",
+    "tier": 2,
+    "metric": "longestStreak",
+    "threshold": 30,
+    "progress": 44,
+    "unlocked": true
+   },
+   {
+    "id": "streak-100",
+    "category": "streak",
+    "tier": 3,
+    "metric": "longestStreak",
+    "threshold": 100,
+    "progress": 44,
+    "unlocked": false
+   },
+   {
+    "id": "streak-365",
+    "category": "streak",
+    "tier": 4,
+    "metric": "longestStreak",
+    "threshold": 365,
+    "progress": 44,
+    "unlocked": false
+   },
+   {
+    "id": "checkins-50",
+    "category": "checkins",
+    "tier": 1,
+    "metric": "checkIns",
+    "threshold": 50,
+    "progress": 1201,
+    "unlocked": true
+   },
+   {
+    "id": "checkins-250",
+    "category": "checkins",
+    "tier": 2,
+    "metric": "checkIns",
+    "threshold": 250,
+    "progress": 1201,
+    "unlocked": true
+   },
+   {
+    "id": "checkins-1000",
+    "category": "checkins",
+    "tier": 3,
+    "metric": "checkIns",
+    "threshold": 1000,
+    "progress": 1201,
+    "unlocked": true
+   },
+   {
+    "id": "goals-5",
+    "category": "goals",
+    "tier": 1,
+    "metric": "goalsCreated",
+    "threshold": 5,
+    "progress": 10,
+    "unlocked": true
+   },
+   {
+    "id": "goals-15",
+    "category": "goals",
+    "tier": 2,
+    "metric": "goalsCreated",
+    "threshold": 15,
+    "progress": 10,
+    "unlocked": false
+   },
+   {
+    "id": "goals-40",
+    "category": "goals",
+    "tier": 3,
+    "metric": "goalsCreated",
+    "threshold": 40,
+    "progress": 10,
+    "unlocked": false
+   }
+  ]
+ }
+}

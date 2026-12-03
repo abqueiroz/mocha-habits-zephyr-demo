@@ -4,7 +4,8 @@
   "namedInputs": {
     "default": [
       "{projectRoot}/**/*",
-      "{workspaceRoot}/frontend/mf.shared.ts"
+      "{workspaceRoot}/frontend/mf.shared.ts",
+      "{workspaceRoot}/frontend/jest/**/*"
     ]
   },
   "targetDefaults": {

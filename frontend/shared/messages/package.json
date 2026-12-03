@@ -9,12 +9,20 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "oxlint src"
+    "lint": "oxlint src",
+    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js",
+    "test:coverage": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --coverage"
   },
   "dependencies": {
     "@mocha-demo/api-types": "workspace:*"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.16",
+    "@babel/preset-react": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.16",
+    "@jest/globals": "^30.5.2",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
     "vite": "^8.4.0"
   }
 }

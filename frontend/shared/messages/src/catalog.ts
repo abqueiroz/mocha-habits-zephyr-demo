@@ -4,13 +4,13 @@
  * The app has a single language, so these are a message catalog read by
  * ./use-t.ts, with no i18n library.
  */
-import common from './catalog/common.json'
-import components from './catalog/components.json'
-import errors from './catalog/errors.json'
-import goals from './catalog/goals.json'
-import home from './catalog/home.json'
-import onboarding from './catalog/onboarding.json'
-import profile from './catalog/profile.json'
+import common from './catalog/common.json' with { type: 'json' }
+import components from './catalog/components.json' with { type: 'json' }
+import errors from './catalog/errors.json' with { type: 'json' }
+import goals from './catalog/goals.json' with { type: 'json' }
+import home from './catalog/home.json' with { type: 'json' }
+import onboarding from './catalog/onboarding.json' with { type: 'json' }
+import profile from './catalog/profile.json' with { type: 'json' }
 
 export const catalog = { common, components, errors, goals, home, onboarding, profile }
 

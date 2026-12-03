@@ -91,6 +91,49 @@ os frontends estão no Zephyr.
 No plano free, o serviço dorme depois de uns 15 minutos sem requisições. A primeira chamada
 depois disso espera o boot, entre 10 e 50 segundos.
 
+## Testes
+
+```sh
+pnpm test                 # todos os testes, via NX (backend: só unidade)
+pnpm test:coverage        # todos com cobertura + relatório HTML em coverage/index.html
+pnpm test:coverage --open # idem, e abre o relatório no navegador
+```
+
+| Tipo | Ferramentas | Onde | O que cobre |
+|---|---|---|---|
+| Páginas (integração) | Jest + React Testing Library + nock | `goals`, `performance`, `shell` | Cada página com respostas reais gravadas da API: lista, filtros, check-in, criação e edição de meta, ano do gráfico, insígnia, escudos, Configurações, tour |
+| Componentes | Jest + React Testing Library | `shared/ui`, `shared/state` | Componentes do app, tema (Context sobre o `useTheme` do design system), onboarding |
+| Integração HTTP | Jest + nock | `shared/api-client` | `api()`, hooks do React Query e cache compartilhado contra uma API simulada |
+| Unidade | Jest / Vitest | `shared/messages`, `backend` | Textos, plurais e formatação; datas, pontuação, objetivos, validação |
+| E2E da API | Vitest + supertest + Postgres | `backend/test` | A API inteira por HTTP: metas, check-ins, perfis, escudos, insígnias, CORS |
+
+**Relatório de cobertura.** `scripts/coverage.mjs` roda a cobertura de cada projeto numa pasta
+própria (`coverage/<projeto>/index.html`) e gera `coverage/index.html` com o resumo e os links.
+Ele sobe o Postgres do docker compose para os e2e do backend; sem Docker, o backend roda só os
+testes de unidade, e o relatório diz isso.
+
+**E2E do backend.** Rodam quando `E2E_DATABASE_URL` aponta para um servidor Postgres
+(`pnpm --filter @mocha-demo/backend test:e2e`). Cada execução cria um banco descartável,
+aplica as migrations, roda o seed e apaga o banco no fim. O app se recusa a subir se não
+estiver nesse banco, então o banco da demo nunca é tocado.
+
+**Como o front é testado.** O Jest roda em modo ESM nativo (`--experimental-vm-modules`),
+porque o design system é só ESM. O ambiente é jsdom com o `fetch` do Node, e o nock intercepta
+as chamadas. A configuração comum fica em `frontend/jest/`. Os helpers ficam no pacote
+`@mocha-demo/testing`:
+
+- `setupPageTests()`: sem rede real, com o relógio parado no momento da gravação.
+- `renderPage()`: renderiza a página com os providers do shell.
+- `nock`: uma única cópia para todos os testes.
+- `fixtures`: as respostas gravadas.
+
+Os testes importam `jest` de `@jest/globals`, e o fuso fica fixo em `America/Sao_Paulo`.
+
+**Regravar as fixtures** (`frontend/shared/testing/src/fixtures.json`): suba a API num banco
+novo com `RUN_MIGRATIONS=true RUN_SEED=true` e salve as respostas de `GET /me`, `/goals`,
+`/goals?includeArchived=true`, `/profiles/:id?view=home`, `/profiles/:id` e `/badges`, com
+`capturedAt` = a hora da gravação.
+
 ## Comandos
 
 | Comando | O que faz |
@@ -101,7 +144,7 @@ depois disso espera o boot, entre 10 e 50 segundos.
 | `pnpm deploy:zephyr` | Build e deploy dos três apps no Zephyr |
 | `pnpm typecheck` | TypeScript em todos os apps |
 | `pnpm lint` | oxlint em todos os apps |
-| `pnpm test` | Testes |
+| `pnpm test` | Todos os testes: Jest no front, Vitest no backend |
 
 Todos rodam via NX (`nx run-many`), com cache para build, typecheck, lint e test. O deploy
 nunca usa cache.
