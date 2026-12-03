@@ -15,6 +15,15 @@
 @source "../../shared/ui/src";
 @source ".";
 
+/*
+ * The page's background is the shell's content area: surface-1, and
+ * surface-canvas in the dark theme. PageHeader paints itself the same color
+ * to cover what scrolls under it, so any other background shows it as a block.
+ */
 body {
-  background: var(--color-surface-2);
+  background: var(--color-surface-1);
+}
+
+.dark body {
+  background: var(--color-surface-canvas);
 }
