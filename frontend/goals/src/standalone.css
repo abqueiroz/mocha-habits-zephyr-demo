@@ -6,6 +6,7 @@
  */
 @import "@mocha/design-system/styles.css";
 @import "tailwindcss";
+@import "@mocha-demo/ui/utilities.css";
 @reference "@mocha/design-system/theme.css";
 
 @custom-variant dark (&:is(.dark *));

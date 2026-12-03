@@ -1,0 +1,96 @@
+{
+  "generic": "Algo deu errado. Tente novamente.",
+  "tooManyRequests": "Muitas tentativas. Aguarde um minuto.",
+  "offline": "Verifique sua conexão e tente de novo.",
+  "validation": {
+    "failed": "Verifique os campos destacados",
+    "invalidEmail": "E-mail inválido",
+    "invalidTimezone": "Fuso horário inválido",
+    "nameRequired": "Informe seu nome",
+    "passwordTooShort": "Use pelo menos 8 caracteres",
+    "invalidCode": "Digite os 6 números do código",
+    "goalTitleRequired": "Dê um nome para a meta",
+    "paceAboveTotal": "A meta por vez não pode ser maior que o objetivo total",
+    "amountMin": "Informe um avanço de pelo menos 1",
+    "noteTooLong": "A nota pode ter no máximo 280 caracteres",
+    "maxTarget": "Máximo de {{max}} por período",
+    "challengeTitleRequired": "Dê um nome para o desafio",
+    "invalidGoal": "Escolha uma meta válida",
+    "scheduleNameRequired": "Dê um nome para o agendamento",
+    "timeRequired": "Informe o horário",
+    "objectiveTotalMin": "O objetivo total deve ser pelo menos 1",
+    "paceMin": "A meta por vez deve ser pelo menos 1",
+    "personIdRequired": "Informe o ID da pessoa",
+    "participantIdRequired": "Informe o ID do participante",
+    "alertGoalRequired": "Escolha a meta do alerta",
+    "weekdaysRequired": "Escolha pelo menos um dia",
+    "alertsRequired": "Adicione pelo menos um alerta",
+    "alertGoalDuplicate": "Cada meta pode ter um alerta por agendamento",
+    "nameTooLong": "Use no máximo 60 caracteres",
+    "goalTitleTooLong": "Use no máximo 80 caracteres",
+    "descriptionTooLong": "Use no máximo 500 caracteres",
+    "targetMin": "Pelo menos 1 vez",
+    "invalidDate": "Data inválida"
+  },
+  "auth": {
+    "emailTaken": "E-mail já cadastrado. Entre com sua senha ou use “Esqueceu a senha?”.",
+    "invalidCredentials": "E-mail ou senha incorretos",
+    "emailNotVerified": "Confirme seu e-mail para entrar",
+    "emailSendFailed": "Não foi possível enviar o e-mail. Tente novamente.",
+    "codeRejected": "Código incorreto ou expirado. Confira os números ou peça um novo.",
+    "resetLinkInvalid": "Este link não vale mais. Peça um novo para redefinir a senha.",
+    "wrongPassword": "Senha incorreta"
+  },
+  "person": {
+    "notFound": "Pessoa não encontrada"
+  },
+  "goal": {
+    "notFound": "Meta não encontrada",
+    "leaveChallengeToRemove": "Saia do desafio para remover esta meta",
+    "challengeGoalCannotArchive": "Metas vinculadas a desafios ativos não podem ser arquivadas individualmente",
+    "notActiveOnDate": "Esta meta não está ativa nesta data",
+    "checkInWindow": "O check-in só pode ser registrado para hoje ou ontem",
+    "undoWindow": "Só é possível desfazer check-ins de hoje ou ontem",
+    "endBeforeStart": "A data final não pode ser anterior ao início da meta"
+  },
+  "challenge": {
+    "notFound": "Desafio não encontrado",
+    "goalNotFound": "Meta do desafio não encontrada",
+    "sourceGoalNotFound": "Uma das metas selecionadas para cópia não foi encontrada",
+    "startInPast": "O início não pode estar no passado",
+    "endBeforeStart": "A data final não pode ser anterior à inicial",
+    "finished": "Este desafio já terminou",
+    "ownerOnlyInvite": "Só quem criou o desafio pode convidar",
+    "ownerOnlyDelete": "Só quem criou o desafio pode excluí-lo",
+    "ownerOnlyAddGoals": "Só quem criou o desafio pode adicionar metas válidas",
+    "ownerOnlyRemoveGoals": "Só quem criou o desafio pode remover metas válidas",
+    "keepOneGoal": "O desafio precisa manter pelo menos uma meta válida",
+    "alreadyMember": "Esta pessoa já está no desafio",
+    "ownerCannotLeave": "Quem criou o desafio não pode sair; exclua o desafio",
+    "selfReaction": "Você não pode reagir ao próprio progresso",
+    "joinToReact": "Participe do desafio para enviar reações",
+    "joinToConfigureNotifications": "Participe do desafio para configurar as notificações",
+    "participantNotFound": "Participante não encontrado neste desafio"
+  },
+  "schedule": {
+    "notFound": "Agendamento não encontrado",
+    "ownGoalsOnly": "Escolha apenas metas suas"
+  },
+  "profile": {
+    "cannotFollowSelf": "Você não pode seguir o próprio perfil"
+  },
+  "shield": {
+    "limitReached": "Você já atingiu o limite de {{max}} escudos acumulados",
+    "insufficientPoints": "Pontos insuficientes. Você precisa de {{cost}} pontos disponíveis (saldo atual: {{balance}} pts).",
+    "window": "O escudo só pode ser ativado para hoje ou ontem",
+    "none": "Você não possui escudos disponíveis. Adquira um escudo com seus pontos!",
+    "dateAlreadyProtected": "Esta data já está protegida por um escudo"
+  },
+  "badge": {
+    "unknown": "Badge desconhecida",
+    "locked": "Você ainda não conquistou essa badge"
+  },
+  "server": {
+    "unexpected": "Erro inesperado no servidor."
+  }
+}

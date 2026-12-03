@@ -12,8 +12,8 @@ export default defineConfig({
       name: 'goals',
       filename: 'remoteEntry.js',
       exposes: {
-        './HomePage': './src/pages/home/page.tsx',
-        './GoalsPage': './src/pages/goals/page.tsx',
+        './HomePage': './src/exposes/home-page.tsx',
+        './GoalsPage': './src/exposes/goals-page.tsx',
       },
       shared: shared('remote'),
       shareStrategy,

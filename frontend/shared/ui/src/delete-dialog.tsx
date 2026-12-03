@@ -7,9 +7,9 @@ import {
   DialogDescription,
   DialogTitle,
 } from '@mocha/design-system'
-import { Trash } from 'lucide-react'
+import { Trash2 } from 'lucide-react'
 import { SHEET_HANDLE_CLASS, SHEET_ON_PHONE_CLASS } from './responsive-classes'
-import { common } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/i18n'
 
 interface DeleteDialogProps {
   open: boolean
@@ -35,11 +35,11 @@ export function DeleteDialog({
   description,
   confirmLabel,
   cancelLabel,
-  icon = <Trash className="size-6" aria-hidden />,
+  icon = <Trash2 className="size-6" aria-hidden />,
   loading = false,
   onConfirm,
 }: DeleteDialogProps) {
-  const t = common.useT()
+  const t = useT('components')
   const handleOpenChange = (next: boolean) => {
     if (loading) return
     onOpenChange(next)
@@ -73,7 +73,7 @@ export function DeleteDialog({
             disabled={loading}
             onClick={() => onOpenChange(false)}
           >
-            {cancelLabel ?? t('actions.cancel')}
+            {cancelLabel ?? t('deleteDialog.cancel')}
           </Button>
           <Button
             type="button"

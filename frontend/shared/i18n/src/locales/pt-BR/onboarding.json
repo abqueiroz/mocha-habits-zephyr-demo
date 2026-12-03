@@ -1,0 +1,103 @@
+{
+  "presets": {
+    "reading": {
+      "badge": "Diária · Objetivo 200 pág.",
+      "title": "Ler 10 páginas por dia",
+      "description": "Leitura diária com meta recalibrável de páginas.",
+      "unit": "páginas"
+    },
+    "water": {
+      "badge": "Diária · Check-in simples",
+      "title": "Beber 2 litros de água",
+      "description": "Manter a hidratação ao longo do dia."
+    },
+    "workout": {
+      "badge": "Semanal · 4x por semana",
+      "title": "Treinar ou fazer exercício",
+      "description": "Academia, corrida, caminhada ou esporte."
+    },
+    "focus": {
+      "badge": "Diária · Objetivo 600 min",
+      "title": "Sessão de foco profundo (30 min)",
+      "description": "Estudo ou projeto pessoal sem distrações."
+    }
+  },
+  "steps": {
+    "welcome": {
+      "badge": "1 de 5 · Visão geral",
+      "title": "Seu jardim de consistência diária",
+      "subtitle": "Cada hábito concluído planta uma semente no seu gráfico anual e soma pontos para sua evolução."
+    },
+    "goals": {
+      "badge": "2 de 5 · Metas inteligentes",
+      "title": "Check-ins simples ou objetivos recalibráveis",
+      "subtitle": "Crie hábitos diários, semanais ou mensais, com recalibração automática de ritmo quando você precisar."
+    },
+    "streaks": {
+      "badge": "3 de 5 · Sequências e escudos",
+      "title": "Mantenha o ritmo sem medo de imprevistos",
+      "subtitle": "Acumule dias seguidos e use seus pontos para ativar escudos de sequência."
+    },
+    "social": {
+      "badge": "4 de 5 · Lembretes e comunidade",
+      "title": "Agendamentos, desafios em grupo e perfil",
+      "subtitle": "Receba alertas nos horários certos e dispute desafios com amigos acompanhando o ranking em tempo real."
+    },
+    "start": {
+      "badge": "5 de 5 · Primeiros passos",
+      "title": "Comece escolhendo suas primeiras metas",
+      "subtitle": "Selecione sugestões abaixo para adicioná-las com 1 clique ou crie suas próprias metas quando quiser."
+    }
+  },
+  "hello": "Olá, {{name}}!",
+  "stepsAria": "Etapas da apresentação",
+  "goToStep": "Ir para etapa {{number}}: {{title}}",
+  "welcome": {
+    "pointsTag": "+10 pts / meta",
+    "checkIn": "Check-in diário",
+    "checkInText": "Marque suas metas na página Início com 1 clique ou adicione uma nota rápida.",
+    "bonusTag": "+5 a +80 pts",
+    "bonus": "Combo de bônus",
+    "bonusText": "Cumpra 2, 3, 5 ou 8 metas no mesmo dia para ganhar bônus extras na pontuação.",
+    "weeksTag": "52 semanas",
+    "heatmap": "Mapa de calor",
+    "heatmapText": "Veja seus dias ativos brilharem no gráfico anual na página Desempenho.",
+    "intensity": "Intensidade no gráfico de consistência",
+    "intensityText": "Quanto mais metas você cumpre no dia, mais intenso fica o tom de verde."
+  },
+  "goals": {
+    "simple": "Check-in simples",
+    "simplePeriods": "Diária, semanal ou mensal",
+    "simpleText": "Ideal para hábitos diretos como “Beber água” (todo dia) ou “Academia” (4x por semana).",
+    "objective": "Objetivo numérico recalibrável",
+    "objectiveUnits": "Páginas, km, minutos, aulas...",
+    "objectiveText": "Defina o total (ex.: 200 páginas a 10/dia). Se você ler mais ou menos hoje, o ritmo dos próximos dias é recalibrado automaticamente!",
+    "grace": "Check-in de tolerância (ontem)",
+    "graceText": "Esqueceu de marcar uma meta ontem? Na página Início você pode registrar o check-in de ontem sem perder seu progresso."
+  },
+  "streaks": {
+    "streak": "Sequência de dias",
+    "streakText": "Basta cumprir pelo menos 1 meta no dia para manter sua chama acesa e avançar em direção ao seu recorde pessoal.",
+    "shields": "Escudos de sequência",
+    "shieldsText": "Troque seus pontos acumulados por até 3 escudos. Se um dia passar em branco, o escudo protege sua sequência automaticamente!",
+    "tip": "Dica:",
+    "tipText": "Precisa tirar um dia de folga planejado? Você também pode ativar manualmente um “Dia de descanso” usando um escudo disponível."
+  },
+  "social": {
+    "schedules": "Agendamentos",
+    "schedulesText": "Programe lembretes por horário e dia da semana vinculados às suas metas.",
+    "challenges": "Desafios em grupo",
+    "challengesText": "Crie ou entre em desafios com amigos, acompanhe o placar e envie reações (🔥 👏 🚀 ⚡).",
+    "explore": "Explorar e perfil",
+    "exploreText": "Compartilhe seu ID público ({{id}}) para amigos acompanharem suas metas públicas."
+  },
+  "start": {
+    "hint": "Toque nas sugestões abaixo se quiser adicioná-las agora (opcional):"
+  },
+  "previous": "Anterior",
+  "skip": "Pular apresentação",
+  "next": "Próximo",
+  "createAndStart_one": "Criar {{count}} meta e começar",
+  "createAndStart_other": "Criar {{count}} metas e começar",
+  "start_action": "Começar a usar"
+}

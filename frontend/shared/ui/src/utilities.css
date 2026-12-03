@@ -1,0 +1,57 @@
+/*
+ * Mocha's own utilities (frontend/src/index.css), shared by the shell and the
+ * remotes. `@utility` and `@theme` only register them: each app's Tailwind
+ * emits the ones its files use.
+ */
+
+/* Room for the phone tab bar below the page, plus the home indicator. */
+@utility pb-tabbar {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+/* The tab bar itself sits above the home indicator. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/*
+ * Motion. Short and subtle: content settles into place instead of popping in.
+ * Everything here turns off for people who ask their system for less motion
+ * (in the shell's stylesheet).
+ */
+@theme {
+  --animate-page-enter: page-enter 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Cards in a row arrive one after the other, 40ms apart. */
+@utility stagger-children {
+  & > * {
+    animation: var(--animate-page-enter);
+  }
+  & > *:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  & > *:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  & > *:nth-child(4) {
+    animation-delay: 120ms;
+  }
+}
+
+@utility surface-card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-outline-1);
+  background-color: var(--color-surface-1);
+}

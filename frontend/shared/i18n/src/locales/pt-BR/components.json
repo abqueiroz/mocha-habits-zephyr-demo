@@ -1,0 +1,20 @@
+{
+  "copyId": {
+    "copied": "ID copiado",
+    "failed": "Não foi possível copiar o ID",
+    "label": "Copiar ID {{value}}"
+  },
+  "lockedFeature": {
+    "title": "Em breve"
+  },
+  "pageState": {
+    "retry": "Tentar novamente"
+  },
+  "deleteDialog": {
+    "cancel": "Cancelar"
+  },
+  "periodFields": {
+    "periodicity": "Periodicidade",
+    "timesPer": "Vezes por {{noun}}"
+  }
+}

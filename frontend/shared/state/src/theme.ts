@@ -40,10 +40,11 @@ export const resolvedThemeAtom = atom<ResolvedTheme>((get) => {
 
 /**
  * What the browser paints around the page on phones (status bar, PWA title
- * bar): the page background of each theme (the design system's surface-2 in
- * light, its canvas in dark). Keep in step with @abqueiroz/design-system.
+ * bar): the same color as the top of the shell in each theme. The values are
+ * surface-1 and surface-canvas from the design system, as hex because the
+ * meta tag takes no CSS variables. (Mocha's lib/theme-provider.tsx.)
  */
-const THEME_COLOR: Record<ResolvedTheme, string> = { light: '#f6f3ec', dark: '#0b130d' }
+const THEME_COLOR: Record<ResolvedTheme, string> = { light: '#fefdf9', dark: '#09100a' }
 
 /** Applies the theme to the document. Mount once, in the app that owns <html>. */
 export function useApplyTheme() {

@@ -1,0 +1,20 @@
+{
+  "copyId": {
+    "copied": "ID copied",
+    "failed": "Couldn't copy the ID",
+    "label": "Copy ID {{value}}"
+  },
+  "lockedFeature": {
+    "title": "Coming soon"
+  },
+  "pageState": {
+    "retry": "Try again"
+  },
+  "deleteDialog": {
+    "cancel": "Cancel"
+  },
+  "periodFields": {
+    "periodicity": "Frequency",
+    "timesPer": "Times per {{noun}}"
+  }
+}

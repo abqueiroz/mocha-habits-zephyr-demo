@@ -1,0 +1,96 @@
+{
+  "generic": "Something went wrong. Please try again.",
+  "tooManyRequests": "Too many attempts. Wait a minute.",
+  "offline": "Check your connection and try again.",
+  "validation": {
+    "failed": "Check the highlighted fields",
+    "invalidEmail": "Invalid e-mail",
+    "invalidTimezone": "Invalid time zone",
+    "nameRequired": "Enter your name",
+    "passwordTooShort": "Use at least 8 characters",
+    "invalidCode": "Type the 6 digits of the code",
+    "goalTitleRequired": "Give the goal a name",
+    "paceAboveTotal": "The amount per check-in can't be larger than the total",
+    "amountMin": "Enter an amount of at least 1",
+    "noteTooLong": "Notes can be up to 280 characters",
+    "maxTarget": "At most {{max}} per period",
+    "challengeTitleRequired": "Give the challenge a name",
+    "invalidGoal": "Choose a valid goal",
+    "scheduleNameRequired": "Give the schedule a name",
+    "timeRequired": "Enter a time",
+    "objectiveTotalMin": "The total must be at least 1",
+    "paceMin": "The amount per check-in must be at least 1",
+    "personIdRequired": "Enter the person's ID",
+    "participantIdRequired": "Enter the participant's ID",
+    "alertGoalRequired": "Choose the goal for this alert",
+    "weekdaysRequired": "Choose at least one day",
+    "alertsRequired": "Add at least one alert",
+    "alertGoalDuplicate": "Each goal can have one alert per schedule",
+    "nameTooLong": "Use at most 60 characters",
+    "goalTitleTooLong": "Use at most 80 characters",
+    "descriptionTooLong": "Use at most 500 characters",
+    "targetMin": "At least once",
+    "invalidDate": "Invalid date"
+  },
+  "auth": {
+    "emailTaken": "This e-mail is already registered. Sign in with your password or use “Forgot your password?”.",
+    "invalidCredentials": "Incorrect e-mail or password",
+    "emailNotVerified": "Confirm your e-mail to sign in",
+    "emailSendFailed": "We couldn't send the e-mail. Try again.",
+    "codeRejected": "Incorrect or expired code. Check the digits or ask for a new one.",
+    "resetLinkInvalid": "This link is no longer valid. Ask for a new one to reset your password.",
+    "wrongPassword": "Incorrect password"
+  },
+  "person": {
+    "notFound": "Person not found"
+  },
+  "goal": {
+    "notFound": "Goal not found",
+    "leaveChallengeToRemove": "Leave the challenge to remove this goal",
+    "challengeGoalCannotArchive": "Goals from an active challenge can't be archived on their own",
+    "notActiveOnDate": "This goal isn't active on that date",
+    "checkInWindow": "Check-ins can only be logged for today or yesterday",
+    "undoWindow": "Only today's or yesterday's check-ins can be undone",
+    "endBeforeStart": "The end date can't be before the goal's start"
+  },
+  "challenge": {
+    "notFound": "Challenge not found",
+    "goalNotFound": "Challenge goal not found",
+    "sourceGoalNotFound": "One of the goals selected to copy wasn't found",
+    "startInPast": "The start can't be in the past",
+    "endBeforeStart": "The end date can't be before the start date",
+    "finished": "This challenge has already ended",
+    "ownerOnlyInvite": "Only the challenge creator can invite people",
+    "ownerOnlyDelete": "Only the challenge creator can delete it",
+    "ownerOnlyAddGoals": "Only the challenge creator can add goals",
+    "ownerOnlyRemoveGoals": "Only the challenge creator can remove goals",
+    "keepOneGoal": "A challenge needs at least one goal",
+    "alreadyMember": "This person is already in the challenge",
+    "ownerCannotLeave": "The creator can't leave the challenge; delete it instead",
+    "selfReaction": "You can't react to your own progress",
+    "joinToReact": "Join the challenge to send reactions",
+    "joinToConfigureNotifications": "Join the challenge to set up notifications",
+    "participantNotFound": "Participant not found in this challenge"
+  },
+  "schedule": {
+    "notFound": "Schedule not found",
+    "ownGoalsOnly": "Choose only your own goals"
+  },
+  "profile": {
+    "cannotFollowSelf": "You can't follow your own profile"
+  },
+  "shield": {
+    "limitReached": "You already have the maximum of {{max}} shields",
+    "insufficientPoints": "Not enough points. You need {{cost}} available points (current balance: {{balance}} pts).",
+    "window": "A shield can only be used for today or yesterday",
+    "none": "You don't have any shields. Get one with your points!",
+    "dateAlreadyProtected": "This date is already protected by a shield"
+  },
+  "badge": {
+    "unknown": "Unknown badge",
+    "locked": "You haven't earned this badge yet"
+  },
+  "server": {
+    "unexpected": "Unexpected server error."
+  }
+}

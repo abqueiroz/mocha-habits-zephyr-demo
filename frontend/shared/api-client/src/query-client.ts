@@ -1,0 +1,46 @@
+// From Mocha Habits (frontend/src/lib/query-client.ts).
+import { showSnackbar } from '@mocha/design-system'
+import { errorMessage } from '@mocha-demo/i18n'
+import { MutationCache, QueryClient } from '@tanstack/react-query'
+import { ApiError } from './api'
+
+/** The signed-in person (here, the demo user): `GET /me`. */
+export const SESSION_KEY = ['session']
+
+/**
+ * The one QueryClient of the app. This package is a Module Federation
+ * singleton, so the shell provides it and every remote reads and writes the
+ * same cache, also from code outside React (a check-in that settles after its
+ * page is gone, as in Mocha). A check-in in `goals` refreshes `performance`
+ * by key.
+ */
+export const queryClient = new QueryClient({
+  mutationCache: new MutationCache({
+    onError: (error, _variables, _context, mutation) => {
+      // A form shows its own errors; everything else needs a visible message.
+      if (mutation.options.meta?.inlineErrors) return
+      showSnackbar({ title: errorMessage(error), variant: 'error' })
+    },
+  }),
+  defaultOptions: {
+    queries: {
+      // Data fetched less than 30 s ago is reused when another page mounts
+      // it, instead of being requested again on every tab switch. Mutations
+      // still refresh what they change (invalidation ignores staleTime).
+      staleTime: 30_000,
+      // Leaving a page keeps its data for a while, so going back shows it at
+      // once while it refreshes.
+      gcTime: 30 * 60_000,
+      // Coming back to the app (e.g. the next morning) refreshes whatever is
+      // on screen and older than staleTime.
+      refetchOnWindowFocus: true,
+      retry: (count, error) => count < 2 && !(error instanceof ApiError && error.status < 500),
+    },
+  },
+})
+
+declare module '@tanstack/react-query' {
+  interface Register {
+    mutationMeta: { inlineErrors?: boolean }
+  }
+}

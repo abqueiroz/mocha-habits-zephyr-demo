@@ -1,14 +1,18 @@
 import { Body, Controller, Get, Patch } from '@nestjs/common';
-import { profileInputSchema, type Me, type ProfileInput } from '@mocha-demo/api-types';
+import {
+  accountUpdateSchema,
+  type AccountUpdateInput,
+  type SessionUser,
+} from '@mocha-demo/api-types';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
-import { dateIn } from '../domain/dates.js';
-import type { User } from '../database/schema.js';
-import { UsersService } from '../users/users.service.js';
+import { UsersService, type CurrentUser } from '../users/users.service.js';
 
-const present = (user: User): Me => ({
-  name: user.name,
-  timezone: user.timezone,
-  today: dateIn(user.timezone),
+/** Mocha's `GET /me` and `PATCH /me` (auth.controller.ts), for the demo user. */
+const present = ({ publicId, name, email, timezone }: CurrentUser): SessionUser => ({
+  publicId,
+  name,
+  email,
+  timezone,
 });
 
 @Controller('me')
@@ -16,13 +20,15 @@ export class MeController {
   constructor(private readonly users: UsersService) {}
 
   @Get()
-  async get(): Promise<Me> {
+  async get(): Promise<SessionUser> {
     return present(await this.users.current());
   }
 
+  /** The name from the settings form, and the device timezone the app syncs. */
   @Patch()
-  async update(@Body(new ZodValidationPipe(profileInputSchema)) body: ProfileInput): Promise<Me> {
-    const user = await this.users.current();
-    return present(await this.users.update(user.id, body));
+  async update(
+    @Body(new ZodValidationPipe(accountUpdateSchema)) body: AccountUpdateInput,
+  ): Promise<SessionUser> {
+    return present(await this.users.updateAccount(await this.users.current(), body));
   }
 }

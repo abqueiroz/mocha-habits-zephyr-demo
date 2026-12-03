@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react'
 import { Button, State, type StateProps } from '@mocha/design-system'
 import { RotateCcw } from 'lucide-react'
-import { common, translateMessage } from '@mocha-demo/i18n'
+import { useT } from '@mocha-demo/i18n'
 
 interface PageStateProps {
   state: StateProps['state']
@@ -37,12 +37,12 @@ export function ErrorState({
   onRetry: () => unknown
   retrying?: boolean
 }) {
-  const t = common.useT()
+  const t = useT(['components', 'errors'])
   return (
     <PageState
       state="error"
       title={title}
-      description={description ?? translateMessage(undefined)}
+      description={description ?? t('errors:offline')}
       actions={
         <Button
           variant="outlined-secondary"
@@ -50,7 +50,7 @@ export function ErrorState({
           leftIcon={<RotateCcw className="size-4" aria-hidden />}
           onClick={() => onRetry()}
         >
-          {t('actions.retry')}
+          {t('pageState.retry')}
         </Button>
       }
     />

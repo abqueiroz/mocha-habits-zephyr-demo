@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { BadgesModule } from './badges/badges.module.js';
 import { envSchema } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { GoalsModule } from './goals/goals.module.js';
 import { HealthModule } from './health/health.module.js';
 import { MeModule } from './me/me.module.js';
-import { PerformanceModule } from './performance/performance.module.js';
+import { ProfilesModule } from './profiles/profiles.module.js';
 import { UsersModule } from './users/users.module.js';
 
 @Module({
@@ -16,7 +17,8 @@ import { UsersModule } from './users/users.module.js';
     UsersModule,
     MeModule,
     GoalsModule,
-    PerformanceModule,
+    ProfilesModule,
+    BadgesModule,
     HealthModule,
   ],
 })

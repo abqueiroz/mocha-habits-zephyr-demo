@@ -1,0 +1,121 @@
+{
+  "appName": "Habits",
+  "tagline": "Cumpra suas metas, um dia de cada vez.",
+  "nav": {
+    "home": "Início",
+    "performance": "Desempenho",
+    "goals": "Metas",
+    "history": "Histórico",
+    "schedules": "Agendamentos",
+    "schedulesShort": "Agenda",
+    "challenges": "Desafios",
+    "explore": "Explorar",
+    "settings": "Configurações",
+    "profile": "Perfil",
+    "more": "Mais",
+    "main": "Navegação principal",
+    "openMenu": "Abrir menu"
+  },
+  "account": {
+    "howItWorks": "Como funciona",
+    "openTour": "Abrir apresentação das funcionalidades",
+    "lightTheme": "Tema claro",
+    "darkTheme": "Tema escuro",
+    "useLightTheme": "Usar tema claro",
+    "useDarkTheme": "Usar tema escuro",
+    "logout": "Sair"
+  },
+  "language": {
+    "label": "Idioma",
+    "switchTo": "Mudar idioma para {{language}}",
+    "names": {
+      "pt-BR": "Português",
+      "en-US": "English"
+    },
+    "short": {
+      "pt-BR": "PT",
+      "en-US": "EN"
+    }
+  },
+  "actions": {
+    "cancel": "Cancelar",
+    "clearFilters": "Limpar filtros",
+    "close": "Fechar"
+  },
+  "period": {
+    "daily": "Diária",
+    "weekly": "Semanal",
+    "monthly": "Mensal",
+    "dailyPlural": "Diárias",
+    "weeklyPlural": "Semanais",
+    "monthlyPlural": "Mensais",
+    "noun": {
+      "weekly": "semana",
+      "monthly": "mês"
+    },
+    "everyDay": "Todo dia",
+    "timesPer": "{{count}}x por {{noun}}",
+    "periodicity": "Periodicidade"
+  },
+  "weekdays": {
+    "short": [
+      "Dom",
+      "Seg",
+      "Ter",
+      "Qua",
+      "Qui",
+      "Sex",
+      "Sáb"
+    ],
+    "all": "Todos os dias",
+    "workdays": "Seg a sex"
+  },
+  "session": {
+    "connectFailed": "Não foi possível conectar",
+    "serverDown": "O servidor não respondeu. Tente novamente em instantes."
+  },
+  "count": {
+    "points": "{{count}} pts",
+    "goals_one": "{{count}} meta",
+    "goals_other": "{{count}} metas",
+    "checkIns_one": "{{count}} check-in",
+    "checkIns_other": "{{count}} check-ins",
+    "days_one": "{{count}} dia",
+    "days_other": "{{count}} dias",
+    "members_one": "{{count}} participante",
+    "members_other": "{{count}} participantes"
+  },
+  "designSystem": {
+    "close": "Fechar",
+    "goBack": "Voltar",
+    "removeFilter": "Remover filtro",
+    "clearSearch": "Limpar busca",
+    "clearSelection": "Limpar seleção",
+    "clearAll": "Limpar tudo",
+    "select": "Selecione...",
+    "search": "Buscar...",
+    "noOptions": "Nenhuma opção encontrada",
+    "noResults": "Nenhum resultado encontrado",
+    "pickDate": "Escolha uma data",
+    "pickTime": "Escolha um horário",
+    "pickDateTime": "Escolha data e hora",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "previousPage": "Ir para a página anterior",
+    "nextPage": "Ir para a próxima página",
+    "morePages": "Mais páginas",
+    "rowsPerPage": "Linhas por página",
+    "pageRange": "{start}–{end} de {total}",
+    "zeroResults": "0 resultados",
+    "selectAll": "Selecionar todos",
+    "selectRow": "Selecionar linha {number}",
+    "copied": "Copiado",
+    "copyFailed": "Não foi possível copiar",
+    "weekdays": "Dias da semana",
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Próximo mês"
+  },
+  "remote": {
+    "unavailable": "Não foi possível carregar esta parte do app ({{name}})."
+  }
+}

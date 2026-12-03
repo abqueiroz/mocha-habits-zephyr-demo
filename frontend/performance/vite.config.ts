@@ -12,7 +12,7 @@ export default defineConfig({
       name: 'performance',
       filename: 'remoteEntry.js',
       exposes: {
-        './PerformancePage': './src/pages/performance/page.tsx',
+        './PerformancePage': './src/exposes/performance-page.tsx',
       },
       shared: shared('remote'),
       shareStrategy,

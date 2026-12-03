@@ -2,7 +2,7 @@
   "name": "@mocha-demo/state",
   "private": true,
   "version": "0.1.0",
-  "description": "Client state shared across the micro-frontends: Jotai atoms for theme, language and toasts.",
+  "description": "Client state shared across the micro-frontends: Jotai atoms for theme and language, and the onboarding tour state.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"

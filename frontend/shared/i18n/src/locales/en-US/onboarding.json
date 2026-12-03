@@ -1,0 +1,103 @@
+{
+  "presets": {
+    "reading": {
+      "badge": "Daily · 200-page target",
+      "title": "Read 10 pages a day",
+      "description": "Daily reading with a page target that recalibrates.",
+      "unit": "pages"
+    },
+    "water": {
+      "badge": "Daily · Simple check-in",
+      "title": "Drink 2 liters of water",
+      "description": "Stay hydrated through the day."
+    },
+    "workout": {
+      "badge": "Weekly · 4x a week",
+      "title": "Work out or exercise",
+      "description": "Gym, running, walking or sports."
+    },
+    "focus": {
+      "badge": "Daily · 600-min target",
+      "title": "Deep focus session (30 min)",
+      "description": "Study or a personal project, no distractions."
+    }
+  },
+  "steps": {
+    "welcome": {
+      "badge": "1 of 5 · Overview",
+      "title": "Your garden of daily consistency",
+      "subtitle": "Every habit you complete plants a seed on your yearly graph and earns points as you grow."
+    },
+    "goals": {
+      "badge": "2 of 5 · Smart goals",
+      "title": "Simple check-ins or targets that recalibrate",
+      "subtitle": "Create daily, weekly or monthly habits, with the pace recalibrating on its own when you need it."
+    },
+    "streaks": {
+      "badge": "3 of 5 · Streaks and shields",
+      "title": "Keep your rhythm without fearing the unexpected",
+      "subtitle": "Build days in a row and use your points to get streak shields."
+    },
+    "social": {
+      "badge": "4 of 5 · Reminders and community",
+      "title": "Schedules, group challenges and profile",
+      "subtitle": "Get alerts at the right times and compete with friends while following the ranking live."
+    },
+    "start": {
+      "badge": "5 of 5 · First steps",
+      "title": "Start by picking your first goals",
+      "subtitle": "Select suggestions below to add them in 1 click, or create your own goals whenever you like."
+    }
+  },
+  "hello": "Hi, {{name}}!",
+  "stepsAria": "Tour steps",
+  "goToStep": "Go to step {{number}}: {{title}}",
+  "welcome": {
+    "pointsTag": "+10 pts / goal",
+    "checkIn": "Daily check-in",
+    "checkInText": "Check off your goals on the Home page in 1 click, or add a quick note.",
+    "bonusTag": "+5 to +80 pts",
+    "bonus": "Bonus combo",
+    "bonusText": "Complete 2, 3, 5 or 8 goals on the same day to earn extra bonus points.",
+    "weeksTag": "52 weeks",
+    "heatmap": "Heatmap",
+    "heatmapText": "Watch your active days light up on the yearly graph on the Performance page.",
+    "intensity": "Intensity on the consistency graph",
+    "intensityText": "The more goals you complete in a day, the deeper the green."
+  },
+  "goals": {
+    "simple": "Simple check-in",
+    "simplePeriods": "Daily, weekly or monthly",
+    "simpleText": "Great for straightforward habits like “Drink water” (every day) or “Gym” (4x a week).",
+    "objective": "Numeric target that recalibrates",
+    "objectiveUnits": "Pages, km, minutes, classes...",
+    "objectiveText": "Set the total (e.g. 200 pages at 10/day). If you read more or less today, the pace for the coming days recalibrates on its own!",
+    "grace": "Grace check-in (yesterday)",
+    "graceText": "Forgot to check off a goal yesterday? On the Home page you can log yesterday's check-in without losing progress."
+  },
+  "streaks": {
+    "streak": "Day streak",
+    "streakText": "Complete at least 1 goal a day to keep your flame alive and move toward your personal best.",
+    "shields": "Streak shields",
+    "shieldsText": "Trade your points for up to 3 shields. If a day goes by without a check-in, a shield protects your streak automatically!",
+    "tip": "Tip:",
+    "tipText": "Need a planned day off? You can also turn on a “Rest day” by hand with an available shield."
+  },
+  "social": {
+    "schedules": "Schedules",
+    "schedulesText": "Set reminders by time and weekday, linked to your goals.",
+    "challenges": "Group challenges",
+    "challengesText": "Create or join challenges with friends, follow the scoreboard and send reactions (🔥 👏 🚀 ⚡).",
+    "explore": "Explore and profile",
+    "exploreText": "Share your public ID ({{id}}) so friends can follow your public goals."
+  },
+  "start": {
+    "hint": "Tap the suggestions below if you'd like to add them now (optional):"
+  },
+  "previous": "Back",
+  "skip": "Skip tour",
+  "next": "Next",
+  "createAndStart_one": "Create {{count}} goal and start",
+  "createAndStart_other": "Create {{count}} goals and start",
+  "start_action": "Get started"
+}

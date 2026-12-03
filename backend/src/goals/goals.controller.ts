@@ -1,3 +1,5 @@
+// From Mocha Habits (backend/src/goals/goals.controller.ts), without the
+// History endpoint. No sign-in: every request is the demo user.
 import {
   Body,
   Controller,
@@ -14,14 +16,13 @@ import {
 import {
   checkInInputSchema,
   goalInputSchema,
-  goalsQuerySchema,
+  goalsListQuerySchema,
   msg,
+  undoCheckInQuerySchema,
   type CheckInInput,
-  type CheckInResult,
   type GoalInput,
-  type GoalView,
-  type GoalsQuery,
-  type HomeView,
+  type GoalsListQuery,
+  type UndoCheckInQuery,
 } from '@mocha-demo/api-types';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
 import { UsersService } from '../users/users.service.js';
@@ -39,12 +40,14 @@ export class GoalsController {
   ) {}
 
   @Get()
-  async list(@Query(new ZodValidationPipe(goalsQuerySchema)) query: GoalsQuery): Promise<GoalView[]> {
-    return this.goals.list(await this.users.current(), query);
+  async list(@Query(new ZodValidationPipe(goalsListQuerySchema)) query: GoalsListQuery) {
+    return this.goals.list(await this.users.current(), {
+      includeArchived: query.includeArchived === 'true',
+    });
   }
 
   @Post()
-  async create(@Body(new ZodValidationPipe(goalInputSchema)) body: GoalInput): Promise<GoalView> {
+  async create(@Body(new ZodValidationPipe(goalInputSchema)) body: GoalInput) {
     return this.goals.create(await this.users.current(), body);
   }
 
@@ -52,53 +55,42 @@ export class GoalsController {
   async update(
     @Param('id', goalId()) id: string,
     @Body(new ZodValidationPipe(goalInputSchema)) body: GoalInput,
-  ): Promise<GoalView> {
+  ) {
     return this.goals.update(await this.users.current(), id, body);
   }
 
-  @Post(':id/archive')
   @HttpCode(200)
-  async archive(@Param('id', goalId()) id: string): Promise<GoalView> {
+  @Post(':id/archive')
+  async archive(@Param('id', goalId()) id: string) {
     return this.goals.archive(await this.users.current(), id);
   }
 
-  @Post(':id/unarchive')
   @HttpCode(200)
-  async unarchive(@Param('id', goalId()) id: string): Promise<GoalView> {
+  @Post(':id/unarchive')
+  async unarchive(@Param('id', goalId()) id: string) {
     return this.goals.unarchive(await this.users.current(), id);
   }
 
-  @Delete(':id')
   @HttpCode(204)
-  async remove(@Param('id', goalId()) id: string): Promise<void> {
+  @Delete(':id')
+  async remove(@Param('id', goalId()) id: string) {
     await this.goals.remove(await this.users.current(), id);
   }
 
-  @Post(':id/check-in')
   @HttpCode(200)
+  @Post(':id/check-in')
   async checkIn(
     @Param('id', goalId()) id: string,
     @Body(new ZodValidationPipe(checkInInputSchema)) body: CheckInInput,
-  ): Promise<CheckInResult> {
+  ) {
     return this.goals.checkIn(await this.users.current(), id, body);
   }
 
   @Delete(':id/check-in')
-  async undoCheckIn(@Param('id', goalId()) id: string): Promise<CheckInResult> {
-    return this.goals.undoCheckIn(await this.users.current(), id);
-  }
-}
-
-@Controller('home')
-export class HomeController {
-  constructor(
-    private readonly goals: GoalsService,
-    private readonly users: UsersService,
-  ) {}
-
-  /** Everything the Home page reads, in one request. */
-  @Get()
-  async get(): Promise<HomeView> {
-    return this.goals.home(await this.users.current());
+  async undoCheckIn(
+    @Param('id', goalId()) id: string,
+    @Query(new ZodValidationPipe(undoCheckInQuerySchema)) query: UndoCheckInQuery,
+  ) {
+    return this.goals.undoCheckIn(await this.users.current(), id, query.date);
   }
 }

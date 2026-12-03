@@ -1,0 +1,309 @@
+{
+  "toast": {
+    "followed": "Added to your favorites!",
+    "followedDesc": "You can now follow their progress in Explore.",
+    "unfollowed": "Removed from your list",
+    "shieldBought": "Streak shield acquired!",
+    "shieldBoughtDesc": "It protects your streak if a day goes by without a check-in.",
+    "shieldUsed": "Shield activated!",
+    "dailyLogin": "+{{count}} points for your first visit today!",
+    "dailyLoginDesc": "Come back tomorrow to earn them again.",
+    "shieldUsedDesc": "Your streak is protected on this date."
+  },
+  "summary": {
+    "totalPointsTitle": "{{count, number}} total points",
+    "since": "Since {{date}}",
+    "following": "Following",
+    "follow": "Follow profile",
+    "shareId": "Share this ID to show your public goals.",
+    "totalPoints": "Total points",
+    "availablePoints": "Available points",
+    "bonusPoints": "Bonus points",
+    "currentStreak": "Current streak",
+    "longestStreak": "Longest streak",
+    "checkIns": "Check-ins",
+    "followers": "Followers",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "shields": "Streak shields",
+    "shieldsAria": "{{available}} of {{max}} shields available",
+    "shieldsHint": "Automatically protects your streak if a day goes by without a check-in. Available balance:",
+    "points": "{{count, number}} pts",
+    "buyShield": "Buy a shield ({{cost}} pts)",
+    "restToday": "Take a rest day today",
+    "protectedToday": "Streak protected today",
+    "logoutAll": "Sign out of all devices",
+    "logoutAllTitle": "Sign out of all devices?",
+    "logoutAllDescription": "Every open session, this one included, will end. Use it if you lost a device or signed in on a shared computer.",
+    "logoutAllConfirm": "Sign out everywhere"
+  },
+  "timeline": {
+    "privateGoal": "Private",
+    "completed": "Completed {{checkIns}} across {{goals}}",
+    "checkIns_one": "{{count}} check-in",
+    "checkIns_other": "{{count}} check-ins",
+    "goals_one": "{{count}} goal",
+    "goals_other": "{{count}} goals",
+    "created": "Created {{goals}}",
+    "empty": "No activity in this period.",
+    "showMore": "Show more activity"
+  },
+  "publicPage": {
+    "publicGoals": "Public goals",
+    "noPublicGoals": "This person has no public goals."
+  },
+  "view": {
+    "tooltip": "{{amount}} on {{date}}{{bonus}}",
+    "tooltipGoals_one": "{{count}} goal",
+    "tooltipGoals_other": "{{count}} goals",
+    "tooltipNone": "No goals",
+    "tooltipBonus": " · +{{count}} bonus",
+    "doneGoals_one": "{{count}} goal done",
+    "doneGoals_other": "{{count}} goals done",
+    "noneDone": "No goals done on this day",
+    "points": "+{{count, number}} pts",
+    "doneGoalsList": "Goals done that day",
+    "public": "Public",
+    "private": "Private",
+    "advance": "Progress: +{{amount}}",
+    "checkIns": "Check-ins ({{count}}x)",
+    "dayBonus": "Daily bonus",
+    "dayTotal": "Day total",
+    "graphPeriod": "Graph period",
+    "last12Months": "12 months",
+    "graphTitle12_one": "{{count, number}} check-in in the last 12 months",
+    "graphTitle12_other": "{{count, number}} check-ins in the last 12 months",
+    "graphTitleYear_one": "{{count, number}} check-in in {{year}}",
+    "graphTitleYear_other": "{{count, number}} check-ins in {{year}}",
+    "notFound": {
+      "title": "No one has this ID",
+      "description": "Check that the ID was typed correctly.",
+      "action": "Look up another ID"
+    },
+    "loadError": "Couldn't load the profile",
+    "clickDay": "Click a day to see its details",
+    "graphWeekdays": [
+      "",
+      "Mon",
+      "",
+      "Wed",
+      "",
+      "Fri",
+      ""
+    ],
+    "less": "Less",
+    "more": "More",
+    "graphAria": "Graph of goals done from {{from}} to {{to}}",
+    "recentActivity": "Recent activity"
+  },
+  "explore": {
+    "title": "Explore and friends",
+    "description": "Look up profiles by ID and keep up with the streaks and points of the people you follow.",
+    "searchLabel": "Find a person by ID",
+    "searchPlaceholder": "E.g. 7K2F9QXAMW",
+    "search": "Search",
+    "following": "People you follow ({{count}})",
+    "publicGoals": "Public goals",
+    "empty": "You don't follow anyone yet. Look up a profile by ID above and click \"Follow profile\" to save it here.",
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "points": "{{count, number}} pts",
+    "goalsToday_one": "{{count}} goal today",
+    "goalsToday_other": "{{count}} goals today",
+    "noCheckIn": "No check-in today",
+    "unfollow": "Unfollow",
+    "unfollowName": "Unfollow {{name}}",
+    "yourId": "Your public ID",
+    "yourIdHint": "Anyone with this ID can see your public goals and follow your streak. Private goals stay with you."
+  },
+  "performance": {
+    "title": "Performance",
+    "description": "Follow your progress, streaks and consistency over time.",
+    "kpis": "Key performance indicators",
+    "totalScore": "Total score",
+    "bonus": "+{{count, number}} bonus",
+    "activeDays": "Active days in the period",
+    "checkIns_one": "{{count, number}} check-in",
+    "checkIns_other": "{{count, number}} check-ins",
+    "bestDay": "Best single day",
+    "points": "+{{count, number}} pts",
+    "zeroPoints": "0 pts",
+    "bestDayDetail_one": "{{count}} goal · {{date}}",
+    "bestDayDetail_other": "{{count}} goals · {{date}}",
+    "noRecords": "No records",
+    "timeline": "Progress over time",
+    "timelineSummary": "{{checkIns}} · +{{points, number}} pts in the selected period ({{bonus}})",
+    "includingBonus": "including +{{count, number}} bonus pts",
+    "noBonus": "no bonus in the period",
+    "days14": "14 days",
+    "days30": "30 days",
+    "byMonth": "By month",
+    "barTitle": "{{label}}: {{checkIns}} (+{{points}} pts)",
+    "legendCheckIns": "Check-in points (+10 pts/goal)",
+    "legendBonus": "Daily combo bonus",
+    "streaks": "Streak records",
+    "streaksHint": "See your current streak next to your all-time best.",
+    "atRecord": "Personal record in progress!",
+    "currentStreak_one": "Current streak: {{count}} day in a row",
+    "currentStreak_other": "Current streak: {{count}} days in a row",
+    "record_one": "Best: {{count}} day ({{pct}}%)",
+    "record_other": "Best: {{count}} days ({{pct}}%)",
+    "recordProgress": "Progress toward your longest streak",
+    "topStreaks": "Longest streaks in the period",
+    "streakDays_one": "{{count}} day in a row",
+    "streakDays_other": "{{count}} days in a row",
+    "inProgress": "In progress",
+    "dateRange": "{{from}} to {{to}}",
+    "noStreaks": "Complete your first goal to start a streak record!",
+    "weekdays": "Performance by weekday",
+    "weekdaysHint": "Find out which days of the week you keep the strongest pace.",
+    "bestWeekday": "Best day: {{day}}",
+    "weekdayCheckIns": "{{count, number}} check-ins",
+    "objectives": "Target progress and recalibration",
+    "objectivesHint": "Follow the running total, starting pace and recalibrated pace of each goal with a numeric target.",
+    "objectiveDone": "Target reached",
+    "recalibrated": "Recalibrated: {{amount}}/check-in",
+    "pace": "Pace: {{amount}}/check-in",
+    "pctDone": "{{pct}}% done",
+    "progressOf": "{{title}} progress",
+    "initialPace": "Starting pace",
+    "currentPace": "Current pace",
+    "sessionsLeft": "Sessions left"
+  },
+  "badges": {
+    "medalAria": "Featured badge: {{title}}",
+    "choose": "Choose a badge",
+    "chooseHint": "Choose a badge to show next to your photo",
+    "change": "Click to change",
+    "categories": {
+      "streak": "Consistency",
+      "checkins": "Check-ins",
+      "goals": "Goals",
+      "challenges": "Challenges"
+    },
+    "tiers": {
+      "1": "Bronze",
+      "2": "Silver",
+      "3": "Gold",
+      "4": "Diamond"
+    },
+    "howTo": {
+      "streak_one": "Keep a {{count, number}}-day streak",
+      "streak_other": "Keep a {{count, number}}-day streak",
+      "checkins_one": "Make {{count, number}} check-in in total",
+      "checkins_other": "Make {{count, number}} check-ins in total",
+      "goals_one": "Create {{count, number}} goal of your own (challenge goals do not count)",
+      "goals_other": "Create {{count, number}} goals of your own (challenge goals do not count)",
+      "challenges_one": "Finish {{count, number}} challenge in 1st place on the leaderboard",
+      "challenges_other": "Finish {{count, number}} challenges in 1st place on the leaderboard"
+    },
+    "items": {
+      "streak-7": {
+        "title": "Steady",
+        "description": "A whole week without breaking the chain."
+      },
+      "streak-30": {
+        "title": "Devoted",
+        "description": "A month of showing up every day."
+      },
+      "streak-100": {
+        "title": "Unshakable",
+        "description": "A hundred days of discipline, no misses."
+      },
+      "streak-365": {
+        "title": "Consistency Legend",
+        "description": "A whole year, every single day."
+      },
+      "checkins-50": {
+        "title": "Hands-On",
+        "description": "The first 50 steps are behind you."
+      },
+      "checkins-250": {
+        "title": "Tireless",
+        "description": "Check-in after check-in."
+      },
+      "checkins-1000": {
+        "title": "Check-in Machine",
+        "description": "A thousand records of progress."
+      },
+      "goals-5": {
+        "title": "Planner",
+        "description": "Started mapping out their goals."
+      },
+      "goals-15": {
+        "title": "Strategist",
+        "description": "Many fronts, one plan."
+      },
+      "goals-40": {
+        "title": "Goal Architect",
+        "description": "Builds goals the way others build cities."
+      },
+      "challenge-win-1": {
+        "title": "First Victory",
+        "description": "Won their first challenge."
+      },
+      "challenge-win-3": {
+        "title": "Contender",
+        "description": "Already knows the way to the podium."
+      },
+      "challenge-win-10": {
+        "title": "Champion",
+        "description": "Ten challenges at the top of the leaderboard."
+      }
+    },
+    "picker": {
+      "title": "Your badges",
+      "description": "Choose a badge to show next to your photo. Locked ones show how to earn them.",
+      "count": "{{unlocked}}/{{total}} earned",
+      "categoryCount": "{{unlocked}} of {{total}}",
+      "none": "None",
+      "noneHint": "Do not show a badge on the profile",
+      "selected": "Featured",
+      "unlocked": "Earned",
+      "locked": "Locked",
+      "progress": "{{progress, number}}/{{threshold, number}}",
+      "progressAria": "Progress toward the {{title}} badge",
+      "selectAria": "Show the {{title}} badge on the profile",
+      "lockedAria": "{{title}} badge locked. {{howTo}}. Progress: {{progress, number}} of {{threshold, number}}.",
+      "loadError": "Could not load the badges",
+      "close": "Close"
+    },
+    "toast": {
+      "selected": "Featured badge updated!",
+      "selectedDesc": "It shows next to your photo on the profile.",
+      "cleared": "Badge removed from the profile"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your account.",
+    "profile": {
+      "title": "Profile",
+      "name": "Name",
+      "email": "E-mail",
+      "emailLocked": "The e-mail can't be changed.",
+      "save": "Save",
+      "saved": "Name updated"
+    },
+    "password": {
+      "title": "Password",
+      "description": "Saving signs out your other devices.",
+      "current": "Current password",
+      "new": "New password",
+      "hint": "At least 8 characters",
+      "repeat": "Repeat the new password",
+      "mismatch": "The passwords don't match",
+      "submit": "Change password",
+      "changed": "Password changed"
+    },
+    "danger": {
+      "title": "Delete account",
+      "description": "Erases your account and everything in it. This can't be undone.",
+      "delete": "Delete my account",
+      "dialogTitle": "Delete account",
+      "dialogDescription": "Confirm your password to erase the account and all your data for good.",
+      "passwordLabel": "Your password",
+      "confirm": "Delete forever"
+    }
+  }
+}

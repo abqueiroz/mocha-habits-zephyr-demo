@@ -431,6 +431,12 @@ importers:
       '@mocha-demo/api-types':
         specifier: workspace:*
         version: link:../api-types
+      '@mocha-demo/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@mocha/design-system':
+        specifier: npm:@abqueiroz/design-system@^0.1.4
+        version: '@abqueiroz/design-system@0.1.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)'
       '@tanstack/react-query':
         specifier: ^5.100.0
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
@@ -518,6 +524,12 @@ importers:
 
   frontend/shared/ui:
     dependencies:
+      '@mocha-demo/api-client':
+        specifier: workspace:*
+        version: link:../api-client
+      '@mocha-demo/api-types':
+        specifier: workspace:*
+        version: link:../api-types
       '@mocha-demo/i18n':
         specifier: workspace:*
         version: link:../i18n

@@ -1,20 +1,24 @@
 /**
- * Sample data for the demo user: goals and about 14 months of check-ins, so
- * the graph, streaks and the year switch have something to show.
+ * Sample data for the demo user: goals (two with an objective) and about 14
+ * months of check-ins, so the graph, streaks, objectives and the year switch
+ * have something to show.
  *
  * Idempotent: it does nothing when the user already has goals. `--reset`
- * deletes the user's goals (and by cascade their check-ins) first.
+ * deletes the user's goals (and by cascade their check-ins and progress),
+ * and resets their streak shields, points spent and chosen badge, first.
  * Deterministic: the same seed draws the same days, run after run, except
  * that the dates follow today.
  */
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import { DEFAULT_DEMO_USER_ID, envSchema } from '../config/env.js';
-import { addDays, dateIn, dayOfWeek } from '../domain/dates.js';
+import { DEFAULT_DEMO_USER_ID, DEMO_USER_EMAIL, envSchema } from '../config/env.js';
+import { addDays, dateIn, dayOfWeek } from '../common/dates.js';
+import { generatePublicId } from '../common/public-id.js';
+import { computeObjective } from '../goals/objective.js';
 import * as schema from './schema.js';
 
-const { checkIns, goals, users } = schema;
+const { checkIns, goalProgress, goals, streakFreezes, users } = schema;
 
 const HISTORY_DAYS = 420;
 const TIMEZONE = 'America/Sao_Paulo';
@@ -30,6 +34,8 @@ type SampleGoal = {
   startedDaysAgo: number;
   archived?: boolean;
   notes?: string[];
+  /** Mocha's objective: a total, the planned amount per check-in, a unit. */
+  objective?: { total: number; pace: number; unit: string };
 };
 
 const SAMPLE_GOALS: SampleGoal[] = [
@@ -41,6 +47,8 @@ const SAMPLE_GOALS: SampleGoal[] = [
   { title: 'Ligar para a família', period: 'weekly', target: 1, chance: 0.18, startedDaysAgo: 420 },
   { title: 'Organizar as finanças', period: 'monthly', target: 2, chance: 0.08, startedDaysAgo: 200 },
   { title: 'Aprender violão', period: 'weekly', target: 2, chance: 0.3, startedDaysAgo: 360, archived: true },
+  { title: 'Ler "Dom Casmurro"', description: 'Um livro inteiro, aos poucos', period: 'daily', target: 1, chance: 0.75, startedDaysAgo: 18, objective: { total: 256, pace: 12, unit: 'páginas' }, notes: ['Capítulo do ciúme'] },
+  { title: 'Pedalar 300 km', period: 'weekly', target: 3, chance: 0.4, startedDaysAgo: 45, objective: { total: 300, pace: 15, unit: 'km' } },
 ];
 
 /** mulberry32: a tiny seeded PRNG, so the sample is the same on every run. */
@@ -68,12 +76,24 @@ async function seed() {
 
     await db
       .insert(users)
-      .values({ id: userId, name: 'Visitante', timezone: TIMEZONE, createdAt })
+      .values({
+        id: userId,
+        publicId: generatePublicId(),
+        name: 'Visitante',
+        email: DEMO_USER_EMAIL,
+        timezone: TIMEZONE,
+        createdAt,
+      })
       .onConflictDoUpdate({ target: users.id, set: { createdAt } });
 
     if (reset) {
       await db.delete(goals).where(eq(goals.userId, userId));
-      console.log('[seed] Removed existing goals');
+      await db.delete(streakFreezes).where(eq(streakFreezes.userId, userId));
+      await db
+        .update(users)
+        .set({ streakShields: 1, spentPoints: 0, loginPoints: 0, lastLoginBonusDate: null, selectedBadgeId: null })
+        .where(eq(users.id, userId));
+      console.log('[seed] Removed existing goals, used shields, points spent and the chosen badge');
     } else if ((await db.select({ id: goals.id }).from(goals).where(eq(goals.userId, userId)).limit(1)).length) {
       console.log('[seed] The demo user already has goals; nothing to do (use --reset to start over)');
       return;
@@ -81,6 +101,7 @@ async function seed() {
 
     const next = random(20261202);
     const rows: Array<typeof checkIns.$inferInsert> = [];
+    const progressRows: Array<typeof goalProgress.$inferInsert> = [];
 
     // Days with nothing done at all: a few scattered ones, a week of holiday,
     // and one 26 days ago, so the current streak reads like a real person's.
@@ -100,6 +121,9 @@ async function seed() {
           description: sample.description ?? '',
           period: sample.period,
           target: sample.target,
+          objectiveTotal: sample.objective?.total ?? null,
+          objectivePace: sample.objective?.pace ?? null,
+          objectiveUnit: sample.objective?.unit ?? '',
           visibility: index % 3 === 0 ? 'public' : 'private',
           startDate,
           archivedAt: sample.archived ? new Date(Date.parse(`${addDays(today, -40)}T12:00:00Z`)) : null,
@@ -117,14 +141,33 @@ async function seed() {
         const weekend = [0, 6].includes(dayOfWeek(date)) ? 0.75 : 1;
         if (next() >= sample.chance * weekend) continue;
         const note = sample.notes && next() < 0.08 ? sample.notes[Math.floor(next() * sample.notes.length)]! : '';
-        rows.push({ goalId: goal!.id, userId, date, note });
+
+        if (!sample.objective) {
+          rows.push({ goalId: goal!.id, userId, date, note });
+          continue;
+        }
+        // As the API records it: the day's amount, and a check-in once it
+        // meets the day's (recalibrated) target. Some days fall short.
+        const entries = progressRows
+          .filter((row) => row.goalId === goal!.id)
+          .map((row) => ({ date: row.date, amount: row.amount }));
+        const { todayTarget, remaining } = computeObjective(sample.objective, entries, date);
+        if (remaining === 0) break;
+        const amount = next() < 0.15 ? Math.max(1, Math.floor(todayTarget / 2)) : todayTarget;
+        progressRows.push({ goalId: goal!.id, userId, date, amount, note });
+        if (computeObjective(sample.objective, [...entries, { date, amount }], date).doneToday) {
+          rows.push({ goalId: goal!.id, userId, date, note });
+        }
       }
     }
 
     for (let start = 0; start < rows.length; start += 500) {
       await db.insert(checkIns).values(rows.slice(start, start + 500));
     }
-    console.log(`[seed] Created ${SAMPLE_GOALS.length} goals and ${rows.length} check-ins`);
+    if (progressRows.length) await db.insert(goalProgress).values(progressRows);
+    console.log(
+      `[seed] Created ${SAMPLE_GOALS.length} goals, ${rows.length} check-ins and ${progressRows.length} days of objective progress`,
+    );
   } finally {
     await pool.end();
   }

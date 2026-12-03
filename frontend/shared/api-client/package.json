@@ -2,7 +2,7 @@
   "name": "@mocha-demo/api-client",
   "private": true,
   "version": "0.1.0",
-  "description": "Fetch wrapper, query keys and shared queries for the BFF.",
+  "description": "Fetch wrapper, the shared QueryClient, the session and the queries more than one app reads (Mocha’s lib/api.ts, lib/query-client.ts and profile-api.ts).",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@mocha-demo/api-types": "workspace:*",
+    "@mocha-demo/i18n": "workspace:*",
+    "@mocha/design-system": "npm:@abqueiroz/design-system@^0.1.4",
     "@tanstack/react-query": "^5.100.0"
   },
   "peerDependencies": {

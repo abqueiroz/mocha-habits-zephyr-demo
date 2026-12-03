@@ -1,4 +1,6 @@
+// From Mocha Habits (frontend/src/lib/api.ts), with the API's address configurable.
 import type { ApiErrorBody } from '@mocha-demo/api-types'
+import { i18n, translateApiMessage } from '@mocha-demo/i18n'
 
 /**
  * Where the BFF is. Relative `/api` by default: each app's Vite dev server
@@ -7,39 +9,61 @@ import type { ApiErrorBody } from '@mocha-demo/api-types'
  */
 export const API_URL: string = import.meta.env.VITE_API_URL ?? '/api'
 
-/** An HTTP error from the API. `message` is a message key, never a sentence. */
 export class ApiError extends Error {
   readonly status: number
-  /** Field errors from validation, each one a message key. */
-  readonly fieldErrors: Record<string, string[] | undefined>
+  readonly fieldErrors: Record<string, string[]>
+  /** The API's message key, for code that reacts to a specific error. */
+  readonly key?: string
 
-  constructor(status: number, body: Partial<ApiErrorBody>) {
-    super(typeof body.message === 'string' ? body.message : 'generic')
-    this.name = 'ApiError'
+  constructor(message: string, status: number, fieldErrors: Record<string, string[]> = {}, key?: string) {
+    super(message)
     this.status = status
-    this.fieldErrors = body.errors?.fieldErrors ?? {}
+    this.fieldErrors = fieldErrors
+    this.key = key
   }
 }
 
-export async function api<T>(
+export async function api<T = void>(
   path: string,
-  { method = 'GET', body, signal }: { method?: string; body?: unknown; signal?: AbortSignal } = {},
+  {
+    method = 'GET',
+    body,
+    signal,
+  }: {
+    method?: string
+    body?: unknown
+    /** From TanStack Query's queryFn: aborts a request nobody waits for anymore. */
+    signal?: AbortSignal
+  } = {},
 ): Promise<T> {
   let response: Response
   try {
     response = await fetch(`${API_URL}${path}`, {
       method,
       signal,
-      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch (error) {
     if (signal?.aborted) throw error
-    throw new ApiError(0, { message: 'network.unreachable' })
+    // The API is down or unreachable: Mocha's "check your connection".
+    throw new ApiError(i18n.t('errors:offline'), 0)
   }
 
-  if (response.status === 204) return undefined as T
-  const payload: unknown = await response.json().catch(() => ({}))
-  if (!response.ok) throw new ApiError(response.status, payload as Partial<ApiErrorBody>)
-  return payload as T
+  if (response.ok) {
+    return (response.status === 204 ? undefined : await response.json()) as T
+  }
+
+  const data = (await response.json().catch(() => ({}))) as Partial<ApiErrorBody>
+  const message =
+    response.status === 429 ? i18n.t('errors:tooManyRequests') : translateApiMessage(data.message)
+  const fieldErrors = Object.fromEntries(
+    Object.entries(data.errors?.fieldErrors ?? {}).map(([field, messages]) => [
+      field,
+      (messages ?? []).map(translateApiMessage),
+    ]),
+  )
+
+  const key = typeof data.message === 'string' ? data.message.split('?', 1)[0] : undefined
+  throw new ApiError(message, response.status, fieldErrors, key)
 }

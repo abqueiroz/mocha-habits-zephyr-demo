@@ -3,6 +3,9 @@ import { z } from 'zod';
 /** The demo has no sign-in: every request acts as this user (see UsersService). */
 export const DEFAULT_DEMO_USER_ID = '00000000-0000-4000-8000-000000000001';
 
+/** The demo user's fixed placeholder address, shown (disabled) in Settings. */
+export const DEMO_USER_EMAIL = 'visitante@mocha.demo';
+
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3333),

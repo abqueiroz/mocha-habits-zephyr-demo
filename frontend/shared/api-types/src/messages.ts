@@ -2,26 +2,41 @@
  * The API writes no sentences: the UI owns every word, in every language.
  *
  * Errors carry a key from this list as their message (Zod field errors too),
- * built with `msg()`. Each frontend translates it from its `errors` namespace
- * and falls back to a generic message for anything it doesn't know. Add a key
- * here and to both languages of the `errors` translations together.
+ * built with `msg()`. The frontend translates it from the `errors` locale
+ * files (@mocha-demo/i18n) and falls back to a generic message for anything
+ * it doesn't know. Add a key here and to both `errors.json` files together.
+ * Same keys as Mocha Habits (backend/src/common/i18n/messages.ts), for the
+ * routes this demo has, plus a few validation messages of its own.
  */
 export const MESSAGE_KEYS = [
   'validation.failed',
+  'validation.invalidTimezone',
   'validation.nameRequired',
   'validation.nameTooLong',
-  'validation.invalidTimezone',
   'validation.goalTitleRequired',
   'validation.goalTitleTooLong',
   'validation.descriptionTooLong',
-  'validation.targetMin',
-  'validation.maxTarget',
-  'validation.invalidDate',
-  'validation.endBeforeStart',
+  'validation.paceAboveTotal',
+  'validation.amountMin',
   'validation.noteTooLong',
+  'validation.maxTarget',
+  'validation.targetMin',
+  'validation.objectiveTotalMin',
+  'validation.paceMin',
+  'validation.invalidDate',
+  'person.notFound',
   'goal.notFound',
-  'goal.notActiveToday',
-  'goal.archived',
+  'goal.notActiveOnDate',
+  'goal.checkInWindow',
+  'goal.undoWindow',
+  'goal.endBeforeStart',
+  'shield.limitReached',
+  'shield.insufficientPoints',
+  'shield.window',
+  'shield.none',
+  'shield.dateAlreadyProtected',
+  'badge.unknown',
+  'badge.locked',
   'server.unexpected',
 ] as const
 
@@ -29,23 +44,15 @@ export type MessageKey = (typeof MESSAGE_KEYS)[number]
 
 export type MessageParams = Record<string, string | number>
 
-/** A message key, with its parameters as a query string: `validation.maxTarget?max=7`. */
+/** A message key, with its parameters as a query string: `shield.limitReached?max=3`. */
 export function msg(key: MessageKey, params?: MessageParams): string {
   if (!params) return key
+  // Read back with URLSearchParams; built by hand because this package
+  // targets plain ES (no DOM or Node types).
   const query = Object.entries(params)
     .map(([name, value]) => `${encodeURIComponent(name)}=${encodeURIComponent(String(value))}`)
     .join('&')
   return `${key}?${query}`
-}
-
-/** The inverse of `msg()`, for the frontend: the key and its parameters. */
-export function parseMessage(message: string): { key: string; params: Record<string, string> } {
-  const [key = '', query = ''] = message.split('?', 2)
-  const params = query
-    .split('&')
-    .filter(Boolean)
-    .map((pair) => pair.split('=', 2).map(decodeURIComponent) as [string, string])
-  return { key, params: Object.fromEntries(params) }
 }
 
 /** The body of every error the API sends. */
