@@ -1,0 +1,24 @@
+/*
+ * This remote's utilities, loaded with its exposed pages into the shell.
+ *
+ * CSS collision strategy across micro-frontends:
+ * - Only the shell loads the design system's stylesheet (Tailwind's
+ *   preflight, the tokens in light and dark, the components' classes). A
+ *   remote that loaded it again would re-run preflight over the shell every
+ *   time one of its pages opened.
+ * - Every utility here is PREFIXED (`gl:flex`, `gl:md:grid-cols-4`). Two
+ *   unprefixed builds would both emit `.p-4`; the later stylesheet wins inside
+ *   the same cascade layer, so a remote's `.p-4` could override the shell's
+ *   `.md:p-6` on the shell's own elements. With a prefix, a remote only styles
+ *   what it marks.
+ * - Design-system components and @mocha-demo/ui keep their own unprefixed
+ *   classes: the shell's stylesheets carry them, and both are singletons, so
+ *   the shell's version and the shell's CSS always match.
+ * - Colors and type come from the design system's tokens through a bridge
+ *   (@mocha-demo/tailwind-preset/remote.css): `gl:bg-primary-main` reads the
+ *   same variable the design system switches under `.dark`.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(gl);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@mocha-demo/tailwind-preset/remote.css";

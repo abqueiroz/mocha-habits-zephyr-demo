@@ -1,0 +1,23 @@
+{
+  "name": "@mocha-demo/api-types",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Contracts shared by the BFF and the frontends: Zod schemas for request bodies, response types and API message keys.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "zod": "^4.6.0"
+  }
+}

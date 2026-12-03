@@ -1,0 +1,77 @@
+/*
+ * The design system's stylesheet (imported in main.tsx) carries Tailwind's
+ * preflight, the tokens (light and dark) and the classes of its components.
+ * This file adds the shell's own utilities over the same tokens, as Mocha's
+ * frontend does, including those of the app-level components in
+ * @mocha-demo/ui (@source below).
+ *
+ * The remotes load none of this: each builds only its own utilities, with a
+ * prefix (`gl:`, `pf:`). See frontend/goals/src/styles.css.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@mocha/design-system/theme.css";
+@source "../../node_modules/@mocha/design-system/dist";
+@source "../../../shared/ui/src";
+
+/* Same rule as the design system: dark mode follows the .dark class, not the OS. */
+@custom-variant dark (&:is(.dark *));
+
+body {
+  background: var(--color-surface-2);
+}
+
+/* Phone fundamentals (from Mocha): no grey flash on tap, no rubber band. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Pages leave room for the phone tab bar (from Mocha). */
+@utility pb-tabbar {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+/* Motion: content settles into place; off for people who ask for less. */
+@theme {
+  --animate-page-enter: page-enter 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

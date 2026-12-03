@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/bundle
+**/.env
+**/.env.*
+.nx
+.git
+frontend/shell
+frontend/goals
+frontend/performance
+docs

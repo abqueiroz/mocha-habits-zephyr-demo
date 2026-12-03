@@ -6,6 +6,11 @@ deploys" do roteiro. A arquitetura continua a mesma: micro-frontends com Module 
 Zephyr, BFF NestJS como Lambda, Floci e OpenTofu. Entram também **Jotai** (estado do cliente) e
 **Zod** (validação).
 
+> **Fase atual: só Docker.** Por decisão de 2026-12-02, a API roda primeiro como um servidor
+> NestJS comum em Docker (`docker compose`: Postgres, migrations, seed e API), sem Floci,
+> Lambda, OpenTofu nem Zephyr. Entram nesta fase as Etapas 1, 2, 3, 7 e 8. O upload de foto
+> (S3) sai até o Floci voltar. As Etapas 4 a 6 continuam descritas abaixo e ficam para depois.
+
 ---
 
 ## 1. Recorte do produto

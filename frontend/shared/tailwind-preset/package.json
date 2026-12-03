@@ -1,0 +1,19 @@
+{
+  "name": "@mocha-demo/tailwind-preset",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Tailwind theme for the prefixed remotes: Mocha's design-system tokens, read from the variables the design system defines at runtime.",
+  "type": "module",
+  "exports": {
+    "./remote.css": "./remote.css"
+  },
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "devDependencies": {
+    "@mocha/design-system": "npm:@abqueiroz/design-system@^0.1.4"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.0"
+  }
+}

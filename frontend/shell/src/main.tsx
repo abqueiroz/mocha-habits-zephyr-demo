@@ -1,10 +1,16 @@
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
+import '@fontsource-variable/instrument-sans/wght.css'
+import '@mocha/design-system/styles.css'
+import './styles/app.css'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { lazy, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
+import { AppProviders } from './components/app-providers'
 import { AppShell } from './components/app-shell'
 import { RemotePage } from './components/remote-page'
+import { queryClient } from './lib/query-client'
 import { SettingsPage } from './pages/settings/page'
-import './index.css'
 
 // Each remote page is its own chunk, fetched from the remote's origin on first visit.
 const HomePage = lazy(() => import('goals/HomePage'))
@@ -25,6 +31,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <QueryClientProvider client={queryClient}>
+      <AppProviders>
+        <RouterProvider router={router} />
+      </AppProviders>
+    </QueryClientProvider>
   </StrictMode>,
 )

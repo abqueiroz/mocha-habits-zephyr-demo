@@ -1,0 +1,10 @@
+/*
+ * This remote's utilities, loaded with its exposed page into the shell.
+ * Same strategy as the goals remote (frontend/goals/src/styles.css, which
+ * explains it): no design-system stylesheet, every utility prefixed, here
+ * with `pf:`, colors through the design-system bridge.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(pf);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@mocha-demo/tailwind-preset/remote.css";

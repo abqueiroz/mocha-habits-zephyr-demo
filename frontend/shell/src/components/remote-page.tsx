@@ -1,12 +1,20 @@
+import { Skeleton } from '@mocha/design-system'
+import { common } from '@mocha-demo/i18n'
+import { ErrorState } from '@mocha-demo/ui'
 import { Component, Suspense, type ComponentType, type ErrorInfo, type ReactNode } from 'react'
 
 type BoundaryProps = { remote: string; children: ReactNode }
 type BoundaryState = { error: Error | null }
 
+function RemoteUnavailable({ remote, onRetry }: { remote: string; onRetry: () => void }) {
+  const t = common.useT()
+  return <ErrorState title={t('remote.unavailable', { name: remote })} onRetry={onRetry} />
+}
+
 /**
  * A remote is a separate deploy: it can be down, or mid-release, while the
  * shell is up. Its failure stays inside this box instead of blanking the app,
- * and "Tentar de novo" re-renders, which retries the import.
+ * and retrying re-renders, which retries the import.
  *
  * A class because React still has no hook for error boundaries.
  */
@@ -23,23 +31,14 @@ class RemoteBoundary extends Component<BoundaryProps, BoundaryState> {
 
   render() {
     if (!this.state.error) return this.props.children
-    return (
-      <div role="alert" className="remote-state remote-state--error">
-        <p>
-          Não foi possível carregar <strong>{this.props.remote}</strong>.
-        </p>
-        <button type="button" onClick={() => this.setState({ error: null })}>
-          Tentar de novo
-        </button>
-      </div>
-    )
+    return <RemoteUnavailable remote={this.props.remote} onRetry={() => this.setState({ error: null })} />
   }
 }
 
 export function RemotePage({ remote, page: Page }: { remote: string; page: ComponentType }) {
   return (
     <RemoteBoundary remote={remote}>
-      <Suspense fallback={<div className="remote-state">Carregando…</div>}>
+      <Suspense fallback={<Skeleton variant="page" />}>
         <Page />
       </Suspense>
     </RemoteBoundary>

@@ -1,0 +1,61 @@
+# The API and its database. The frontends run on the host (`pnpm dev`).
+#
+#   docker compose up --build      # db, migrations, seed and API on :3333
+#
+# Host ports are 5442 (Postgres) and 3333 (API), out of the way of a Postgres
+# already on 5432; override with POSTGRES_PORT / API_PORT.
+name: mocha-demo
+
+x-api: &api
+  image: mocha-demo-api
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  environment:
+    DATABASE_URL: postgres://${POSTGRES_USER:-mocha}:${POSTGRES_PASSWORD:-mocha}@db:5432/${POSTGRES_DB:-mocha_demo}
+    PORT: 3333
+    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001,http://localhost:3002}
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mocha}
+      # Throwaway local credentials; never a real password.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mocha}
+      POSTGRES_DB: ${POSTGRES_DB:-mocha_demo}
+    ports:
+      - ${POSTGRES_PORT:-5442}:5432
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *api
+    command: [node, --enable-source-maps, bundle/migrate.js]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Idempotent: fills an empty demo user, leaves an existing one alone.
+  seed:
+    <<: *api
+    command: [node, --enable-source-maps, bundle/seed.js]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  api:
+    <<: *api
+    ports:
+      - ${API_PORT:-3333}:3333
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:

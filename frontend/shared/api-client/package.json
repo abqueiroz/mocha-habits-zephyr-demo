@@ -1,0 +1,28 @@
+{
+  "name": "@mocha-demo/api-client",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Fetch wrapper, query keys and shared queries for the BFF.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@mocha-demo/api-types": "workspace:*",
+    "@tanstack/react-query": "^5.100.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.0"
+  }
+}

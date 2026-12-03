@@ -6,11 +6,15 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "nx run-many -t dev --parallel=3 --tui=false",
+    "dev": "nx run-many -t dev --exclude=@mocha-demo/backend --parallel=4 --tui=false",
+    "dev:api": "docker compose up --build",
+    "dev:backend": "nx run @mocha-demo/backend:dev --tui=false",
     "build": "nx run-many -t build",
     "preview": "nx run-many -t preview --parallel=3 --tui=false",
     "typecheck": "nx run-many -t typecheck",
-    "lint": "nx run-many -t lint"
+    "lint": "nx run-many -t lint && node scripts/check-remote-prefix.mjs",
+    "test": "nx run-many -t test",
+    "db:seed:reset": "docker compose run --rm seed node bundle/seed.js --reset"
   },
   "devDependencies": {
     "nx": "24.1.0",

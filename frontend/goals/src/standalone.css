@@ -1,0 +1,16 @@
+/*
+ * Only for running this remote alone (http://localhost:3001), standing in for
+ * the shell: the unprefixed utilities of @mocha-demo/ui over the design
+ * system's tokens (the design system's own stylesheet is imported in
+ * main.tsx). Never imported by an exposed module.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@mocha/design-system/theme.css";
+@source "../../shared/ui/src";
+@custom-variant dark (&:is(.dark *));
+
+body {
+  background: var(--color-surface-2);
+}

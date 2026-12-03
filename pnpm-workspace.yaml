@@ -1,5 +1,12 @@
 packages:
+  - backend
   - frontend/*
   - frontend/shared/*
 allowBuilds:
+  esbuild: true
   nx: true
+# pnpm holds back releases younger than a day (supply-chain guard). Our own
+# design system is first-party and released together with this app, so it is
+# exempt; everything else keeps the guard.
+minimumReleaseAgeExclude:
+  - '@abqueiroz/design-system'
