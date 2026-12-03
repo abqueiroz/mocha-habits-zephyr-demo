@@ -2,7 +2,7 @@ import { federation } from '@module-federation/vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { apiProxy, shared } from '../mf.shared'
+import { apiProxy, shared, shareStrategy } from '../mf.shared'
 
 /*
  * Where each remote's entry lives. localhost for now; Zephyr (later) resolves
@@ -23,6 +23,7 @@ export default defineConfig({
         performance: { type: 'module', name: 'performance', entry: remoteEntry('performance', 3002) },
       },
       shared: shared('host'),
+      shareStrategy,
       dts: false,
     }),
   ],

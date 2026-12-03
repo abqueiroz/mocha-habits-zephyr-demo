@@ -74,6 +74,16 @@ export function shared(role: 'host' | 'remote') {
   }
 }
 
+/**
+ * The shell always loads first and is the one meant to provide every shared
+ * library, so the first copy loaded wins (`loaded-first`). With the default
+ * `version-first`, a production host defers each non-React singleton to a
+ * binding filled in only after negotiating with the remotes, and shared
+ * modules that call one at their top level (`atom()` in @mocha-demo/state)
+ * ran before it was set: "rr is not a function", a blank page.
+ */
+export const shareStrategy = 'loaded-first' as const
+
 /** Each app's dev server forwards /api to the BFF (docker compose publishes it on :3333). */
 export const apiProxy = {
   '/api': process.env.API_URL ?? 'http://localhost:3333',
