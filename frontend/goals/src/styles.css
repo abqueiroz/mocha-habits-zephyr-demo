@@ -1,24 +1,19 @@
 /*
  * This remote's utilities, loaded with its exposed pages into the shell.
  *
- * CSS collision strategy across micro-frontends:
- * - Only the shell loads the design system's stylesheet (Tailwind's
- *   preflight, the tokens in light and dark, the components' classes). A
- *   remote that loaded it again would re-run preflight over the shell every
- *   time one of its pages opened.
- * - Every utility here is PREFIXED (`gl:flex`, `gl:md:grid-cols-4`). Two
- *   unprefixed builds would both emit `.p-4`; the later stylesheet wins inside
- *   the same cascade layer, so a remote's `.p-4` could override the shell's
- *   `.md:p-6` on the shell's own elements. With a prefix, a remote only styles
- *   what it marks.
- * - Design-system components and @mocha-demo/ui keep their own unprefixed
- *   classes: the shell's stylesheets carry them, and both are singletons, so
- *   the shell's version and the shell's CSS always match.
- * - Colors and type come from the design system's tokens through a bridge
- *   (@mocha-demo/tailwind-preset/remote.css): `gl:bg-primary-main` reads the
- *   same variable the design system switches under `.dark`.
+ * Same layout as the shell (frontend/shell/src/styles/app.css, after
+ * takeover-center-ui's globals.css), minus what the shell already loaded: no
+ * design-system bundle and no preflight here, only this remote's own
+ * utilities. `@reference` registers the design system's tokens without
+ * emitting them, so `bg-surface-1`, `hover:` and `dark:` resolve to the same
+ * variables the shell's bundle defines and switches under `.dark`. The shell
+ * loads the bundle first, so these utilities come after it and win.
  */
 @layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme) prefix(gl);
+@import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "@mocha-demo/tailwind-preset/remote.css";
+@reference "@mocha/design-system/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@source ".";

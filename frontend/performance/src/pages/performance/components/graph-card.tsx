@@ -21,9 +21,9 @@ function DayDetails({ data, date }: { data: PerformanceView; date: string | null
 
   const day = data.contributions.find((item) => item.date === date)
   return (
-    <div className="pf:flex pf:flex-col pf:gap-2">
-      <div className="pf:flex pf:flex-wrap pf:items-center pf:gap-2">
-        <Typography as="p" variant="body-1" weight="medium" className="pf:font-display">
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <Typography as="p" variant="body-1" weight="medium" className="font-display">
           {formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         </Typography>
         {day && (
@@ -34,15 +34,15 @@ function DayDetails({ data, date }: { data: PerformanceView; date: string | null
         )}
       </div>
       {day ? (
-        <ul className="pf:flex pf:flex-col pf:gap-1">
+        <ul className="flex flex-col gap-1">
           {day.goals.map(({ goal, note }) => (
             <li key={goal}>
               <Typography as="span" variant="body-2" weight="medium">
                 {data.contributionGoals[goal]?.title}
               </Typography>
               {note && (
-                <Typography as="span" variant="body-2" color="secondary" className="pf:ml-2 pf:inline-flex pf:items-center pf:gap-1">
-                  <MessageSquareText className="pf:size-3.5" aria-hidden />
+                <Typography as="span" variant="body-2" color="secondary" className="ml-2 inline-flex items-center gap-1">
+                  <MessageSquareText className="size-3.5" aria-hidden />
                   {note}
                 </Typography>
               )}
@@ -87,7 +87,7 @@ export function GraphCard({ data }: { data: PerformanceView }) {
       <div
         ref={wrapper}
         onClick={onClick}
-        className="pf:[&_[data-date]]:cursor-pointer pf:[&_[data-selected]]:outline-2 pf:[&_[data-selected]]:outline-offset-1 pf:[&_[data-selected]]:outline-content-primary"
+        className="[&_[data-date]]:cursor-pointer [&_[data-selected]]:outline-2 [&_[data-selected]]:outline-offset-1 [&_[data-selected]]:outline-content-primary"
       >
         <ContributionGraph
           range={data.range}
@@ -100,7 +100,7 @@ export function GraphCard({ data }: { data: PerformanceView }) {
           formatTooltip={tooltip}
         />
       </div>
-      <div className="pf:rounded-xl pf:border pf:border-outline-1 pf:bg-surface-2 pf:p-4">
+      <div className="rounded-xl border border-outline-1 bg-surface-2 p-4">
         <DayDetails data={data} date={selected} />
       </div>
     </SectionCard>

@@ -36,14 +36,14 @@ export default function PerformancePage() {
   const daysInRange = Math.round((Date.parse(lastDay) - Date.parse(data.range.from)) / DAY_MS) + 1
 
   return (
-    <div className="pf:flex pf:flex-col pf:gap-5">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title={t('title')}
         description={t('description')}
         actions={
           <SelectField
             size="sm"
-            className="pf:w-48"
+            className="w-48"
             value={year ? String(year) : LAST_12_MONTHS}
             onValueChange={(value) => selectYear(value === LAST_12_MONTHS ? null : Number(value))}
             options={[
@@ -53,8 +53,8 @@ export default function PerformancePage() {
           />
         }
       />
-      <div className={`pf:flex pf:flex-col pf:gap-5 pf:transition-opacity ${performance.isPlaceholderData ? 'pf:opacity-60' : ''}`}>
-        <div className="pf:grid pf:grid-cols-2 pf:gap-3 pf:lg:grid-cols-4">
+      <div className={`flex flex-col gap-5 transition-opacity ${performance.isPlaceholderData ? 'opacity-60' : ''}`}>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard label={t('stats.checkIns')} icon={CalendarCheck} tone="primary" value={formatNumber(stats.checkIns)} />
           <StatCard label={t('stats.points')} icon={Coins} tone="warning" value={formatNumber(stats.points)} />
           <StatCard
@@ -78,13 +78,13 @@ export default function PerformancePage() {
         ) : (
           <>
             <GraphCard data={data} />
-            <div className="pf:grid pf:gap-5 pf:lg:grid-cols-[2fr_1fr]">
+            <div className="grid gap-5 lg:grid-cols-[2fr_1fr]">
               <WeekdayChart weekdays={data.weekdays} />
               {stats.bestDay && (
                 <SectionCard title={t('bestDay.title')}>
-                  <div className="pf:flex pf:items-center pf:gap-3">
-                    <span className="pf:flex pf:size-11 pf:items-center pf:justify-center pf:rounded-xl pf:bg-warning-subtle/80 pf:text-warning-bold">
-                      <Trophy className="pf:size-5" aria-hidden />
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-warning-subtle/80 text-warning-bold">
+                      <Trophy className="size-5" aria-hidden />
                     </span>
                     <div>
                       <Typography as="p" variant="h2">

@@ -1,10 +1,19 @@
 /*
  * This remote's utilities, loaded with its exposed page into the shell.
- * Same strategy as the goals remote (frontend/goals/src/styles.css, which
- * explains it): no design-system stylesheet, every utility prefixed, here
- * with `pf:`, colors through the design-system bridge.
+ *
+ * Same layout as the shell (frontend/shell/src/styles/app.css, after
+ * takeover-center-ui's globals.css), minus what the shell already loaded: no
+ * design-system bundle and no preflight here, only this remote's own
+ * utilities. `@reference` registers the design system's tokens without
+ * emitting them, so `bg-surface-1`, `hover:` and `dark:` resolve to the same
+ * variables the shell's bundle defines and switches under `.dark`. The shell
+ * loads the bundle first, so these utilities come after it and win.
  */
 @layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme) prefix(pf);
+@import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "@mocha-demo/tailwind-preset/remote.css";
+@reference "@mocha/design-system/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@source ".";

@@ -1,6 +1,5 @@
 import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '@fontsource-variable/instrument-sans/wght.css'
-import '@mocha/design-system/styles.css'
 import './standalone.css'
 import { showSnackbar, Toaster, TooltipProvider } from '@mocha/design-system'
 import { createQueryClient } from '@mocha-demo/api-client'

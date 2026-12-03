@@ -14,8 +14,8 @@ export function GoalFilters() {
     setFilters((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="gl:flex gl:flex-col gl:gap-3">
-      <div className="gl:flex gl:flex-wrap gl:items-center gl:gap-3">
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <SegmentButton
           size="sm"
           value={filters.status}
@@ -31,7 +31,7 @@ export function GoalFilters() {
           value={filters.search}
           onChange={(event) => set('search', event.target.value)}
           onClear={() => set('search', '')}
-          className="gl:w-full gl:sm:ml-auto gl:sm:w-72"
+          className="w-full sm:ml-auto sm:w-72"
         />
       </div>
       <SegmentButton

@@ -1,6 +1,5 @@
 import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '@fontsource-variable/instrument-sans/wght.css'
-import '@mocha/design-system/styles.css'
 import './styles/app.css'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { lazy, StrictMode } from 'react'

@@ -50,9 +50,9 @@ export function GoalCard({
   const archived = Boolean(goal.archivedAt)
 
   return (
-    <li className="gl:flex gl:items-start gl:gap-3 gl:rounded-2xl gl:border gl:border-outline-1 gl:bg-surface-1 gl:p-4 gl:max-sm:rounded-xl gl:max-sm:p-3">
+    <li className="flex items-start gap-3 rounded-2xl border border-outline-1 bg-surface-1 p-4 max-sm:rounded-xl max-sm:p-3">
       {!archived && (
-        <div className="gl:pt-1">
+        <div className="pt-1">
           <Checkbox
             checked={done}
             onCheckedChange={onToggle}
@@ -61,8 +61,8 @@ export function GoalCard({
           />
         </div>
       )}
-      <div className="gl:min-w-0 gl:flex-1">
-        <div className="gl:flex gl:flex-wrap gl:items-center gl:gap-2">
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
           <Typography as="h3" variant="body-1" weight="medium">
             {goal.title}
           </Typography>
@@ -71,36 +71,36 @@ export function GoalCard({
             size="sm"
             variant="subtle"
             color={goal.visibility === 'public' ? 'info' : 'default'}
-            icon={goal.visibility === 'public' ? <Eye className="gl:size-3" aria-hidden /> : <Lock className="gl:size-3" aria-hidden />}
+            icon={goal.visibility === 'public' ? <Eye className="size-3" aria-hidden /> : <Lock className="size-3" aria-hidden />}
             label={t(`goals.visibility.${goal.visibility}`)}
           />
         </div>
         {goal.description && (
-          <Typography as="p" variant="body-2" color="secondary" className="gl:mt-1 gl:line-clamp-2">
+          <Typography as="p" variant="body-2" color="secondary" className="mt-1 line-clamp-2">
             {goal.description}
           </Typography>
         )}
         {!archived && (
-          <div className="gl:mt-3 gl:flex gl:max-w-80 gl:items-center gl:gap-3">
+          <div className="mt-3 flex max-w-80 items-center gap-3">
             <ProgressBar
               value={goal.progress.count}
               max={goal.progress.target}
               size="sm"
-              className="gl:flex-1"
+              className="flex-1"
               aria-label={progress ?? cadenceLabel(goal)}
             />
-            <Typography as="span" variant="caption" color="secondary" className="gl:shrink-0 gl:tabular-nums">
+            <Typography as="span" variant="caption" color="secondary" className="shrink-0 tabular-nums">
               {progress ?? `${goal.progress.count}/${goal.progress.target}`}
             </Typography>
           </div>
         )}
         {note && (
-          <Typography as="p" variant="caption" color="secondary" className="gl:mt-2">
+          <Typography as="p" variant="caption" color="secondary" className="mt-2">
             {note}
           </Typography>
         )}
       </div>
-      <div className="gl:flex gl:shrink-0 gl:gap-0.5">
+      <div className="flex shrink-0 gap-0.5">
         {archived ? (
           <Action label={t('goals.actions.restore', { title: goal.title })} onClick={onRestore}>
             <ArchiveArrowUp aria-hidden />

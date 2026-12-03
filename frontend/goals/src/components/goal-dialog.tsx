@@ -23,7 +23,7 @@ const PERIODS: Period[] = ['daily', 'weekly', 'monthly']
 /** A label above a control that brings none of its own (SegmentButton). */
 function Labeled({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="gl:flex gl:flex-col gl:gap-1.5">
+    <div className="flex flex-col gap-1.5">
       <Typography as="span" variant="body-2" weight="medium">
         {label}
       </Typography>
@@ -90,7 +90,7 @@ export function GoalDialog({ goal, onClose }: { goal?: GoalView; onClose: () => 
       title={goal ? t('form.editTitle') : t('form.createTitle')}
       description={t('form.description')}
     >
-      <form id="goal-form" onSubmit={submit} noValidate className="gl:flex gl:min-h-0 gl:flex-1 gl:flex-col">
+      <form id="goal-form" onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
         <FormDialogBody>
           <FormTextInput
             label={t('form.title')}
@@ -150,7 +150,7 @@ export function GoalDialog({ goal, onClose }: { goal?: GoalView; onClose: () => 
               </Labeled>
             )}
           />
-          <div className="gl:grid gl:gap-4 gl:sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Controller
               control={form.control}
               name="startDate"
@@ -179,7 +179,7 @@ export function GoalDialog({ goal, onClose }: { goal?: GoalView; onClose: () => 
             />
           </div>
           {formError && (
-            <Typography as="p" variant="body-2" role="alert" className="gl:text-error-main">
+            <Typography as="p" variant="body-2" role="alert" className="text-error-main">
               {formError}
             </Typography>
           )}

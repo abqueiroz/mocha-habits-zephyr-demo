@@ -41,7 +41,7 @@ export const resolvedThemeAtom = atom<ResolvedTheme>((get) => {
 /**
  * What the browser paints around the page on phones (status bar, PWA title
  * bar): the page background of each theme (the design system's surface-2 in
- * light, its canvas in dark). Keep in step with @mocha/design-system.
+ * light, its canvas in dark). Keep in step with @abqueiroz/design-system.
  */
 const THEME_COLOR: Record<ResolvedTheme, string> = { light: '#f6f3ec', dark: '#0b130d' }
 

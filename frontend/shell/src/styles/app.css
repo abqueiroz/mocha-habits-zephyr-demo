@@ -1,22 +1,29 @@
 /*
- * The design system's stylesheet (imported in main.tsx) carries Tailwind's
- * preflight, the tokens (light and dark) and the classes of its components.
- * This file adds the shell's own utilities over the same tokens, as Mocha's
- * frontend does, including those of the app-level components in
- * @mocha-demo/ui (@source below).
+ * Same layout as takeover-center-ui's globals.css.
  *
- * The remotes load none of this: each builds only its own utilities, with a
- * prefix (`gl:`, `pf:`). See frontend/goals/src/styles.css.
+ * 1. The design system's PRE-BUILT stylesheet first: preflight, tokens (light
+ *    and dark) and its own `@layer utilities` copy of every class its
+ *    components use. It must come before this app's Tailwind: both land in the
+ *    same `utilities` layer, where the later rule wins, so with the bundle
+ *    first the classes this app writes have the last word (an app's
+ *    `px-4 sm:px-5` is not undone by the library's own `.px-4`).
+ * 2. This app's Tailwind.
+ * 3. `@reference` registers the design system's tokens (its `@theme`) in this
+ *    app's theme WITHOUT emitting them again: `bg-error-subtle`,
+ *    `hover:bg-surface-3` or `dark:` on any token generate on demand, and read
+ *    the same variables the bundle switches under `.dark`.
  */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-@import "@mocha/design-system/theme.css";
-@source "../../node_modules/@mocha/design-system/dist";
-@source "../../../shared/ui/src";
+@import "@mocha/design-system/styles.css";
+@import "tailwindcss";
+@reference "@mocha/design-system/theme.css";
 
 /* Same rule as the design system: dark mode follows the .dark class, not the OS. */
 @custom-variant dark (&:is(.dark *));
+
+/* Scan the design system, the app-level components and this app. */
+@source "../../node_modules/@mocha/design-system/dist";
+@source "../../../shared/ui/src";
+@source "..";
 
 body {
   background: var(--color-surface-2);

@@ -25,23 +25,23 @@ function TodayRow({
   const t = goalsText.useT()
   const progress = progressLabel(goal)
   return (
-    <li className="gl:flex gl:min-h-14 gl:items-center gl:gap-3 gl:py-2">
+    <li className="flex min-h-14 items-center gap-3 py-2">
       <Checkbox checked={done} onCheckedChange={onToggle} aria-label={t('home.today.check', { title: goal.title })} />
-      <div className="gl:min-w-0 gl:flex-1">
+      <div className="min-w-0 flex-1">
         <Typography
           as="p"
           variant="body-1"
           weight="medium"
-          className={done ? 'gl:truncate gl:text-content-secondary gl:line-through' : 'gl:truncate'}
+          className={done ? 'truncate text-content-secondary line-through' : 'truncate'}
         >
           {goal.title}
         </Typography>
-        <Typography as="p" variant="caption" color="secondary" className="gl:truncate">
+        <Typography as="p" variant="caption" color="secondary" className="truncate">
           {[cadenceLabel(goal), progress].filter(Boolean).join(' · ')}
         </Typography>
         {done && goal.todayNote && (
-          <Typography as="p" variant="caption" className="gl:mt-0.5 gl:flex gl:items-center gl:gap-1 gl:truncate">
-            <MessageSquareText className="gl:size-3 gl:shrink-0" aria-hidden />
+          <Typography as="p" variant="caption" className="mt-0.5 flex items-center gap-1 truncate">
+            <MessageSquareText className="size-3 shrink-0" aria-hidden />
             {goal.todayNote}
           </Typography>
         )}
@@ -89,7 +89,7 @@ export function TodayList({
   return (
     <SectionCard title={t('home.today.title')} description={t('home.today.description')}>
       {sections.pending.length === 0 && (
-        <Typography as="p" variant="body-2" weight="medium" className="gl:rounded-lg gl:bg-primary-subtle/40 gl:px-3 gl:py-2.5 gl:text-primary-bold">
+        <Typography as="p" variant="body-2" weight="medium" className="rounded-lg bg-primary-subtle/40 px-3 py-2.5 text-primary-bold">
           {t('home.today.allDone')}
         </Typography>
       )}
@@ -97,10 +97,10 @@ export function TodayList({
         (section) =>
           sections[section].length > 0 && (
             <section key={section} aria-label={t(`home.today.${section}`)}>
-              <Typography as="h3" variant="caption" weight="medium" color="secondary" className="gl:tracking-wide gl:uppercase">
+              <Typography as="h3" variant="caption" weight="medium" color="secondary" className="tracking-wide uppercase">
                 {t(`home.today.${section}`)} · {sections[section].length}
               </Typography>
-              <ul className="gl:divide-y gl:divide-outline-1">
+              <ul className="divide-y divide-outline-1">
                 {sections[section].map((goal) => (
                   <TodayRow
                     key={goal.id}

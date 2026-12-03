@@ -30,7 +30,7 @@ export function NoteDialog({ goal, onClose }: { goal: GoalView; onClose: () => v
       title={t('note.title')}
       description={t('note.description', { title: goal.title })}
     >
-      <form onSubmit={submit} noValidate className="gl:flex gl:min-h-0 gl:flex-1 gl:flex-col">
+      <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
         <FormDialogBody>
           <FormTextarea
             label={t('note.label')}

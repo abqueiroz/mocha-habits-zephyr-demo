@@ -41,13 +41,13 @@ export default function GoalsPage() {
   const doneToday = (goals.data ?? []).filter(checkIn.isDone).length
   const today = me.data?.today ?? new Date().toISOString().slice(0, 10)
   const createButton = (
-    <Button leftIcon={<Plus className="gl:size-4" aria-hidden />} onClick={() => setEditing({})}>
+    <Button leftIcon={<Plus className="size-4" aria-hidden />} onClick={() => setEditing({})}>
       {t('goals.create')}
     </Button>
   )
 
   return (
-    <div className="gl:flex gl:flex-col gl:gap-5">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title={t('goals.title')}
         description={
@@ -76,7 +76,7 @@ export default function GoalsPage() {
           <PageState state="no-data" title={t('goals.empty.archived')} description={t('goals.empty.archivedDescription')} />
         )
       ) : (
-        <ul className="gl:flex gl:flex-col gl:gap-2.5">
+        <ul className="flex flex-col gap-2.5">
           {visible.map((goal) => (
             <GoalCard
               key={goal.id}

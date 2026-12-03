@@ -29,7 +29,7 @@ export function HomeStats({ home, checkInsToday, doneCount }: { home: HomeView; 
   const tierStart = today.previousTier?.checkIns ?? 0
 
   return (
-    <div className="gl:grid gl:grid-cols-2 gl:gap-3 gl:lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <StatCard
         label={t('home.stats.todayPoints')}
         icon={Coins}
@@ -37,7 +37,7 @@ export function HomeStats({ home, checkInsToday, doneCount }: { home: HomeView; 
         value={formatNumber(today.points)}
         footer={
           today.nextTier ? (
-            <div className="gl:flex gl:flex-col gl:gap-1.5">
+            <div className="flex flex-col gap-1.5">
               <ProgressBar
                 value={checkInsToday - tierStart}
                 max={today.nextTier.checkIns - tierStart}

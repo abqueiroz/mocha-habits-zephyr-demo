@@ -11,6 +11,8 @@ x-api: &api
   build:
     context: .
     dockerfile: backend/Dockerfile
+    # See backend/Dockerfile: needed only to install, never kept in the image.
+    secrets: [node_auth_token]
   environment:
     DATABASE_URL: postgres://${POSTGRES_USER:-mocha}:${POSTGRES_PASSWORD:-mocha}@db:5432/${POSTGRES_DB:-mocha_demo}
     PORT: 3333
@@ -59,3 +61,9 @@ services:
 
 volumes:
   db-data:
+
+secrets:
+  # A classic GitHub token with read:packages, from your shell (same one the
+  # frontends' `pnpm install` needs).
+  node_auth_token:
+    environment: NODE_AUTH_TOKEN

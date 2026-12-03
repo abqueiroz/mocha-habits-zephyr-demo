@@ -46,7 +46,7 @@ mostram nada novo da arquitetura.
 | D2 | **Sem autenticação: um usuário de demonstração** (`DEMO_USER_ID`, criado pelo seed) | Login, código por e-mail e sessão não mostram nada do que a vaga pede e dobrariam o escopo. Toda tabela já tem `user_id`, então adicionar auth depois é trocar de onde vem o id. |
 | D3 | **Zod**, não Yup | O Mocha já usa Zod no backend. Um schema só, em `shared/api-types`, valida o corpo no BFF (`ZodValidationPipe`) e o formulário no front (`react-hook-form` + `zodResolver`), e gera os tipos com `z.infer`. Com Yup seriam dois lugares para manter os mesmos tipos. |
 | D4 | **Jotai para estado do cliente, TanStack Query para estado do servidor** | Ver a seção 4. |
-| D5 | **Design system copiado (subset) para `frontend/shared/ui`**, não o pacote privado | `@abqueiroz/design-system` exige `NODE_AUTH_TOKEN` para instalar. Avaliador, Zephyr e CI quebrariam sem ele. O subset (tokens "Semente & Papel" + os componentes usados) vira a `libs/ui` versionada com Changesets que o roteiro já pede na Etapa 7. |
+| D5 | **Design system do Mocha (`@mocha/design-system`) instalado como no Mocha**; `frontend/shared/ui` guarda só os componentes de app sobre ele (StatCard, PageHeader, FormDialog, DeleteDialog, PageState, SectionCard) | Mesmo pacote e alias do mocha-habits-system. Instalar exige `NODE_AUTH_TOKEN` (GitHub Packages): na máquina, uma linha no `~/.npmrc` do usuário (o pnpm 12 não lê variáveis em `.npmrc` do repositório); no build da API, um secret do BuildKit. CSS como no takeover-center-ui: bundle pré-compilado do DS primeiro, depois o Tailwind do app, tokens por `@reference`. |
 | D6 | **Dois remotes**: `goals` (Início + Metas) e `performance` (Desempenho) | É o item "Forte" do roteiro (2º remote). Início e Metas compartilham os mesmos hooks e o mesmo check-in; Desempenho só lê. Configurações fica no shell, junto com tema e idioma, porque afeta o app inteiro. |
 | D7 | **pnpm workspaces + NX por cima** | O roteiro pede NX na Etapa 1 e pnpm na estrutura de pastas. Os dois juntos dão o `nx affected` da Etapa 8 sem mudar o layout. |
 | D8 | **Porta do Floci configurável: `FLOCI_PORT`, padrão 4566** | 4566 é o que o avaliador espera. Na máquina de trabalho a 4566 pode estar com o floci do appliance local-lite e a 4577 com o do takeover-center: use `FLOCI_PORT=4588`. O endereço é definido **num lugar só** (`scripts/floci-env.sh` e `backend/src/config/aws.ts`), lição do takeover-center: um script esquecido na porta antiga não dá erro, grava em outro Floci. |
@@ -143,8 +143,7 @@ mocha-habits-zephyr-demo/
 │   ├── goals/                 # pages/home, pages/goals
 │   ├── performance/           # pages/performance
 │   └── shared/
-│       ├── ui/                # subset do design system (Changesets)
-│       ├── tailwind-preset/   # tokens "Semente & Papel"
+│       ├── ui/                # componentes de app sobre o DS (Changesets)
 │       ├── api-types/         # schemas Zod + tipos inferidos (front e BFF)
 │       ├── state/             # átomos Jotai compartilhados
 │       └── i18n/              # setup i18next; cada app traz seus locales pt-BR/en-US
@@ -159,7 +158,7 @@ mocha-habits-zephyr-demo/
 | Etapa | Entrega | ✅ Checkpoint |
 |---|---|---|
 | 1 | NX + pnpm; shell, `goals` e `performance` com MF manual em `localhost` | Shell renderiza uma página de cada remote |
-| 2 | `shared/tailwind-preset` + `shared/ui` (subset) + Jotai (tema e idioma) + i18n + TanStack Query com dados mockados | Trocar tema e idioma no shell muda os remotes; Início lista metas mockadas |
+| 2 | Design system do Mocha + `shared/ui` + Jotai (tema e idioma) + i18n + TanStack Query com dados mockados | Trocar tema e idioma no shell muda os remotes; Início lista metas mockadas |
 | 3 | BFF Nest com HTTP local; domínio copiado com testes; Drizzle contra um Postgres do compose; schemas Zod em `shared/api-types` | Início, Metas e Desempenho funcionando contra o Nest na 3333 |
 | 4 | Floci no compose; teste de Aurora vs RDS Postgres no Floci; a `DATABASE_URL` passa a apontar para o RDS do Floci; upload de avatar com URL pré-assinada | Check-in grava no RDS do Floci; foto cai no bucket; `aws --endpoint-url` confirma |
 | 5 | OpenTofu cria banco, bucket (com CORS para o upload do browser), Lambda e API GW v2 | `tofu apply` imprime a URL do API GW e o front passa a usá-la |

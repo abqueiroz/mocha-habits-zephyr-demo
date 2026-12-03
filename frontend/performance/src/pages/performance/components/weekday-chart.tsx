@@ -12,14 +12,14 @@ export function WeekdayChart({ weekdays }: { weekdays: number[] }) {
 
   return (
     <SectionCard title={t('weekdays.title')} description={t('weekdays.description')}>
-      <div className="pf:flex pf:flex-col pf:gap-2.5">
+      <div className="flex flex-col gap-2.5">
         {weekdays.map((count, weekday) => (
-          <div key={weekday} className="pf:grid pf:grid-cols-[3rem_1fr_3.5rem] pf:items-center pf:gap-3">
+          <div key={weekday} className="grid grid-cols-[3rem_1fr_3.5rem] items-center gap-3">
             <Typography as="span" variant="body-2" weight={weekday === best && total > 0 ? 'medium' : undefined} color={weekday === best && total > 0 ? undefined : 'secondary'}>
               {weekdayName(weekday)}
             </Typography>
             <ProgressBar value={count} max={max} size="sm" aria-label={weekdayName(weekday, 'long')} />
-            <Typography as="span" variant="body-2" color="secondary" className="pf:text-right pf:tabular-nums">
+            <Typography as="span" variant="body-2" color="secondary" className="text-right tabular-nums">
               {formatNumber(count)}
             </Typography>
           </div>

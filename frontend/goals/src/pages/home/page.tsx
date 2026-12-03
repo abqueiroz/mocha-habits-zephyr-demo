@@ -35,7 +35,7 @@ export default function HomePage() {
   const firstName = me.data?.name.split(' ')[0] ?? ''
 
   return (
-    <div className="gl:flex gl:flex-col gl:gap-5">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title={t(greetingKey(), { name: firstName })}
         description={formatDate(today.date, { weekday: 'long', day: 'numeric', month: 'long' })}
@@ -46,7 +46,7 @@ export default function HomePage() {
           title={t('home.empty.title')}
           description={t('home.empty.description')}
           actions={
-            <Button leftIcon={<Plus className="gl:size-4" aria-hidden />} onClick={() => void navigate('/goals')}>
+            <Button leftIcon={<Plus className="size-4" aria-hidden />} onClick={() => void navigate('/goals')}>
               {t('home.empty.action')}
             </Button>
           }

@@ -2,7 +2,7 @@ import { federation } from '@module-federation/vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { apiProxy, sharedDependencies } from '../mf.shared'
+import { apiProxy, shared } from '../mf.shared'
 
 export default defineConfig({
   plugins: [
@@ -15,7 +15,7 @@ export default defineConfig({
         './HomePage': './src/pages/home/page.tsx',
         './GoalsPage': './src/pages/goals/page.tsx',
       },
-      shared: sharedDependencies,
+      shared: shared('remote'),
       dts: false,
     }),
   ],
