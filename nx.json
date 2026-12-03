@@ -33,6 +33,15 @@
       ],
       "cache": true
     },
+    "test:coverage": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": true,
+      "outputs": [
+        "{projectRoot}/coverage"
+      ]
+    },
     "dev": {
       "dependsOn": [
         "^build"
@@ -54,5 +63,5 @@
       ]
     }
   },
-  "analytics": true
+  "analytics": false
 }

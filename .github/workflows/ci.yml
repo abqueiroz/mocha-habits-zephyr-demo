@@ -4,6 +4,9 @@
 #   coverage  every test (backend e2e on a real Postgres) with coverage; fails
 #             under 50% on lines, statements, functions or branches
 #
+# Both restore Nx's cache (.nx/cache) from earlier runs, so only the projects
+# a change touches are built and tested again.
+#
 # Secret: NODE_AUTH_TOKEN, a classic GitHub token with read:packages (the
 # private design system).
 name: CI
@@ -34,6 +37,15 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@abqueiroz'
       - run: pnpm install --frozen-lockfile
+      # Nx's local cache, kept between runs: a project whose inputs didn't
+      # change is replayed (outputs and logs) instead of run again.
+      - uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-checks-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            nx-checks-${{ hashFiles('pnpm-lock.yaml') }}-
+            nx-checks-
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm build
@@ -67,6 +79,15 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@abqueiroz'
       - run: pnpm install --frozen-lockfile
+      # Nx's local cache, kept between runs: a project whose inputs didn't
+      # change is replayed (outputs and logs) instead of run again.
+      - uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-coverage-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            nx-coverage-${{ hashFiles('pnpm-lock.yaml') }}-
+            nx-coverage-
       - name: Tests with coverage, minimum 50%
         run: pnpm test:coverage:check
       - name: Coverage report

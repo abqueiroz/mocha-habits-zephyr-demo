@@ -75,6 +75,16 @@ pnpm test:coverage:check   # fails under 50% coverage
 Page tests render each page with real recorded API responses. The backend e2e tests run the
 whole API over HTTP, sign-in included.
 
+## Tooling
+
+A pnpm workspace driven by Nx: `pnpm build`, `typecheck`, `lint` and `test` run the target in
+every project, in dependency order, and Nx caches each result (locally in `.nx/cache`, restored
+in CI). `pnpm test:coverage` goes through the same cache, project by project.
+
+Two TypeScript versions on purpose: the root uses TypeScript 7 (the Go port, fast `tsc`), but
+the backend pins TypeScript 6, because `nest build` drives the compiler through its JavaScript
+API, which TypeScript 7 doesn't ship. Move the backend when Nest supports it.
+
 ## CI
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs typecheck, lint, build and every test

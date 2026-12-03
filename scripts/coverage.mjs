@@ -14,9 +14,15 @@
  * --min 50 (or COVERAGE_MIN=50): fails when the total of lines, statements,
  * functions or branches is under that percentage. CI and the pre-push hook
  * run it as `pnpm test:coverage:check`.
+ *
+ * Each project runs through Nx (`<project>:test:coverage`), so a project whose
+ * inputs haven't changed is served from the cache, its report included
+ * ({projectRoot}/coverage, the target's output, see nx.json). The reports are
+ * then copied here. Nx replays a cached run's output, so the test counts read
+ * below are the same either way.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -28,14 +34,14 @@ const minimum = Number(minArg > -1 ? process.argv[minArg + 1] : (process.env.COV
 
 /** Each project that has a `test:coverage` script, with a short name for its folder. */
 const projects = [
-  { name: '@mocha-demo/backend', dir: 'backend', label: 'backend (API)' },
-  { name: '@mocha-demo/shell', dir: 'shell', label: 'shell (host)' },
-  { name: '@mocha-demo/goals', dir: 'goals', label: 'goals (remote)' },
-  { name: '@mocha-demo/performance', dir: 'performance', label: 'performance (remote)' },
-  { name: '@mocha-demo/api-client', dir: 'api-client', label: 'shared/api-client' },
-  { name: '@mocha-demo/ui', dir: 'ui', label: 'shared/ui' },
-  { name: '@mocha-demo/messages', dir: 'messages', label: 'shared/messages' },
-  { name: '@mocha-demo/state', dir: 'state', label: 'shared/state' },
+  { name: '@mocha-demo/backend', path: 'backend', dir: 'backend', label: 'backend (API)' },
+  { name: '@mocha-demo/shell', path: 'frontend/shell', dir: 'shell', label: 'shell (host)' },
+  { name: '@mocha-demo/goals', path: 'frontend/goals', dir: 'goals', label: 'goals (remote)' },
+  { name: '@mocha-demo/performance', path: 'frontend/performance', dir: 'performance', label: 'performance (remote)' },
+  { name: '@mocha-demo/api-client', path: 'frontend/shared/api-client', dir: 'api-client', label: 'shared/api-client' },
+  { name: '@mocha-demo/ui', path: 'frontend/shared/ui', dir: 'ui', label: 'shared/ui' },
+  { name: '@mocha-demo/messages', path: 'frontend/shared/messages', dir: 'messages', label: 'shared/messages' },
+  { name: '@mocha-demo/state', path: 'frontend/shared/state', dir: 'state', label: 'shared/state' },
 ]
 
 const log = (message) => console.log(`\x1b[36m[coverage]\x1b[0m ${message}`)
@@ -62,16 +68,23 @@ const results = []
 
 for (const project of projects) {
   log(`${project.label}…`)
-  const env = { ...process.env, COVERAGE_DIR: join(out, project.dir) }
+  // The report stays in the project (the Nx output it caches), copied here after.
+  const env = { ...process.env }
+  delete env.COVERAGE_DIR
+  delete env.E2E_DATABASE_URL
   if (project.dir === 'backend' && databaseUrl) env.E2E_DATABASE_URL = databaseUrl
-  const run = spawnSync('pnpm', ['--filter', project.name, 'run', 'test:coverage'], {
-    cwd: root,
-    env,
-    encoding: 'utf8',
-  })
+  const run = spawnSync(
+    'pnpm',
+    ['exec', 'nx', 'run', `${project.name}:test:coverage`, '--outputStyle=static'],
+    { cwd: root, env, encoding: 'utf8' },
+  )
+  const report = join(root, project.path, 'coverage')
+  if (existsSync(report)) cpSync(report, join(out, project.dir), { recursive: true })
   const summaryFile = join(out, project.dir, 'coverage-summary.json')
   const summary = existsSync(summaryFile) ? JSON.parse(readFileSync(summaryFile, 'utf8')).total : null
-  const tests = (run.stdout + run.stderr).match(/Tests:?\s+(?:\d+ failed[,|] )?(\d+) passed/)
+  // Nx keeps the runner's colors: strip them before reading the count.
+  const output = (run.stdout + run.stderr).replace(/\x1b\[[0-9;]*m/g, '')
+  const tests = output.match(/Tests:?\s+(?:\d+ failed[,|] )?(\d+) passed/)
   results.push({ ...project, ok: run.status === 0, summary, passed: tests ? Number(tests[1]) : null })
   if (run.status !== 0) {
     console.error(run.stdout.slice(-4000), run.stderr.slice(-4000))
