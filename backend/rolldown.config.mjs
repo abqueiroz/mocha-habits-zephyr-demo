@@ -26,6 +26,9 @@ export default defineConfig({
   ],
   output: {
     dir: 'bundle',
+    // Chunk names carry a content hash: without this, every build would leave
+    // the previous build's chunks next to the new ones.
+    cleanDir: true,
     format: 'esm',
     chunkFileNames: 'chunks/[name]-[hash].js',
     sourcemap: true,

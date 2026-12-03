@@ -153,6 +153,10 @@ vite.config.ts.timestamp-*
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 
+# The API's production bundle (backend/rolldown.config.mjs), built inside the
+# Docker image, never committed.
+backend/bundle
+
 # Nx (https://nx.dev/)
 .nx/cache
 .nx/workspace-data
