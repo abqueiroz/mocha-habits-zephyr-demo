@@ -3,6 +3,7 @@ import i18next from 'i18next'
 import { getDefaultStore } from 'jotai'
 import { initReactI18next } from 'react-i18next'
 import { NAMESPACES } from './resources'
+import { DEFAULT_LANGUAGE } from '../../state/src/language'
 
 /**
  * The one i18next instance of the whole app. `i18next`, `react-i18next` and
@@ -10,6 +11,7 @@ import { NAMESPACES } from './resources'
  * share it, and follow the language the shell sets.
  */
 export const i18n = i18next.createInstance()
+
 
 /**
  * Portuguese plural rules put 0 with 1 ("0 meta"), but people write "0 metas".
@@ -47,10 +49,11 @@ for (const [path, words] of Object.entries(files)) {
   namespaces[file.replace('.json', '')] = language === 'pt-BR' ? withZeroForms(words) : words
 }
 
+
 void i18n.use(initReactI18next).init({
   // The language atom has already read localStorage (getOnInit).
   lng: getDefaultStore().get(languageAtom),
-  fallbackLng: 'pt-BR',
+  fallbackLng: DEFAULT_LANGUAGE,
   supportedLngs: LANGUAGES,
   resources,
   ns: NAMESPACES,
@@ -65,7 +68,7 @@ void i18n.use(initReactI18next).init({
 /** The supported language in effect. */
 export function currentLanguage(): Language {
   const resolved = i18n.resolvedLanguage ?? i18n.language
-  return LANGUAGES.find((language) => language === resolved) ?? 'pt-BR'
+  return LANGUAGES.find((language) => language === resolved) ?? DEFAULT_LANGUAGE
 }
 
 /**
