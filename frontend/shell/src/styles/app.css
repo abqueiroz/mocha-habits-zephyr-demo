@@ -13,7 +13,7 @@
  *    `hover:bg-surface-3` or `dark:` on any token generate on demand, and read
  *    the same variables the bundle switches under `.dark`.
  */
-@layer theme, base, components, remotes, utilities;
+@layer theme, base, components, utilities;
 @import "@mocha/design-system/styles.css";
 @import "tailwindcss";
 @import "@mocha-demo/ui/utilities.css";
@@ -23,14 +23,18 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Scan the design system, the app-level components, this app AND the remotes.
- * Each Tailwind build orders its own rules (plain utilities before `md:`
- * ones), but two builds on one page are only ordered by load: a remote's
- * plain `.flex`, loaded later, would beat the shell's `md:hidden` and show
- * the phone tab bar on a desktop. So the shell's build holds every class the
- * remotes use, in one correct order, and the remotes' own builds sit in the
- * lower `remotes` layer (declared above): they only fill in classes this
- * build doesn't have yet, e.g. after a remote is deployed on its own.
+ * The app's ONE Tailwind stylesheet: it scans the design system, the
+ * app-level components, this app AND the remotes. Each Tailwind build orders
+ * its own rules (plain utilities before `md:` ones), but two builds on one
+ * page are only ordered by load: a remote's plain `.flex`, loaded later,
+ * would beat the shell's `md:hidden` and show the phone tab bar on a desktop.
+ * So the remotes ship no stylesheet of their own (their pages write plain
+ * Tailwind classes) and this build holds every class, in one order.
+ *
+ * Which means a remote's new class only reaches the page with a new build of
+ * the shell: a remote's `deploy` script publishes the remote, then the shell
+ * (see frontend/goals/package.json), and the shell's Nx build lists the
+ * remotes' sources as inputs, so its cache never serves a stale stylesheet.
  */
 @source "../../node_modules/@mocha/design-system/dist";
 @source "../../../shared/ui/src";

@@ -53,6 +53,10 @@ pnpm dev       # shell :3000, goals :3001, performance :3002
 ```
 
 Deploy: `pnpm deploy:zephyr` publishes the frontends; the API deploys on Render from `main`.
+To release one remote, `pnpm deploy:goals` or `pnpm deploy:performance`: it publishes the
+remote, then the shell, because the shell's stylesheet is the app's only Tailwind build and
+holds the remotes' classes (see `frontend/shell/src/styles/app.css`). The Zephyr tag the
+shell resolves the remotes through is in `frontend/shell/.env.zephyr`.
 
 ## Tests
 

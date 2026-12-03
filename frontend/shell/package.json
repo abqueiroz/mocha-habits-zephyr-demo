@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "deploy": "vite build --mode zephyr",
+    "deploy:shell": "vite build --mode zephyr",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "oxlint src",
@@ -64,8 +65,16 @@
               "@mocha-demo/goals",
               "@mocha-demo/performance"
             ],
-            "target": "deploy"
+            "target": "deploy:remote"
           }
+        ]
+      },
+      "build": {
+        "inputs": [
+          "default",
+          "^default",
+          "{workspaceRoot}/frontend/goals/src/**/*",
+          "{workspaceRoot}/frontend/performance/src/**/*"
         ]
       }
     }

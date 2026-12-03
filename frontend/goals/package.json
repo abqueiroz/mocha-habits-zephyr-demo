@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "deploy": "vite build --mode zephyr",
+    "deploy": "nx run @mocha-demo/goals:deploy:remote --tui=false && nx run @mocha-demo/shell:deploy:shell --tui=false",
+    "deploy:remote": "vite build --mode zephyr",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "oxlint src",
