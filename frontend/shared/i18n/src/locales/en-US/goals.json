@@ -196,7 +196,7 @@
       "fromChallenges": "Challenge goals",
       "ofGoals": "of {{total}} goals"
     },
-    "search": "Search goal or challenge...",
+    "search": "Search goals...",
     "filters": {
       "status": "Status",
       "statusDone": "Status: Done today",

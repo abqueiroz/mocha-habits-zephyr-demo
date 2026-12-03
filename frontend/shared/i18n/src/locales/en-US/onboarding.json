@@ -24,27 +24,22 @@
   },
   "steps": {
     "welcome": {
-      "badge": "1 of 5 · Overview",
+      "badge": "1 of 4 · Overview",
       "title": "Your garden of daily consistency",
       "subtitle": "Every habit you complete plants a seed on your yearly graph and earns points as you grow."
     },
     "goals": {
-      "badge": "2 of 5 · Smart goals",
+      "badge": "2 of 4 · Smart goals",
       "title": "Simple check-ins or targets that recalibrate",
       "subtitle": "Create daily, weekly or monthly habits, with the pace recalibrating on its own when you need it."
     },
     "streaks": {
-      "badge": "3 of 5 · Streaks and shields",
+      "badge": "3 of 4 · Streaks and shields",
       "title": "Keep your rhythm without fearing the unexpected",
       "subtitle": "Build days in a row and use your points to get streak shields."
     },
-    "social": {
-      "badge": "4 of 5 · Reminders and community",
-      "title": "Schedules, group challenges and profile",
-      "subtitle": "Get alerts at the right times and compete with friends while following the ranking live."
-    },
     "start": {
-      "badge": "5 of 5 · First steps",
+      "badge": "4 of 4 · First steps",
       "title": "Start by picking your first goals",
       "subtitle": "Select suggestions below to add them in 1 click, or create your own goals whenever you like."
     }
@@ -82,14 +77,6 @@
     "shieldsText": "Trade your points for up to 3 shields. If a day goes by without a check-in, a shield protects your streak automatically!",
     "tip": "Tip:",
     "tipText": "Need a planned day off? You can also turn on a “Rest day” by hand with an available shield."
-  },
-  "social": {
-    "schedules": "Schedules",
-    "schedulesText": "Set reminders by time and weekday, linked to your goals.",
-    "challenges": "Group challenges",
-    "challengesText": "Create or join challenges with friends, follow the scoreboard and send reactions (🔥 👏 🚀 ⚡).",
-    "explore": "Explore and profile",
-    "exploreText": "Share your public ID ({{id}}) so friends can follow your public goals."
   },
   "start": {
     "hint": "Tap the suggestions below if you'd like to add them now (optional):"

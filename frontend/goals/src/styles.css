@@ -6,12 +6,15 @@
  * design-system bundle and no preflight here, only this remote's own
  * utilities. `@reference` registers the design system's tokens without
  * emitting them, so `bg-surface-1`, `hover:` and `dark:` resolve to the same
- * variables the shell's bundle defines and switches under `.dark`. The shell
- * loads the bundle first, so these utilities come after it and win.
+ * variables the shell's bundle defines and switches under `.dark`.
+ *
+ * The utilities go to the `remotes` layer, below the shell's `utilities`: the
+ * shell's build already scans this remote and orders every class correctly
+ * (see frontend/shell/src/styles/app.css); these only fill in what it lacks.
  */
-@layer theme, base, components, utilities;
+@layer theme, base, components, remotes, utilities;
 @import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss/utilities.css" layer(remotes);
 @import "@mocha-demo/ui/utilities.css";
 @reference "@mocha/design-system/theme.css";
 

@@ -192,8 +192,8 @@
       "streak_other": "Mantenha uma sequência de {{count, number}} dias seguidos",
       "checkins_one": "Faça {{count, number}} check-in no total",
       "checkins_other": "Faça {{count, number}} check-ins no total",
-      "goals_one": "Crie {{count, number}} meta própria (metas de desafios não contam)",
-      "goals_other": "Crie {{count, number}} metas próprias (metas de desafios não contam)",
+      "goals_one": "Crie {{count, number}} meta própria",
+      "goals_other": "Crie {{count, number}} metas próprias",
       "challenges_one": "Termine {{count, number}} desafio em 1º lugar no ranking",
       "challenges_other": "Termine {{count, number}} desafios em 1º lugar no ranking"
     },

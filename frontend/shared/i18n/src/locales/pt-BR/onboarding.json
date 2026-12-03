@@ -24,27 +24,22 @@
   },
   "steps": {
     "welcome": {
-      "badge": "1 de 5 · Visão geral",
+      "badge": "1 de 4 · Visão geral",
       "title": "Seu jardim de consistência diária",
       "subtitle": "Cada hábito concluído planta uma semente no seu gráfico anual e soma pontos para sua evolução."
     },
     "goals": {
-      "badge": "2 de 5 · Metas inteligentes",
+      "badge": "2 de 4 · Metas inteligentes",
       "title": "Check-ins simples ou objetivos recalibráveis",
       "subtitle": "Crie hábitos diários, semanais ou mensais, com recalibração automática de ritmo quando você precisar."
     },
     "streaks": {
-      "badge": "3 de 5 · Sequências e escudos",
+      "badge": "3 de 4 · Sequências e escudos",
       "title": "Mantenha o ritmo sem medo de imprevistos",
       "subtitle": "Acumule dias seguidos e use seus pontos para ativar escudos de sequência."
     },
-    "social": {
-      "badge": "4 de 5 · Lembretes e comunidade",
-      "title": "Agendamentos, desafios em grupo e perfil",
-      "subtitle": "Receba alertas nos horários certos e dispute desafios com amigos acompanhando o ranking em tempo real."
-    },
     "start": {
-      "badge": "5 de 5 · Primeiros passos",
+      "badge": "4 de 4 · Primeiros passos",
       "title": "Comece escolhendo suas primeiras metas",
       "subtitle": "Selecione sugestões abaixo para adicioná-las com 1 clique ou crie suas próprias metas quando quiser."
     }
@@ -82,14 +77,6 @@
     "shieldsText": "Troque seus pontos acumulados por até 3 escudos. Se um dia passar em branco, o escudo protege sua sequência automaticamente!",
     "tip": "Dica:",
     "tipText": "Precisa tirar um dia de folga planejado? Você também pode ativar manualmente um “Dia de descanso” usando um escudo disponível."
-  },
-  "social": {
-    "schedules": "Agendamentos",
-    "schedulesText": "Programe lembretes por horário e dia da semana vinculados às suas metas.",
-    "challenges": "Desafios em grupo",
-    "challengesText": "Crie ou entre em desafios com amigos, acompanhe o placar e envie reações (🔥 👏 🚀 ⚡).",
-    "explore": "Explorar e perfil",
-    "exploreText": "Compartilhe seu ID público ({{id}}) para amigos acompanharem suas metas públicas."
   },
   "start": {
     "hint": "Toque nas sugestões abaixo se quiser adicioná-las agora (opcional):"

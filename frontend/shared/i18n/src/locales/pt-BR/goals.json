@@ -196,7 +196,7 @@
       "fromChallenges": "Metas de desafios",
       "ofGoals": "de {{total}} metas"
     },
-    "search": "Buscar por meta ou desafio...",
+    "search": "Buscar por meta...",
     "filters": {
       "status": "Situação",
       "statusDone": "Situação: Cumpridas hoje",

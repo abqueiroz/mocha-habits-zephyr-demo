@@ -192,8 +192,8 @@
       "streak_other": "Keep a {{count, number}}-day streak",
       "checkins_one": "Make {{count, number}} check-in in total",
       "checkins_other": "Make {{count, number}} check-ins in total",
-      "goals_one": "Create {{count, number}} goal of your own (challenge goals do not count)",
-      "goals_other": "Create {{count, number}} goals of your own (challenge goals do not count)",
+      "goals_one": "Create {{count, number}} goal of your own",
+      "goals_other": "Create {{count, number}} goals of your own",
       "challenges_one": "Finish {{count, number}} challenge in 1st place on the leaderboard",
       "challenges_other": "Finish {{count, number}} challenges in 1st place on the leaderboard"
     },

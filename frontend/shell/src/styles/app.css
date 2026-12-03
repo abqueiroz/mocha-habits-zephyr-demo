@@ -13,6 +13,7 @@
  *    `hover:bg-surface-3` or `dark:` on any token generate on demand, and read
  *    the same variables the bundle switches under `.dark`.
  */
+@layer theme, base, components, remotes, utilities;
 @import "@mocha/design-system/styles.css";
 @import "tailwindcss";
 @import "@mocha-demo/ui/utilities.css";
@@ -21,9 +22,20 @@
 /* Same rule as the design system: dark mode follows the .dark class, not the OS. */
 @custom-variant dark (&:is(.dark *));
 
-/* Scan the design system, the app-level components and this app. */
+/*
+ * Scan the design system, the app-level components, this app AND the remotes.
+ * Each Tailwind build orders its own rules (plain utilities before `md:`
+ * ones), but two builds on one page are only ordered by load: a remote's
+ * plain `.flex`, loaded later, would beat the shell's `md:hidden` and show
+ * the phone tab bar on a desktop. So the shell's build holds every class the
+ * remotes use, in one correct order, and the remotes' own builds sit in the
+ * lower `remotes` layer (declared above): they only fill in classes this
+ * build doesn't have yet, e.g. after a remote is deployed on its own.
+ */
 @source "../../node_modules/@mocha/design-system/dist";
 @source "../../../shared/ui/src";
+@source "../../../goals/src";
+@source "../../../performance/src";
 @source "..";
 
 body {
