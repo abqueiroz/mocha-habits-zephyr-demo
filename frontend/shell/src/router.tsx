@@ -1,8 +1,8 @@
-import { lazy, type ComponentType } from 'react'
+import { lazy } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router'
 import { AuthPage, ForgotPasswordPage, RequireSession, ResetPasswordPage } from '@mocha-demo/ui'
-import { AppShell } from './shell/app-shell'
-import { RemotePage } from './shell/remote-page'
+import { RemotePage } from './components'
+import { AppShell } from './layout/AppShell'
 
 /*
  * Mocha's router (frontend/src/router.tsx), cut to this demo's pages. Home
@@ -18,14 +18,7 @@ const loadHome = () => import('goals/HomePage')
 const loadGoals = () => import('goals/GoalsPage')
 const loadPerformance = () => import('performance/PerformancePage')
 
-function page<M>(load: () => Promise<M>, name: keyof M) {
-  return lazy(async () => ({ default: (await load())[name] as ComponentType }))
-}
-
-const SettingsPage = page(
-  () => import('./features/settings/account-settings-page'),
-  'AccountSettingsPage',
-)
+const SettingsPage = lazy(() => import('./pages/Settings'))
 
 export const router = createBrowserRouter([
   { path: '/login', element: <AuthPage /> },

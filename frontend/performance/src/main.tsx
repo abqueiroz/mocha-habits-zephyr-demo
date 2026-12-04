@@ -11,7 +11,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-import { PerformancePage } from './features/profile/performance-page'
+import PerformancePage from './pages/Performance'
 
 /**
  * Standalone entry, for working on this remote without the shell
