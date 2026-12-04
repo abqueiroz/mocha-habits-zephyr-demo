@@ -6,6 +6,7 @@
     "restoredDesc": "\"{{title}}\" is back in your active goals.",
     "yesterdayUndone": "Yesterday's check-in undone",
     "yesterdayDone": "Yesterday's check-in logged!",
+    "goalDone": "Goal done!",
     "bonus": "+{{count, number}} bonus points!",
     "bonusDesc_one": "{{count}} goal done today.",
     "bonusDesc_other": "{{count}} goals done today.",

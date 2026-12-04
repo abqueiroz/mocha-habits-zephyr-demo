@@ -41,6 +41,7 @@ describe('<HomePage>', () => {
     await user.click(await screen.findByRole('checkbox', { name: `Complete ${title}` }))
 
     await waitFor(() => expect(checkIn.isDone()).toBe(true))
+    expect(await screen.findByText('Goal done!')).toBeInTheDocument()
   })
 
   it('completes a goal with a note', async () => {

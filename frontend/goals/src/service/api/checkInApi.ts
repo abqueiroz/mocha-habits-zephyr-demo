@@ -12,6 +12,26 @@ const t = fixedT('goals')
 
 const CHECK_IN_KEY = ['check-in']
 
+/**
+ * Tells the person a check-in went through: the bonus when the day earned
+ * one, otherwise that this goal is done. Unchecking says nothing.
+ */
+function notifyCheckIn({ bonusEarned, goal, today }: CheckInResult) {
+  if (bonusEarned) {
+    showSnackbar({
+      title: t('toast.bonus', { count: bonusEarned }),
+      description: t('toast.bonusDesc', { count: today.checkIns }),
+      variant: 'success',
+    })
+  } else if (goal.doneToday) {
+    showSnackbar({
+      title: t('toast.goalDone'),
+      description: goal.title,
+      variant: 'success',
+    })
+  }
+}
+
 /** The goal as it looks once the check-in is toggled, before the server confirms. */
 function toggled(goal: Goal): Goal {
   const done = !goal.doneToday
@@ -101,15 +121,7 @@ function sendCheckIn(goalId: string, done: boolean) {
         `/goals/${id}/check-in`,
         done ? { method: 'POST', body: {} } : { method: 'DELETE' },
       ),
-    onSuccess: ({ bonusEarned, today }) => {
-      if (bonusEarned) {
-        showSnackbar({
-          title: t('toast.bonus', { count: bonusEarned }),
-          description: t('toast.bonusDesc', { count: today.checkIns }),
-          variant: 'success',
-        })
-      }
-    },
+    onSuccess: notifyCheckIn,
     // A failure is shown by the global error snackbar; the refetch puts the
     // checkbox back to what the server has.
     onSettled: refreshAfterCheckIns,
@@ -191,7 +203,7 @@ export function useToggleCheckIn() {
         queryClient.setQueryData(queryKey, data)
       }
     },
-    onSuccess: ({ bonusEarned, today }, { goal, date }) => {
+    onSuccess: (result, { goal, date }) => {
       if (date) {
         showSnackbar({
           title: goal.doneYesterday ? t('toast.yesterdayUndone') : t('toast.yesterdayDone'),
@@ -200,13 +212,7 @@ export function useToggleCheckIn() {
         })
         return
       }
-      if (bonusEarned) {
-        showSnackbar({
-          title: t('toast.bonus', { count: bonusEarned }),
-          description: t('toast.bonusDesc', { count: today.checkIns }),
-          variant: 'success',
-        })
-      }
+      notifyCheckIn(result)
     },
     onSettled: refreshCheckInData,
   })
